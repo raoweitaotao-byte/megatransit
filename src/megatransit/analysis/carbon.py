@@ -32,8 +32,12 @@ def run(params: ProjectParams, model: Model) -> dict[str, object]:
             "carbon_t": round(carbon_t, 1),
             "share": 0.0,
         })
-    for row in rows:
-        row["share"] = round(row["carbon_t"] / total, 4) if total else 0.0
+    shares = [round(row["carbon_t"] / total, 4) if total else 0.0 for row in rows]
+    if shares:
+        # rounding must not break the mass balance the report prints
+        shares[0] = round(shares[0] + (1.0 - sum(shares)), 4)
+    for row, share in zip(rows, shares, strict=True):
+        row["share"] = share
     rows.sort(key=lambda r: -r["carbon_t"])
 
     gfa = params.gross_floor_area_m2

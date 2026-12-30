@@ -1,9 +1,10 @@
-"""Orthographic axonometric renderer (SVG, no dependencies).
+"""Orthographic axonometric view (compatibility facade).
 
-A technical axonometric, not a picture: parallel projection, back-face culling,
-painter's-algorithm depth sort, flat shading from a single light, and every
-material rendered in its declared colour.  The output is vector, so it stays
-sharp at any print size and can be embedded directly in the HTML report.
+本模块保留原来的公开 API（``Camera`` / ``render`` / ``render_plan`` /
+``collect``），实现已经搬到 :mod:`megatransit.export.render3d`：那里的管线带
+透视、双光 + 半球环境照明、空气透视、地面投影与深度相关的线宽。这里的
+``render`` 只是把旧的"方位角 / 仰角"相机翻译成正交相机，因此报告与 CLI
+无需改动即可继续工作。
 """
 
 from __future__ import annotations
@@ -15,14 +16,18 @@ from ..kernel.solid import _face_normal
 from ..kernel.vec import Vec3
 from ..model import materials
 from ..model.entity import Model
+from .render3d import LIGHT_KEY, TRANSLUCENT, Look, OrthoCamera, RenderError
+from .render3d import render_elevation as _render_elevation
+from .render3d import render_plan as _render_plan
+from .render3d import render_view as _render_view
 
-LIGHT = Vec3(-0.42, 0.58, 0.70).normalized()
-#: materials drawn translucent so the interior stays readable
-TRANSLUCENT = {"GLASS": 0.16, "ETFE": 0.20}
+LIGHT = LIGHT_KEY
 
 
 @dataclass(frozen=True)
 class Camera:
+    """Legacy view direction: azimuth / elevation in degrees (parallel)."""
+
     azimuth_deg: float = 38.0
     elevation_deg: float = 26.0
 
@@ -43,9 +48,16 @@ class Camera:
     def up(self) -> Vec3:
         return self.direction.cross(self.right).normalized()
 
+    def ortho(self) -> OrthoCamera:
+        """Translate into the render3d parallel camera."""
+        return OrthoCamera(azimuth_deg=self.azimuth_deg,
+                           elevation_deg=self.elevation_deg)
+
 
 @dataclass
 class Polygon:
+    """Flattened face in view plane coordinates (legacy inspection helper)."""
+
     points: list[tuple[float, float]]
     depth: float
     fill: str
@@ -62,12 +74,13 @@ def _hex(rgb: tuple[float, float, float], shade: float) -> str:
     return f"#{r:02X}{g:02X}{b:02X}"
 
 
-def _shade(normal: Vec3, base: float = 0.55, gain: float = 0.65) -> float:
-    return base + gain * max(0.0, normal.dot(LIGHT))
-
-
 def collect(model: Model, camera: Camera, min_area: float = 0.6,
             include: set[str] | None = None) -> list[Polygon]:
+    """Back-face culled, depth-sorted flat polygons in view plane coordinates.
+
+    Retained for API compatibility and for callers that inspect the flattened
+    geometry; :func:`render` no longer goes through it.
+    """
     d, u, v = camera.direction, camera.right, camera.up
     polygons: list[Polygon] = []
     for element in model.elements:
@@ -90,8 +103,8 @@ def collect(model: Model, camera: Camera, min_area: float = 0.6,
                     area += x1 * y2 - x2 * y1
                 area = abs(area) / 2.0
                 depth = sum(p.dot(d) for p in face) / len(face)
-                shade = _shade(normal)
-                colour = _hex(material.rgb, shade if not translucent else max(shade, 0.92))
+                shade = 0.55 + 0.65 * max(0.0, normal.dot(LIGHT))
+                colour = _hex(material.rgb, max(shade, 0.92) if translucent else shade)
                 polygons.append(Polygon(
                     points=pts, depth=depth, fill=colour, opacity=opacity,
                     stroke=colour if translucent else _hex(material.rgb, shade * 0.55),
@@ -102,62 +115,45 @@ def collect(model: Model, camera: Camera, min_area: float = 0.6,
     return polygons
 
 
+def _paper_look(background: str, line_px: float, fog: float) -> Look:
+    """Flat paper appearance: no sky, no ground, gentle aerial depth cue."""
+    return Look(background=background, sky=False, ground=False,
+                fog_strength=fog, line_px=line_px, vignette=0.0,
+                shadow_opacity=0.0, fog_start_mm=0.0, fog_end_mm=900_000.0)
+
+
 def render(model: Model, width: float = 760.0, height: float = 430.0,
            camera: Camera | None = None, margin: float = 26.0,
            min_area: float = 1.2, caption: str = "",
            include: set[str] | None = None,
            background: str = "#F7F5F1") -> str:
+    """Parallel projection of the whole model, materials in their own colour.
+
+    ``min_area`` is the legacy model-space cull threshold (mm²); it is mapped
+    onto a pixel threshold because the new pipeline culls in screen space.
+    """
     cam = camera or Camera()
-    polygons = [p for p in collect(model, cam, include=include)
-                if p.area >= min_area]
-    if not polygons:
-        raise ValueError("nothing to render — empty model or over-aggressive filter")
-
-    xs = [x for poly in polygons for x, _ in poly.points]
-    ys = [y for poly in polygons for _, y in poly.points]
-    span_x = max(xs) - min(xs)
-    span_y = max(ys) - min(ys)
-    scale = min((width - 2 * margin) / span_x, (height - 2 * margin) / span_y)
-    ox = margin + (width - 2 * margin - span_x * scale) / 2.0 - min(xs) * scale
-    oy = margin + (height - 2 * margin - span_y * scale) / 2.0 - min(ys) * scale
-
-    def to_screen(p: tuple[float, float]) -> tuple[float, float]:
-        return (ox + p[0] * scale, height - (oy + p[1] * scale))
-
-    out: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" '
-        f'height="{height}mm" viewBox="0 0 {width} {height}">',
-        "<defs>",
-        f'<radialGradient id="bg" cx="38%" cy="30%" r="85%">'
-        f'<stop offset="0%" stop-color="#FFFFFF"/>'
-        f'<stop offset="100%" stop-color="{background}"/></radialGradient>',
-        "</defs>",
-        f'<rect width="{width}" height="{height}" fill="url(#bg)"/>',
-        '<g shape-rendering="geometricPrecision">',
-    ]
-    for poly in polygons:
-        pts = " ".join(
-            f"{x:.2f},{y:.2f}" for x, y in (to_screen(p) for p in poly.points))
-        stroke = f' stroke="{poly.stroke}" stroke-width="{poly.stroke_width}"' \
-            if poly.opacity >= 0.9 else ' stroke="none"'
-        out.append(f'<polygon points="{pts}" fill="{poly.fill}" '
-                   f'fill-opacity="{poly.opacity:.2f}"{stroke}/>')
-
-    if caption:
-        out.append(
-            f'<text x="{margin}" y="{height - 8}" font-family="Inter, Segoe UI, '
-            f'PingFang SC, sans-serif" font-size="3.2" fill="#4A4F55">'
-            f'{caption}</text>')
-    out.append("</g></svg>")
-    return "\n".join(out)
+    min_area_px = max(0.13, float(min_area) * 0.02)
+    return _render_view(
+        model, cam.ortho(), width=width, height=height, caption=caption,
+        look=_paper_look(background, 0.26, 0.34), include=include,
+        min_area_px=min_area_px, margin=margin, shadows=False)
 
 
 def render_plan(model: Model, width: float = 760.0, height: float = 430.0,
                 caption: str = "") -> str:
-    """Top view (elevation 89 deg) — used as the track/platform layout sheet."""
-    return render(model, width=width, height=height,
-                  camera=Camera(azimuth_deg=90.0, elevation_deg=89.0),
-                  min_area=0.35, caption=caption)
+    """Top view (elevation 90 deg) — used as the track/platform layout sheet."""
+    return _render_plan(model, width=width, height=height, caption=caption,
+                        look=_paper_look("#FFFFFF", 0.20, 0.0))
 
 
-__all__ = ["Camera", "render", "render_plan", "collect", "Polygon"]
+def render_elevation(model: Model, width: float = 760.0, height: float = 430.0,
+                     caption: str = "") -> str:
+    """Orthographic elevation; kept next to the plan for drawing pairs."""
+    return _render_elevation(model, width=width, height=height,
+                             caption=caption,
+                             look=_paper_look("#FFFFFF", 0.20, 0.0))
+
+
+__all__ = ["Camera", "Polygon", "RenderError", "render", "render_plan",
+           "render_elevation", "collect", "Look", "OrthoCamera", "TRANSLUCENT"]

@@ -121,7 +121,7 @@ MATERIALS: dict[str, Material] = {
         density_kg_m3=135.0,
         lambda_w_mk=0.045,
         gwp_kg_per_kg=0.78,
-        rgb=(0.52, 0.55, 0.58),
+        rgb=(0.34, 0.37, 0.41),
         hex="#858C94",
         standard="EN 508-2 / EN 14509",
         note="等效体积密度，含 0.9 mm 铝镁锰面板 + 岩棉芯 + 底板；U = 0.19 W/(m2K)",

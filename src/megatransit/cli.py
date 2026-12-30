@@ -18,8 +18,9 @@ import time
 from . import __version__, verify
 from .analysis import overall_pass, run_all
 from .detail.node_atlas import build_atlas
-from .export import ifclite, obj, svg_axon
+from .export import ifclite, obj, render3d
 from .export.dxf import sheet_to_dxf
+from .kernel.vec import Vec3
 from .model.scene import build_model
 from .params import load_params
 from .report import html as html_report
@@ -90,12 +91,28 @@ def cmd_build(args: argparse.Namespace) -> int:
             out / "drawings" / f"{sheet.drawing_no}.svg", sheet.to_svg())
 
     if not args.no_render:
-        sizes["drawings/axon.svg"] = _write(
-            out / "drawings" / "axon.svg",
-            svg_axon.render(model, caption="MEGATRANSIT — 整体轴测 / axonometric"))
-        sizes["drawings/plan.svg"] = _write(
-            out / "drawings" / "plan.svg",
-            svg_axon.render_plan(model, caption="MEGATRANSIT — 站台层平面 / plan"))
+        views = {
+            "hero": render3d.render_hero(
+                model, caption="MEGATRANSIT — 人视透视 / approach perspective"),
+            "aerial": render3d.render_aerial(
+                model, caption="MEGATRANSIT — 鸟瞰 / aerial"),
+            "explode": render3d.render_explode(
+                model, caption="MEGATRANSIT — 分层爆炸 / exploded storeys"),
+            "plan": render3d.render_plan(
+                model, caption="MEGATRANSIT — 站台层平面 / platform plan"),
+            "elevation": render3d.render_elevation(
+                model, caption="MEGATRANSIT — 正立面 / elevation"),
+        }
+        half = model.bbox.dz * 0.5
+        views["detail"] = render3d.render_detail(
+            model, Vec3(0.0, model.bbox.dy * 0.5, half), 14_000.0,
+            caption="MEGATRANSIT — 檐下与角部细部 / eave detail")
+        for name, svg in views.items():
+            sizes[f"drawings/{name}.svg"] = _write(
+                out / "drawings" / f"{name}.svg", svg)
+        # 兼容旧链接：axon.svg 仍指向人视图
+        sizes["drawings/axon.svg"] = _write(out / "drawings" / "axon.svg",
+                                            views["hero"])
 
     # -- report -------------------------------------------------------------
     sizes["report/index.html"] = _write(

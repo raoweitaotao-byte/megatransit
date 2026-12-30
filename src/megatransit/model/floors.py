@@ -26,10 +26,18 @@ def build(params: ProjectParams, ids: IdFactory) -> Assembly:
     asm = Assembly("A-02", "悬挂楼板体系", "Suspended deck system")
 
     inset = 300.0  # keeps the truss top chord readable in the model
+    # 巨门洞: the three central bays are voided from grade to +27 m, so the
+    # decks are interrupted there — the portal must read as a real opening,
+    # not as a painted rectangle.
+    axis_bay = g.bays_long // 2
+    gate_lo = axis_bay - params.aesthetic.gate_bays // 2
+    gate_hi = axis_bay + params.aesthetic.gate_bays // 2
     for level_code, field, _host in DECKS:
         z = getattr(lv, field)
         for ix in range(g.bays_long):
             for iy in range(g.bays_wide):
+                if gate_lo <= ix <= gate_hi:
+                    continue
                 x0, y0 = g.node_xy(ix, iy)
                 x1, y1 = g.node_xy(ix + 1, iy + 1)
                 slab = box(

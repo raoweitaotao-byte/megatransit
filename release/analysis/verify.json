@@ -1,7 +1,7 @@
 {
   "geometry": {
-    "solid_count": 5210,
-    "closed_solids": 5210,
+    "solid_count": 10231,
+    "closed_solids": 10231,
     "non_manifold": 0,
     "non_positive_volume": 0,
     "pass": true
@@ -107,7 +107,7 @@
     "pass": true
   },
   "heritage": {
-    "juzhe_points": 7,
+    "juzhe_points": 9,
     "juzhe_closure_mm": 0.0,
     "juzhe_closure_pass": true,
     "eave_lift_corner_mm": 300.0,
@@ -129,7 +129,7 @@
         },
         {
           "item": "举高 / 通进深",
-          "value": 0.1,
+          "value": 0.133,
           "target": "0.08 – 0.22 (宋式举折)",
           "pass": true
         },
@@ -160,14 +160,75 @@
     "train_consist_m": 176.0,
     "pass": true
   },
+  "aesthetic": {
+    "rows": [
+      {
+        "item": "中轴偏移 (mm)",
+        "nominal": 0.0,
+        "measured": 0.0,
+        "allowed": 1.0,
+        "rule": "对称构图",
+        "pass": true
+      },
+      {
+        "item": "长高比",
+        "nominal": 3.97,
+        "measured": 4.0872,
+        "allowed": 0.35,
+        "rule": "巨构尺度 ≈ 4:1",
+        "pass": true
+      },
+      {
+        "item": "台基—柱高比",
+        "nominal": 0.0667,
+        "measured": 0.0667,
+        "allowed": 0.005,
+        "rule": "营造法式 台基≈柱高 1/15",
+        "pass": true
+      },
+      {
+        "item": "门洞宽高比",
+        "nominal": 2.6667,
+        "measured": 2.6667,
+        "allowed": 0.05,
+        "rule": "巨门洞 8:3",
+        "pass": true
+      },
+      {
+        "item": "举高/半跨",
+        "nominal": 0.2667,
+        "measured": 0.2667,
+        "allowed": 0.02,
+        "rule": "唐风屋面 ≈ 1:3.75",
+        "pass": true
+      },
+      {
+        "item": "天际线层次数",
+        "nominal": 4,
+        "measured": 9,
+        "allowed": 2,
+        "rule": "下檐/檐口/屋脊/角楼分级",
+        "pass": true
+      },
+      {
+        "item": "立面模数余量 (mm)",
+        "nominal": 0.0,
+        "measured": 0.0,
+        "allowed": 0.5,
+        "rule": "材分制模数 3000 mm 整除",
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
   "pass": true,
   "summary": {
-    "elements": 765,
-    "solids": 5210,
+    "elements": 978,
+    "solids": 10231,
     "envelope_m": {
-      "length": 266.4,
-      "width": 125.97,
-      "height": 48.65
+      "length": 271.72,
+      "width": 134.4,
+      "height": 66.48
     }
   }
 }

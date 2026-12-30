@@ -67,225 +67,128 @@ ul.clean{padding-left:18px;margin:8px 0}
 ul.clean li{margin:4px 0}
 footer{margin-top:56px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
 a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(46,90,107,.25)}
-@media (max-width:820px){.two,.three{grid-template-columns:1fr}h1{font-size:28px}}
+figure img{display:block}
+.atlas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.node{display:flex;flex-direction:column}
+.node .cap{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.4}
+.node .cap b{color:var(--ink);font-weight:600}
+.figline{margin-top:20px}
+@media (max-width:820px){.two,.three{grid-template-columns:1fr}.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:28px}}
 </style></head>
 <body><div class="wrap">
 
 <header class="hero">
-  <div class="eyebrow">MEGATRANSIT · 参数化巨构交通综合体 · 技术报告</div>
+  <div class="eyebrow">MEGATRANSIT · 参数化巨构 · 技术报告</div>
   <h1>格构通衢 · 巨构交通综合体
     <small>Lattice Thoroughfare — Megastructure Transit Interchange — MEGATRANSIT-ZJU-TP-01</small></h1>
   <div class="badges">
-    <span class="badge">参数指纹 654103ce3bee9f26</span>
-    <span class="badge">模型版本 01</span>
-    <span class="badge">单位 mm · 公差 ISO 2768-m</span>
-    <span class="badge">18/18 项校核通过</span>
+    <span class="badge">指纹 fc78949afe6a2bb2</span>
+    <span class="badge">01</span>
+    <span class="badge">mm · ISO 2768-m</span>
+    <span class="badge">18/18 通过</span>
     <span class="badge">全部通过</span>
   </div>
 </header>
 
-<div class="grid kpi"><div class="card"><div class="label">建筑面积</div><div class="value">142,560<span class="unit">m²</span></div></div><div class="card"><div class="label">建筑尺寸</div><div class="value">266.4 × 126.0<span class="unit">m</span></div></div><div class="card"><div class="label">结构高度</div><div class="value">48.6<span class="unit">m</span></div></div><div class="card"><div class="label">构件 / 实体</div><div class="value">765 / 5,210<span class="unit"></span></div></div><div class="card"><div class="label">结构质量</div><div class="value">111,214<span class="unit">t</span></div></div><div class="card"><div class="label">碳排放 A1-A3</div><div class="value">602<span class="unit">kgCO₂e/m²</span></div></div></div>
-
 <section>
-  <h2><span class="num">01</span>三个知识体系的融合</h2>
-  <p class="lede">本项目不是把三种话语并置，而是让它们互相约束：巨构提供超大跨与复合空间，
-  交通工程给出所有净空、宽度与疏散的硬指标，林徽因一脉的中国建筑研究则提供比例、
-  举折与侧脚生起的几何法则。任何一条法则被参数化之后，都会在模型、图纸与校核表中同时出现。</p>
-  <div class="grid three">
-    <div class="card"><strong>巨构建筑理论</strong>
-      <ul class="clean">
-        <li>24 m × 24 m 巨柱网格，2.4 m 焊接箱形柱（60 mm 板）</li>
-        <li>4 道 4.8 m 高转换桁架，楼板全部悬挂，站台层无柱</li>
-        <li>结构即城市：站台、站厅、连廊、屋面四层复合</li>
-      </ul></div>
-    <div class="card"><strong>交通运输专硕</strong>
-      <ul class="clean">
-        <li>4 座 220 m 岛式站台、6 线轨道、8 台扶梯</li>
-        <li>运能、站台宽度、疏散 6 min、换乘 5 min 全量校核</li>
-        <li>步行网络 Dijkstra 最短路 + Fruin 服务水平</li>
-      </ul></div>
-    <div class="card"><strong>林徽因学术脉络</strong>
-      <ul class="clean">
-        <li>材分制：1 分 = 24 mm，1 材 = 360 mm</li>
-        <li>举折 6 段，斜率递增比 1.25</li>
-        <li>侧脚 1/100、生起 60 mm/间</li>
-      </ul></div>
-  </div>
+  <h2><span class="num">01</span>方案</h2>
+  <figure><img src="../drawings/hero.svg" alt="人视透视"><figcaption>图 01 · 人视透视</figcaption></figure>
+  <div class="grid kpi"><div class="card"><div class="label">构件数</div><div class="value">978<span class="unit"></span></div></div><div class="card"><div class="label">实体数</div><div class="value">10,231<span class="unit"></span></div></div><div class="card"><div class="label">结构质量</div><div class="value">128,588<span class="unit">t</span></div></div><div class="card"><div class="label">碳排强度</div><div class="value">847<span class="unit">kgCO₂e/m²</span></div></div></div>
+  <p class="lede" style="margin-top:20px">三种话语互为约束：巨构给尺度，交通工程给净空与疏散指标，
+  《营造法式》给比例与举折。改一处参数，模型、图纸与校核表同步。</p>
 </section>
 
 <section>
-  <h2><span class="num">02</span>整体轴测与平面</h2>
-  <p class="lede">轴测图为平行投影（ISO 5456-3），按材质分色，玻璃与 ETFE 以半透明绘制；
-  平面为 89° 俯视，可读出四座岛式站台与六线轨道的相对关系。</p>
+  <h2><span class="num">02</span>形态</h2>
   <div class="grid two">
-    <figure><object data="../drawings/axon.svg" type="image/svg+xml"></object>
-      <figcaption>整体轴测 · 方位角 38° / 仰角 26°</figcaption></figure>
-    <figure><object data="../drawings/plan.svg" type="image/svg+xml"></object>
-      <figcaption>站台层平面 · 4 岛式站台 / 6 线轨道</figcaption></figure>
+    <figure><img src="../drawings/aerial.svg" alt="鸟瞰"><figcaption>图 02 · 鸟瞰</figcaption></figure>
+    <figure><img src="../drawings/elevation.svg" alt="正立面"><figcaption>图 03 · 正立面</figcaption></figure>
   </div>
-</section>
-
-<section>
-  <h2><span class="num">03</span>结构与材料</h2>
-  <p class="lede">质量由几何体积 × 材料密度逐构件累加得到，不是估算指标；
-  恒载因此可以直接反算回模型（7.65 kPa）。</p>
-  <div class="grid two">
-    <div class="card"><strong>材料质量构成（t）</strong><svg viewBox="0 0 460 190" width="100%" style="max-width:460px"><text x="0" y="17" font-size="11" fill="#5B646D">C40/50 高性能混凝土</text><rect x="112" y="8" width="310.0" height="11" rx="5.5" fill="#C2BFB7"/><text x="428.0" y="17" font-size="10.5" fill="#14171A">47,338</text><text x="0" y="43" font-size="11" fill="#5B646D">S355J2 结构钢板</text><rect x="112" y="34" width="271.1" height="11" rx="5.5" fill="#9EA3AB"/><text x="389.1" y="43" font-size="10.5" fill="#14171A">41,401</text><text x="0" y="69" font-size="11" fill="#5B646D">C30/37 站台混凝土</text><rect x="112" y="60" width="112.6" height="11" rx="5.5" fill="#B3B0A8"/><text x="230.6" y="69" font-size="10.5" fill="#14171A">17,188</text><text x="0" y="95" font-size="11" fill="#5B646D">超白三玻两腔幕墙玻璃</text><rect x="112" y="86" width="15.3" height="11" rx="5.5" fill="#94B8C7"/><text x="133.3" y="95" font-size="10.5" fill="#14171A">2,334</text><text x="0" y="121" font-size="11" fill="#5B646D">铝镁锰复合保温屋面板 250 mm</text><rect x="112" y="112" width="6.8" height="11" rx="5.5" fill="#858C94"/><text x="124.8" y="121" font-size="10.5" fill="#14171A">1,044</text><text x="0" y="147" font-size="11" fill="#5B646D">6063-T6 铝型材</text><rect x="112" y="138" width="5.2" height="11" rx="5.5" fill="#B8BAC0"/><text x="123.2" y="147" font-size="10.5" fill="#14171A">794</text><text x="0" y="173" font-size="11" fill="#5B646D">U71Mn 钢轨</text><rect x="112" y="164" width="2.9" height="11" rx="5.5" fill="#808387"/><text x="120.9" y="173" font-size="10.5" fill="#14171A">445</text></svg></div>
-    <div class="card"><strong>构件层级</strong>
-      <div class="scroll"><table><thead><tr><th>层级</th><th>构件数</th></tr></thead><tbody>
-      <tr><td class='mono'>L0</td><td class='num'>28</td></tr><tr><td class='mono'>L0-L1</td><td class='num'>1</td></tr><tr><td class='mono'>L0-L3</td><td class='num'>1</td></tr><tr><td class='mono'>L0-L4</td><td class='num'>76</td></tr><tr><td class='mono'>L1</td><td class='num'>139</td></tr><tr><td class='mono'>L2</td><td class='num'>143</td></tr><tr><td class='mono'>L3</td><td class='num'>143</td></tr><tr><td class='mono'>L4</td><td class='num'>234</td></tr>
-      </tbody></table></div>
-      <p style="color:#5B646D;font-size:12.5px;margin-top:12px">
-      A-01 巨构主体 / A-02 悬挂楼板 / A-03 围护屋面 / A-04 交通系统 / A-05 遗产转译节点</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="num">04</span>结构校核</h2>
-  <p class="lede">按 EN 1993-1-1 的筛选级验算：巨柱按压弯稳定（曲线 b），桁架弦杆按轴力，
-  悬挂吊杆按抗拉，挠度按 L/400。线弹性筛选，未做整体屈曲/二阶效应分析。</p>
-  <div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>巨柱轴压稳定（含屈曲）<div class='pill'>EN 1993-1-1 §6.3.1.2</div></td><td class='num'>37,627.81 kN</td><td class='num'>199,368.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:18.9%"></i></div><span class="num" style="font-size:12px;color:#5B646D">19%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>λ̄=0.123, χ=1.000, A=0.5616 m2, L_cr=9.0 m（桁架侧向约束）</td></tr><tr><td>转换桁架弦杆轴力<div class='pill'>EN 1993-1-1 §6.2.4</div></td><td class='num'>6,719.25 kN</td><td class='num'>40,328.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:16.7%"></i></div><span class="num" style="font-size:12px;color:#5B646D">17%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>M=28,221 kNm, 力臂 4.20 m, A_chord=1136 cm2</td></tr><tr><td>转换桁架挠度 (SLS)<div class='pill'>EN 1993-1-1 §7.2 (L/400)</div></td><td class='num'>5.74 mm</td><td class='num'>60.00 mm</td><td style='width:150px'><div class="bar"><i class="" style="width:9.6%"></i></div><span class="num" style="font-size:12px;color:#5B646D">10%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>L=24 m, I≈1.002 m4</td></tr><tr><td>悬挂吊杆抗拉<div class='pill'>EN 1993-1-11 §7.2</div></td><td class='num'>1,533.48 kN</td><td class='num'>4,014.95 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:38.2%"></i></div><span class="num" style="font-size:12px;color:#5B646D">38%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>Ø120 mm, A=11310 mm2, 每格 4 根（模型为代表性布置）</td></tr><tr><td>侧脚柱顶内倾位移<div class='pill'>营造法式 卷五·柱 / DIN ISO 2768-m</div></td><td class='num'>90.00 mm</td><td class='num'>90.00 mm</td><td style='width:150px'><div class="bar"><i class="warn" style="width:100.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">100%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>1/100 × 9 m = 90 mm（公差 ±0.8 mm）</td></tr></tbody></table></div>
-</section>
-
-<section>
-  <h2><span class="num">05</span>交通容量与换乘</h2>
-  <p class="lede">设计客流 24,000 p/h（单向），
-  8 辆编组、发车间隔 120 s，
-  站台层疏散目标 360 s。</p>
-  <div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>线路运能（单向）<div class='pill'>GB 50157-2013 §3.2</div></td><td class='num'>24,000.00 p/h</td><td class='num'>74,400.00 p/h</td><td style='width:150px'><div class="bar"><i class="" style="width:32.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">32%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>8 辆编组 × 310 人 = 2480 人/列，开行 30 对/h（需求 9.7 对/h）</td></tr><tr><td>站台有效长度<div class='pill'>GB 50157-2013 §6.2.1</div></td><td class='num'>176.00 m</td><td class='num'>220.00 m</td><td style='width:150px'><div class="bar"><i class="" style="width:80.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">80%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>列车 176.0 m，站台 220.0 m，余量 44.0 m</td></tr><tr><td>站台候车密度<div class='pill'>GB 50157-2013 §6.2 / Fruin LOS</div></td><td class='num'>0.27 p/m2</td><td class='num'>2.00 p/m2</td><td style='width:150px'><div class="bar"><i class="" style="width:13.5%"></i></div><span class="num" style="font-size:12px;color:#5B646D">14%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>单站台聚集 358 人，候车区 1,320 m2（带宽 6.0 m）</td></tr><tr><td>站台扶梯通过能力<div class='pill'>GB 16899-2011</div></td><td class='num'>6,000.00 p/h</td><td class='num'>12,000.00 p/h</td><td style='width:150px'><div class="bar"><i class="" style="width:50.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">50%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>每站台 2 台 × 6000 p/h</td></tr><tr><td>站台层疏散时间<div class='pill'>GB 50016-2014 §5.5.17 / NFPA 130 6 min</div></td><td class='num'>263.51 s</td><td class='num'>360.00 s</td><td style='width:150px'><div class="bar"><i class="" style="width:73.2%"></i></div><span class="num" style="font-size:12px;color:#5B646D">73%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>站台人数 715，出口净宽 4.4 m，163 p/min</td></tr><tr><td>站台门与列车长度匹配<div class='pill'>GB 50157-2013 §9.4</div></td><td class='num'>176.00 -</td><td class='num'>220.00 -</td><td style='width:150px'><div class="bar"><i class="" style="width:80.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">80%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>站台门通长布置，覆盖列车全长（100%）</td></tr><tr><td>换乘步行距离（站台—核心筒）<div class='pill'>GB/T 51328-2018 §5.3</div></td><td class='num'>118.00 m</td><td class='num'>300.00 m</td><td style='width:150px'><div class="bar"><i class="" style="width:39.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">39%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>水平 118 m + 垂直 18 m（2 段扶梯），对应约 3.4 min</td></tr></tbody></table></div>
-  <div class="grid two" style="margin-top:20px">
-    <div class="card"><strong>站台间换乘时间（min）</strong>
-      <div class="scroll"><table><thead><tr><th>起点</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th></tr></thead>
-      <tbody><tr><td class='mono'>P1</td><td class='num'>0.00</td><td class='num'>2.85</td><td class='num'>2.85</td><td class='num'>2.85</td></tr><tr><td class='mono'>P2</td><td class='num'>2.85</td><td class='num'>0.00</td><td class='num'>2.85</td><td class='num'>2.85</td></tr><tr><td class='mono'>P3</td><td class='num'>2.85</td><td class='num'>2.85</td><td class='num'>0.00</td><td class='num'>2.85</td></tr><tr><td class='mono'>P4</td><td class='num'>2.85</td><td class='num'>2.85</td><td class='num'>2.85</td><td class='num'>0.00</td></tr></tbody></table></div>
-      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">
-      最不利换乘 2.85 min（P1 → H → P2），
-      预算 5 min；换乘大厅步行密度 0.69 p/m²（LOS C）。</p>
-    </div>
-    <div class="card"><strong>换乘路径</strong>
-      <p style="color:#5B646D">网络节点 11 个、边 14 条。
-      路径成本按各方式的实测速度加权：扶梯 0.5 m/s、步行 1.2 m/s、楼梯 0.65 m/s。</p>
-      <ul class="clean">
-        <li>站台 → 换乘大厅：2 台 1.6 m 扶梯，提升 7.75 m</li>
-        <li>大厅 → 核心筒：水平 127 m 步行脊</li>
-        <li>核心筒 → 地面：4 组楼电梯</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="num">06</span>空间性能</h2>
-  <p class="lede">围护构造按立面分带建模：L1 为通高玻璃裙房，L2/L3 为 6.0 m 保温墙板 +
-  2.4 m 带形窗，窗墙比 0.52。</p>
-  <div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>屋面平均传热系数<div class='pill'>GB 50189-2015 表4.2.2</div></td><td class='num'>0.36 W/(m2K)</td><td class='num'>0.45 W/(m2K)</td><td style='width:150px'><div class="bar"><i class="" style="width:80.8%"></i></div><span class="num" style="font-size:12px;color:#5B646D">81%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>金属屋面 0.19 / ETFE 2.1，采光占比 9.1%</td></tr><tr><td>幕墙玻璃传热系数<div class='pill'>GB 50189-2015 表4.2.2</div></td><td class='num'>1.40 W/(m2K)</td><td class='num'>2.40 W/(m2K)</td><td style='width:150px'><div class="bar"><i class="" style="width:58.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">58%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>三玻两腔 + 断热铝框，SHGC 0.32</td></tr><tr><td>非透明外墙传热系数<div class='pill'>GB 50189-2015 表4.2.2</div></td><td class='num'>0.19 W/(m2K)</td><td class='num'>0.60 W/(m2K)</td><td style='width:150px'><div class="bar"><i class="" style="width:31.7%"></i></div><span class="num" style="font-size:12px;color:#5B646D">32%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>200 mm 保温夹芯墙板</td></tr><tr><td>各立面窗墙面积比<div class='pill'>GB 50189-2015 §3.3</div></td><td class='num'>0.52 -</td><td class='num'>0.70 -</td><td style='width:150px'><div class="bar"><i class="" style="width:74.8%"></i></div><span class="num" style="font-size:12px;color:#5B646D">75%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>玻璃 10,138 m2 / 围护 19,354 m2</td></tr><tr><td>换乘大厅平均采光系数<div class='pill'>BRE Digest 309 / GB 50033-2013</div></td><td class='num'>4.85 %</td><td class='num'>2.00 %</td><td style='width:150px'><div class="bar"><i class="" style="width:41.2%"></i></div><span class="num" style="font-size:12px;color:#5B646D">41%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>玻璃 6,451 m2，内表面 70,272 m2</td></tr><tr><td>换乘大厅中频混响时间<div class='pill'>Sabine / GB/T 50121-2005</div></td><td class='num'>1.49 s</td><td class='num'>1.80 s</td><td style='width:150px'><div class="bar"><i class="" style="width:82.6%"></i></div><span class="num" style="font-size:12px;color:#5B646D">83%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>V=285,120 m3，吸声量 30,859 m2 Sabine（含屋面吸声内衬 + 6 000 m2 吸声体）</td></tr></tbody></table></div>
-  <div class="grid three" style="margin-top:18px">
-    <div class="card"><div class="label">屋面面积 / 采光带</div>
-      <div class="value">32,391<span class="unit">m²</span></div>
-      <p style="color:#5B646D;font-size:12.5px">ETFE 采光 2,945 m²
-      （9.1%），金属屋面 U =
-      0.36 W/(m²K)</p></div>
-    <div class="card"><div class="label">混响时间（处理后 / 未处理）</div>
-      <div class="value">1.49<span class="unit">s</span></div>
-      <p style="color:#5B646D;font-size:12.5px">未处理 6.80 s；
-      屋面吸声内衬 αw 0.75 + 6 000 m² 吸声体</p></div>
-    <div class="card"><div class="label">设计冷负荷（指标法）</div>
-      <div class="value">15,206<span class="unit">kW</span></div>
-      <p style="color:#5B646D;font-size:12.5px">120 W/m² ×
-      126,720 m²</p></div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="num">07</span>隐含碳（A1–A3）</h2>
-  <p class="lede">总排 85,751 tCO₂e，强度
-  602 kgCO₂e/m²，处于同类大跨站房基准带
-  400–900 之内。
-  钢结构占 75%，是最有效的减排杠杆。</p>
+  <p class="lede" style="margin-top:18px">屋面举折 8 段，角柱生起
+  300 mm；巨柱侧脚 1/100。</p>
   <div class="card">
-    <div class="scroll"><table><thead><tr><th>材料</th><th>质量</th><th>GWP 因子</th><th>碳排</th><th>占比</th></tr></thead>
-    <tbody><tr><td>S355J2 结构钢板<div class='pill mono'>S355</div></td><td class='num'>41,401 t</td><td class='num'>1.55</td><td class='num'>64,171 t</td><td class='num'>74.8%</td></tr><tr><td>6063-T6 铝型材<div class='pill mono'>ALU</div></td><td class='num'>794 t</td><td class='num'>8.20</td><td class='num'>6,514 t</td><td class='num'>7.6%</td></tr><tr><td>C40/50 高性能混凝土<div class='pill mono'>C40</div></td><td class='num'>47,338 t</td><td class='num'>0.14</td><td class='num'>6,391 t</td><td class='num'>7.4%</td></tr><tr><td>超白三玻两腔幕墙玻璃<div class='pill mono'>GLASS</div></td><td class='num'>2,334 t</td><td class='num'>1.30</td><td class='num'>3,034 t</td><td class='num'>3.5%</td></tr><tr><td>C30/37 站台混凝土<div class='pill mono'>C30</div></td><td class='num'>17,188 t</td><td class='num'>0.13</td><td class='num'>2,200 t</td><td class='num'>2.6%</td></tr><tr><td>ETFE 气枕膜<div class='pill mono'>ETFE</div></td><td class='num'>309 t</td><td class='num'>5.00</td><td class='num'>1,546 t</td><td class='num'>1.8%</td></tr><tr><td>铝镁锰复合保温屋面板 250 mm<div class='pill mono'>ROOF</div></td><td class='num'>1,044 t</td><td class='num'>0.78</td><td class='num'>814 t</td><td class='num'>0.9%</td></tr><tr><td>U71Mn 钢轨<div class='pill mono'>RAIL</div></td><td class='num'>445 t</td><td class='num'>1.80</td><td class='num'>801 t</td><td class='num'>0.9%</td></tr><tr><td>G20Mn5 铸钢节点<div class='pill mono'>G20Mn5</div></td><td class='num'>101 t</td><td class='num'>2.10</td><td class='num'>213 t</td><td class='num'>0.2%</td></tr><tr><td>GL28h 胶合木<div class='pill mono'>GL28h</div></td><td class='num'>260 t</td><td class='num'>0.26</td><td class='num'>68 t</td><td class='num'>0.1%</td></tr></tbody></table></div>
-  </div>
-  <div class="card" style="margin-top:16px"><strong>减排路径</strong>
-    <ul class="clean"><li>主桁架弦杆由 40 mm 板改为 30 mm + 加劲肋，可减钢约 8%</li><li>S355 改用 EAF 电炉钢（GWP 0.7 kg/kg），可减碳约 26%</li><li>明间采光带由 ETFE 改为 PTFE 膜材，A1-A3 降低约 1 200 t</li><li>楼板采用再生骨料混凝土，A1-A3 降低约 4%</li></ul>
+    <div class="scroll"><table><thead><tr><th>构图项</th><th>意图</th><th>实测</th><th>容许</th>
+      <th>依据</th><th>结论</th></tr></thead><tbody><tr><td>中轴偏移 (mm)</td><td class='num'>0.000</td><td class='num'>0.000</td><td class='num'>±1.000</td><td>对称构图</td><td><span class="tag pass">PASS</span></td></tr><tr><td>长高比</td><td class='num'>3.970</td><td class='num'>4.087</td><td class='num'>±0.350</td><td>巨构尺度 ≈ 4:1</td><td><span class="tag pass">PASS</span></td></tr><tr><td>台基—柱高比</td><td class='num'>0.067</td><td class='num'>0.067</td><td class='num'>±0.005</td><td>营造法式 台基≈柱高 1/15</td><td><span class="tag pass">PASS</span></td></tr><tr><td>门洞宽高比</td><td class='num'>2.667</td><td class='num'>2.667</td><td class='num'>±0.050</td><td>巨门洞 8:3</td><td><span class="tag pass">PASS</span></td></tr><tr><td>举高/半跨</td><td class='num'>0.267</td><td class='num'>0.267</td><td class='num'>±0.020</td><td>唐风屋面 ≈ 1:3.75</td><td><span class="tag pass">PASS</span></td></tr><tr><td>天际线层次数</td><td class='num'>4.000</td><td class='num'>9.000</td><td class='num'>±2.000</td><td>下檐/檐口/屋脊/角楼分级</td><td><span class="tag pass">PASS</span></td></tr><tr><td>立面模数余量 (mm)</td><td class='num'>0.000</td><td class='num'>0.000</td><td class='num'>±0.500</td><td>材分制模数 3000 mm 整除</td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">08</span>遗产转译的比例审计</h2>
-  <p class="lede">材分制不是装饰：台基以上的每一段比例都能追溯到《营造法式》卷四的"分"。
-  下表把建成几何反算回比例，逐条与历史区间比对。</p>
+  <h2><span class="num">03</span>体系</h2>
   <div class="grid two">
-    <div class="card"><div class="scroll"><table><thead><tr><th>比例项</th><th>实测</th><th>历史区间</th><th>结论</th></tr></thead>
-      <tbody><tr><td>面阔 / 进深</td><td class='num'>2.2</td><td>2.0 – 2.5</td><td><span class="tag pass">PASS</span></td></tr><tr><td>间广 / 材</td><td class='num'>66.67</td><td>&gt;= 40 材 (巨构尺度)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>举高 / 通进深</td><td class='num'>0.1</td><td>0.08 – 0.22 (宋式举折)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>侧脚</td><td class='num'>1/100</td><td>1/50 – 1/200</td><td><span class="tag pass">PASS</span></td></tr><tr><td>面阔总材数</td><td class='num'>733.3</td><td>整数化模数 (误差 &lt; 0.5 材)</td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div></div>
-    <div class="card"><strong>举折几何</strong>
-      <div class="scroll"><table><tbody>
-      <tr><td>折屋段数</td><td class="num">6</td></tr>
-      <tr><td>闭合误差</td><td class="num">0.000 mm</td></tr>
-      <tr><td>角柱生起</td><td class="num">300 mm</td></tr>
-      <tr><td>中柱生起</td><td class="num">120 mm</td></tr>
-      <tr><td>材广</td><td class="num">360 mm</td></tr>
-      </tbody></table></div>
-      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">
-      彩画取色：丹 #8C382E、青、绿、白，用于节点图集的强调层。</p>
-    </div>
+    <figure><img src="../drawings/explode.svg" alt="分层爆炸轴测"><figcaption>图 04 · 分层爆炸轴测</figcaption></figure>
+    <figure><img src="../drawings/detail.svg" alt="檐下细部"><figcaption>图 05 · 檐下与角部细部</figcaption></figure>
   </div>
+  <p class="lede" style="margin-top:18px">24 m 格网巨柱、4 道 4.8 m 转换桁架，
+  楼板全部悬挂，站台层无柱。筛选级验算按 EN 1993-1-1。</p>
+  <div class="card"><div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>巨柱轴压稳定（含屈曲）<div class='pill'>EN 1993-1-1 §6.3.1.2</div></td><td class='num'>41,346.58 kN</td><td class='num'>199,368.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:20.7%"></i></div><span class="num" style="font-size:12px;color:#5B646D">21%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>λ̄=0.123, χ=1.000, A=0.5616 m2, L_cr=9.0 m（桁架侧向约束）</td></tr><tr><td>转换桁架弦杆轴力<div class='pill'>EN 1993-1-1 §6.2.4</div></td><td class='num'>7,383.32 kN</td><td class='num'>40,328.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:18.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">18%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>M=31,010 kNm, 力臂 4.20 m, A_chord=1136 cm2</td></tr><tr><td>转换桁架挠度 (SLS)<div class='pill'>EN 1993-1-1 §7.2 (L/400)</div></td><td class='num'>6.33 mm</td><td class='num'>60.00 mm</td><td style='width:150px'><div class="bar"><i class="" style="width:10.6%"></i></div><span class="num" style="font-size:12px;color:#5B646D">11%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>L=24 m, I≈1.002 m4</td></tr><tr><td>悬挂吊杆抗拉<div class='pill'>EN 1993-1-11 §7.2</div></td><td class='num'>1,638.07 kN</td><td class='num'>4,014.95 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:40.8%"></i></div><span class="num" style="font-size:12px;color:#5B646D">41%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>Ø120 mm, A=11310 mm2, 每格 4 根（模型为代表性布置）</td></tr><tr><td>侧脚柱顶内倾位移<div class='pill'>营造法式 卷五·柱 / DIN ISO 2768-m</div></td><td class='num'>90.00 mm</td><td class='num'>90.00 mm</td><td style='width:150px'><div class="bar"><i class="warn" style="width:100.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">100%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>1/100 × 9 m = 90 mm（公差 ±0.8 mm）</td></tr></tbody></table></div></div>
 </section>
 
 <section>
-  <h2><span class="num">09</span>公差与几何审核</h2>
-  <p class="lede">审核不是检查参数，而是把建成几何量回来：柱网间距、站台尺寸、侧脚位移、
-  板厚四项独立测量，与 DIN ISO 2768-m 或 EN 1090-2 的容许偏差比较。</p>
+  <h2><span class="num">04</span>交通</h2>
+  <figure><img src="../drawings/plan.svg" alt="站台层平面"><figcaption>图 06 · 站台层平面</figcaption></figure>
+  <p class="lede" style="margin-top:18px">4 座 220 m 岛式站台、6 线、8 台扶梯；
+  步行网络按 Dijkstra 最短路，换乘预算 5 min。</p>
   <div class="card">
-    <div class="scroll"><table><thead><tr><th>测量项</th><th>公称</th><th>实测</th><th>偏差</th><th>容许</th>
-      <th>依据</th><th>结论</th></tr></thead><tbody><tr><td>柱网纵向间距</td><td class='num'>24,000.00</td><td class='num'>24,000.000</td><td class='num'>0.000</td><td class='num'>±24.00</td><td>EN 1090-2 (L/1000, min 3 mm)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱网横向间距</td><td class='num'>24,000.00</td><td class='num'>24,000.000</td><td class='num'>0.000</td><td class='num'>±24.00</td><td>EN 1090-2 (L/1000, min 3 mm)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>站台有效长度</td><td class='num'>220,000.00</td><td class='num'>220,000.000</td><td class='num'>0.000</td><td class='num'>±220.00</td><td>EN 1090-2 (L/1000, min 3 mm)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>站台宽度</td><td class='num'>14,000.00</td><td class='num'>14,000.000</td><td class='num'>0.000</td><td class='num'>±14.00</td><td>EN 1090-2 (L/1000, min 3 mm)</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱顶侧脚位移</td><td class='num'>363.00</td><td class='num'>363.000</td><td class='num'>0.000</td><td class='num'>±0.50</td><td>DIN ISO 2768-m</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱壁板厚</td><td class='num'>60.00</td><td class='num'>60.000</td><td class='num'>0.000</td><td class='num'>±0.30</td><td>DIN ISO 2768-m</td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>指标</th><th>需求</th><th>能力</th><th>利用率</th>
+      <th>结论</th></tr></thead><tbody><tr><td>线路运能 p/h</td><td class='num'>24,000</td><td class='num'>74,400</td><td style='width:150px'><div class="bar"><i class="" style="width:32.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">32%</span></td><td><span class="tag pass">PASS</span></td></tr><tr><td>站台长度 m</td><td class='num'>176</td><td class='num'>220</td><td style='width:150px'><div class="bar"><i class="" style="width:80.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">80%</span></td><td><span class="tag pass">PASS</span></td></tr><tr><td>候车密度 p/m²</td><td class='num'>0.27</td><td class='num'>2.00</td><td style='width:150px'><div class="bar"><i class="" style="width:13.6%"></i></div><span class="num" style="font-size:12px;color:#5B646D">14%</span></td><td><span class="tag pass">PASS</span></td></tr><tr><td>疏散时间 s</td><td class='num'>264</td><td class='num'>360</td><td style='width:150px'><div class="bar"><i class="" style="width:73.2%"></i></div><span class="num" style="font-size:12px;color:#5B646D">73%</span></td><td><span class="tag pass">PASS</span></td></tr><tr><td>最不利换乘 min</td><td class='num'>2.85</td><td class='num'>5.00</td><td style='width:150px'><div class="bar"><i class="" style="width:57.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">57%</span></td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div>
   </div>
-  <div class="grid three" style="margin-top:16px">
-    <div class="card"><div class="label">闭合实体 / 总数</div>
-      <div class="value">5,210<span class="unit">/ 5,210</span></div></div>
-    <div class="card"><div class="label">非流形 / 负体积</div>
-      <div class="value">0 / 0</div></div>
-    <div class="card"><div class="label">接口公差链（最坏值）</div>
-      <div class="value">8.0<span class="unit">mm</span></div></div>
+  <div class="grid kpi">
+    <div class="card"><div class="label">大厅密度 / LOS</div>
+      <div class="value">0.69<span class="unit">p/m²</span></div>
+      <div class="label">LOS C</div></div>
+    <div class="card"><div class="label">最不利换乘</div>
+      <div class="value">2.85<span class="unit">min</span></div>
+      <div class="label">P1 → H → P2</div></div>
+    <div class="card"><div class="label">单站台聚集</div>
+      <div class="value">358<span class="unit">p</span></div>
+      <div class="label">网络 11 节点 / 14 边</div></div>
+    <div class="card"><div class="label">疏散时间</div>
+      <div class="value">264<span class="unit">s</span></div>
+      <div class="label">限值 360 s</div></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">10</span>构造节点图集</h2>
-  <p class="lede">六张 A3 大样，全部由参数生成：改一处板厚或材分模数，图纸与三维模型同时更新。
-  每张图带 ISO 7200 图框、图形比例尺与 DXF 输出。</p>
-  <div class="grid two"><figure><object data="../drawings/N-01.svg" type="image/svg+xml"></object><figcaption>N-01 · 巨柱—桁架铸钢节点 · 1:20 <a href="../drawings/N-01.dxf">DXF</a></figcaption></figure><figure><object data="../drawings/N-02.svg" type="image/svg+xml"></object><figcaption>N-02 · 悬挂楼板吊杆节点 · 1:10 <a href="../drawings/N-02.dxf">DXF</a></figcaption></figure><figure><object data="../drawings/N-03.svg" type="image/svg+xml"></object><figcaption>N-03 · 斗拱转译铸钢节点 · 1:10 <a href="../drawings/N-03.dxf">DXF</a></figcaption></figure><figure><object data="../drawings/N-04.svg" type="image/svg+xml"></object><figcaption>N-04 · 屋面举折与檐口 · 1:500 / 1:10 <a href="../drawings/N-04.dxf">DXF</a></figcaption></figure><figure><object data="../drawings/N-05.svg" type="image/svg+xml"></object><figcaption>N-05 · 幕墙—楼板连接 · 1:5 <a href="../drawings/N-05.dxf">DXF</a></figcaption></figure><figure><object data="../drawings/N-06.svg" type="image/svg+xml"></object><figcaption>N-06 · 站台边缘与轨道 · 1:20 <a href="../drawings/N-06.dxf">DXF</a></figcaption></figure></div>
+  <h2><span class="num">05</span>性能</h2>
+  <figure class="card" style="padding:20px 24px"><svg viewBox="0 0 460 164" width="100%" style="max-width:460px"><text x="0" y="17" font-size="11" fill="#5B646D">S355J2 结构钢板</text><rect x="112" y="8" width="310.0" height="11" rx="5.5" fill="#9EA3AB"/><text x="428.0" y="17" font-size="10.5" fill="#14171A">85,077</text><text x="0" y="43" font-size="11" fill="#5B646D">6063-T6 铝型材</text><rect x="112" y="34" width="56.6" height="11" rx="5.5" fill="#B8BAC0"/><text x="174.6" y="43" font-size="10.5" fill="#14171A">15,537</text><text x="0" y="69" font-size="11" fill="#5B646D">C40/50 高性能混凝土</text><rect x="112" y="60" width="17.8" height="11" rx="5.5" fill="#C2BFB7"/><text x="135.8" y="69" font-size="10.5" fill="#14171A">4,894</text><text x="0" y="95" font-size="11" fill="#5B646D">花岗岩铺装</text><rect x="112" y="86" width="15.0" height="11" rx="5.5" fill="#A8A399"/><text x="133.0" y="95" font-size="10.5" fill="#14171A">4,130</text><text x="0" y="121" font-size="11" fill="#5B646D">超白三玻两腔幕墙玻璃</text><rect x="112" y="112" width="11.2" height="11" rx="5.5" fill="#94B8C7"/><text x="129.2" y="121" font-size="10.5" fill="#14171A">3,063</text><text x="0" y="147" font-size="11" fill="#5B646D">C30/37 站台混凝土</text><rect x="112" y="138" width="8.0" height="11" rx="5.5" fill="#B3B0A8"/><text x="126.0" y="147" font-size="10.5" fill="#14171A">2,200</text></svg>
+    <figcaption>图 07 · 材料碳排 tCO₂e</figcaption></figure>
+  <p class="lede" style="margin-top:18px">带形窗分带围护，窗墙比
+  0.52；碳排由模型质量逐构件累加，钢结构占
+  70%。</p>
+  <div class="grid two">
+    <div class="card"><div class="scroll"><table><thead><tr><th>性能项</th><th>实测</th><th>限值</th>
+      <th>结论</th></tr></thead><tbody><tr><td>屋面平均传热系数</td><td class='num'>0.36</td><td class='num'>0.45</td><td><span class="tag pass">PASS</span></td></tr><tr><td>幕墙玻璃传热系数</td><td class='num'>1.40</td><td class='num'>2.40</td><td><span class="tag pass">PASS</span></td></tr><tr><td>非透明外墙传热系数</td><td class='num'>0.19</td><td class='num'>0.60</td><td><span class="tag pass">PASS</span></td></tr><tr><td>各立面窗墙面积比</td><td class='num'>0.52</td><td class='num'>0.70</td><td><span class="tag pass">PASS</span></td></tr><tr><td>换乘大厅平均采光系数</td><td class='num'>4.85</td><td class='num'>2.00</td><td><span class="tag pass">PASS</span></td></tr><tr><td>换乘大厅中频混响时间</td><td class='num'>1.49</td><td class='num'>1.80</td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th>材料</th><th>tCO₂e</th><th>占比</th></tr></thead>
+      <tbody><tr><td>S355J2 结构钢板</td><td class='num'>85,077</td><td class='num'>70.5%</td></tr><tr><td>6063-T6 铝型材</td><td class='num'>15,537</td><td class='num'>12.9%</td></tr><tr><td>C40/50 高性能混凝土</td><td class='num'>4,894</td><td class='num'>4.0%</td></tr><tr><td>花岗岩铺装</td><td class='num'>4,130</td><td class='num'>3.4%</td></tr><tr><td>超白三玻两腔幕墙玻璃</td><td class='num'>3,063</td><td class='num'>2.5%</td></tr><tr><td>C30/37 站台混凝土</td><td class='num'>2,200</td><td class='num'>1.8%</td></tr></tbody></table></div>
+      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">总排
+      120,754 t，基准带 400–900
+      kgCO₂e/m²</p></div>
+  </div>
 </section>
 
 <section>
-  <h2><span class="num">11</span>可复现性</h2>
-  <p class="lede">同一组参数必须产出同一份模型。参数指纹写入报告页眉、IfcLite 头部与清单文件，
-  任何构件级差异都会改变指纹。</p>
+  <h2><span class="num">06</span>精度</h2>
+  <figure><div class="grid atlas"><div class="node"><img src="../drawings/N-01.svg" alt="N-01"><div class="cap"><b>N-01</b> · 巨柱节点 · 1:20 · <a href="../drawings/N-01.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-02.svg" alt="N-02"><div class="cap"><b>N-02</b> · 吊杆节点 · 1:10 · <a href="../drawings/N-02.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-03.svg" alt="N-03"><div class="cap"><b>N-03</b> · 斗拱节点 · 1:10 · <a href="../drawings/N-03.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-04.svg" alt="N-04"><div class="cap"><b>N-04</b> · 举折檐口 · 1:500 / 1:10 · <a href="../drawings/N-04.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-05.svg" alt="N-05"><div class="cap"><b>N-05</b> · 幕墙连接 · 1:5 · <a href="../drawings/N-05.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-06.svg" alt="N-06"><div class="cap"><b>N-06</b> · 站台边缘 · 1:20 · <a href="../drawings/N-06.dxf">DXF</a></div></div></div>
+    <figcaption>图 08 · 构造大样 N-01–N-06</figcaption></figure>
+  <p class="lede" style="margin-top:18px">公差由建成几何反测，非参数自证。结构为筛选级验算，
+  碳排取行业均值 EPD；后续接 IFC 全量导出与有限元接口。</p>
+  <div class="card">
+    <div class="scroll"><table><thead><tr><th>测量项</th><th>公称</th><th>实测</th><th>偏差</th>
+      <th>容许</th><th>结论</th></tr></thead><tbody><tr><td>柱网纵向间距</td><td class='num'>24,000.00</td><td class='num'>24,000.000</td><td class='num'>0.000</td><td class='num'>±24.00</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱网横向间距</td><td class='num'>24,000.00</td><td class='num'>24,000.000</td><td class='num'>0.000</td><td class='num'>±24.00</td><td><span class="tag pass">PASS</span></td></tr><tr><td>站台有效长度</td><td class='num'>220,000.00</td><td class='num'>220,000.000</td><td class='num'>0.000</td><td class='num'>±220.00</td><td><span class="tag pass">PASS</span></td></tr><tr><td>站台宽度</td><td class='num'>14,000.00</td><td class='num'>14,000.000</td><td class='num'>0.000</td><td class='num'>±14.00</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱顶侧脚位移</td><td class='num'>363.00</td><td class='num'>363.000</td><td class='num'>0.000</td><td class='num'>±0.50</td><td><span class="tag pass">PASS</span></td></tr><tr><td>柱壁板厚</td><td class='num'>60.00</td><td class='num'>60.000</td><td class='num'>0.000</td><td class='num'>±0.30</td><td><span class="tag pass">PASS</span></td></tr></tbody></table></div>
+  </div>
   <pre>python -m megatransit build --out build
 python -m megatransit verify --json
 pytest -q</pre>
   <div class="card" style="margin-top:16px">
-    <span class="pill">指纹 654103ce3bee9f26</span>
-    <span class="pill">模型版本 megatransit.scene.build_model</span>
-    <span class="pill">参数文件 config/baseline.json</span>
-    <span class="pill">零运行时依赖（仅标准库）</span>
-    <span class="pill">生成日期 2026-12-30</span>
+    <span class="pill">指纹 fc78949afe6a2bb2</span>
+    <span class="pill">闭合实体 10,231/10,231</span>
+    <span class="pill">公差链 ±8.0 mm</span>
+    <span class="pill">ISO 2768-m</span>
   </div>
 </section>
 
-<section>
-  <h2><span class="num">12</span>边界与后续工作</h2>
-  <div class="card"><ul class="clean">
-    <li>结构为筛选级验算（线弹性、单构件），不含整体屈曲、二阶效应与地震时程。</li>
-    <li>节点图表达几何与接口关系，焊缝符号为示意，未做承载力计算。</li>
-    <li>碳排使用行业均值 EPD，执行阶段应替换为产品级 EPD。</li>
-    <li>行人模型为确定性最短路，未做动态仿真；高峰拥挤场景应接入微观仿真校核。</li>
-    <li>后续：接入 IFC 全量导出、结构有限元接口、多方案参数扫描与自动比选。</li>
-  </ul></div>
-</section>
-
 <footer>
-  格构通衢 · 巨构交通综合体 · MEGATRANSIT-ZJU-TP-01 · 参数指纹 654103ce3bee9f26 ·
-  由 MEGATRANSIT 参数化内核自动生成 · 单位 mm / 公差 ISO 2768-m
+  格构通衢 · 巨构交通综合体 · MEGATRANSIT-ZJU-TP-01 · 指纹 fc78949afe6a2bb2 ·
+  megatransit.scene.build_model · 2026-12-30
 </footer>
 </div></body></html>

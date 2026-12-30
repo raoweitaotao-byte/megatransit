@@ -13,7 +13,7 @@
     "mezzanine": 18000.0,
     "sky": 27000.0,
     "roof_eave": 36000.0,
-    "roof_ridge": 48000.0
+    "roof_ridge": 52000.0
   },
   "frame": {
     "column_w_mm": 2400.0,
@@ -53,9 +53,9 @@
     "cai_fen": 15,
     "side_lean_ratio": 0.01,
     "shengqi_step_mm": 60.0,
-    "roof_rise_mm": 12000.0,
-    "roof_segments": 6,
-    "roof_slope_ratio": 1.25,
+    "roof_rise_mm": 16000.0,
+    "roof_segments": 8,
+    "roof_slope_ratio": 1.12,
     "bracket_sets": 8,
     "bay_widening": 1.15,
     "palette": [
@@ -64,6 +64,31 @@
       "绿",
       "白"
     ]
+  },
+  "aesthetic": {
+    "podium_height_mm": 2400.0,
+    "podium_ring_mm": 3600.0,
+    "podium_step_mm": 600.0,
+    "podium_socle_mm": 450.0,
+    "lower_eave_z_mm": 27000.0,
+    "lower_eave_overhang_mm": 5400.0,
+    "upper_eave_overhang_mm": 5400.0,
+    "eave_upturn_mm": 2800.0,
+    "eave_upturn_bays": 2,
+    "ridge_z_mm": 52000.0,
+    "ridge_height_mm": 1600.0,
+    "chiwei_height_mm": 7200.0,
+    "fly_rafter_step_mm": 1200.0,
+    "fly_rafter_len_mm": 2400.0,
+    "tower_w_mm": 12000.0,
+    "tower_h_mm": 12000.0,
+    "gate_bays": 3,
+    "gate_height_mm": 27000.0,
+    "mullion_module_mm": 3000.0,
+    "screen_h_mm": 2400.0,
+    "tactile_w_mm": 300.0,
+    "catenary_step_mm": 24000.0,
+    "flow_inlay_w_mm": 120.0
   },
   "environment": {
     "city": "杭州",
@@ -81,9 +106,10 @@
   "derived": {
     "length_mm": 264000.0,
     "width_mm": 120000.0,
-    "height_mm": 48000.0,
+    "height_mm": 52000.0,
     "gross_floor_area_m2": 142560.0,
     "cai_mm": 360.0,
-    "model_version": "1.0.0"
+    "total_height_mm": 66480.0,
+    "model_version": "1.1.0"
   }
 }

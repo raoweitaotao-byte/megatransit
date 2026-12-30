@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..kernel.solid import Solid, beam, built_up_member, hexahedron
+from ..kernel.solid import Solid, beam, box, built_up_member, hexahedron
 from ..kernel.vec import Vec3
 from ..params import ProjectParams
 from .entity import Assembly, Element, IdFactory
@@ -131,6 +131,40 @@ def build(params: ProjectParams, ids: IdFactory) -> Assembly:
                 reference="EN 10025-2 / EN 1090-2 EXC3",
                 note="2.4 m 焊接箱形柱，板厚 60 mm，柱头内倾 1/100",
             ))
+
+    # -- 1b. column bases: 靴板 + 加劲肋 -----------------------------------
+    base_solids: list[Solid] = []
+    hw = f.column_w_mm / 2.0
+    plate_t, rib_l, rib_h, rib_t = 80.0, 700.0, 800.0, 40.0
+    for ix in range(g.bays_long + 1):
+        for iy in range(g.bays_wide + 1):
+            x, y = g.node_xy(ix, iy)
+            base_solids.append(box(x - hw - 200.0, y - hw - 200.0, 0.0,
+                                   f.column_w_mm + 400.0, f.column_w_mm + 400.0,
+                                   plate_t, label="base-plate"))
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if dx:
+                    base_solids.append(box(
+                        x + dx * hw - (rib_l if dx < 0 else 0.0),
+                        y - rib_t / 2.0, plate_t, rib_l, rib_t, rib_h,
+                        label="base-rib"))
+                else:
+                    base_solids.append(box(
+                        x - rib_t / 2.0,
+                        y + dy * hw - (rib_l if dy < 0 else 0.0),
+                        plate_t, rib_t, rib_l, rib_h, label="base-rib"))
+    asm.add(Element(
+        id=ids.next("BP"),
+        name_zh="巨柱柱脚靴板与加劲肋",
+        name_en="Column base plates and stiffeners",
+        ifc_class="IfcPlate",
+        level="L0",
+        material_key="S355",
+        solids=base_solids,
+        tags=("primary", "connection", "柱脚"),
+        reference="EN 1993-1-8 / EN 1090-2",
+        note="80 mm 靴板 + 四面 40 mm 加劲肋，柱脚刚接",
+    ))
 
     # -- 2. transfer trusses ----------------------------------------------
     long_lines = list(range(0, g.bays_long + 1, f.truss_grid_step))

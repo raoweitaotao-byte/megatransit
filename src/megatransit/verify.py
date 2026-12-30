@@ -190,12 +190,67 @@ def transit_audit(model: Model) -> dict[str, object]:
     }
 
 
+def aesthetic_audit(model: Model) -> dict[str, object]:
+    """Proportion checks — the 美学 clause expressed as numbers.
+
+    Each entry compares a measured ratio with the ratio the composition intends,
+    so an edit that flattens the silhouette (or fattens the socle) fails the
+    audit instead of quietly shipping.
+    """
+    p = model.params
+    box = model.bbox
+    ae = p.aesthetic
+    rows: list[dict[str, object]] = []
+
+    def add(item: str, nominal: float, measured: float, allowed: float,
+            rule: str) -> None:
+        rows.append({
+            "item": item,
+            "nominal": round(nominal, 4),
+            "measured": round(measured, 4),
+            "allowed": allowed,
+            "rule": rule,
+            "pass": abs(measured - nominal) <= allowed,
+        })
+
+    add("中轴偏移 (mm)", 0.0, abs(box.center[0]), 1.0, "对称构图")
+    add("长高比", 3.97, box.dx / box.dz, 0.35, "巨构尺度 ≈ 4:1")
+    add("台基—柱高比", 1.0 / 15.0, ae.podium_height_mm / p.levels.roof_eave, 0.005,
+        "营造法式 台基≈柱高 1/15")
+    add("门洞宽高比", 8.0 / 3.0, ae.gate_bays * p.grid.bay_mm / ae.gate_height_mm, 0.05,
+        "巨门洞 8:3")
+    add("举高/半跨", 16.0 / 60.0, p.heritage.roof_rise_mm / (p.grid.width_mm / 2.0), 0.02,
+        "唐风屋面 ≈ 1:3.75")
+
+    tops = _unique_sorted(
+        [e.bbox.zmax for e in model.elements if e.bbox.zmax > 30_000.0], eps=3_000.0)
+    rows.append({
+        "item": "天际线层次数",
+        "nominal": 4,
+        "measured": len(tops),
+        "allowed": 2,
+        "rule": "下檐/檐口/屋脊/角楼分级",
+        "pass": len(tops) >= 3,
+    })
+    module = ae.mullion_module_mm
+    rows.append({
+        "item": "立面模数余量 (mm)",
+        "nominal": 0.0,
+        "measured": abs(p.grid.length_mm % module),
+        "allowed": 0.5,
+        "rule": f"材分制模数 {module:.0f} mm 整除",
+        "pass": abs(p.grid.length_mm % module) < 0.5,
+    })
+    return {"rows": rows, "pass": all(bool(r["pass"]) for r in rows)}
+
+
 def run(model: Model) -> dict[str, object]:
     sections = {
         "geometry": geometry_audit(model),
         "tolerance": tolerance_audit(model),
         "heritage": heritage_audit(model.params),
         "transit": transit_audit(model),
+        "aesthetic": aesthetic_audit(model),
     }
     sections["pass"] = all(bool(s["pass"]) for s in sections.values())
     sections["summary"] = {

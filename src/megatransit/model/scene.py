@@ -9,25 +9,34 @@ from __future__ import annotations
 
 from ..kernel.solid import Solid
 from ..kernel.vec import Vec3
-from ..params import ProjectParams
-from . import envelope, floors, megaframe, transit
+from ..params import GridParams, ProjectParams
+from . import envelope, floors, megaframe, monument, ornament, transit
 from .entity import Assembly, Element, IdFactory, Model
 from .heritage import bracket_node, shengqi_lift
 
-#: column heads that receive a translated bracket set (斗拱攒)
-BRACKET_NODES: tuple[tuple[int, int], ...] = (
-    (0, 0), (2, 0), (8, 0), (11, 0),
-    (0, 5), (2, 5), (8, 5), (11, 5),
-)
 
-ASSEMBLY_ORDER: tuple[str, ...] = ("A-01", "A-02", "A-03", "A-04", "A-05")
+def bracket_nodes(g: GridParams) -> tuple[tuple[int, int], ...]:
+    """Every perimeter column head — a continuous bracket course at the eave."""
+    return tuple(
+        (ix, iy)
+        for ix in range(g.bays_long + 1)
+        for iy in range(g.bays_wide + 1)
+        if ix in (0, g.bays_long) or iy in (0, g.bays_wide)
+    )
+
+
+#: default-grid bracket positions (kept for backwards compatibility)
+BRACKET_NODES: tuple[tuple[int, int], ...] = bracket_nodes(GridParams())
+
+ASSEMBLY_ORDER: tuple[str, ...] = ("A-01", "A-02", "A-03", "A-04", "A-05",
+                                   "A-06", "A-07", "A-08")
 
 
 def build_brackets(params: ProjectParams, ids: IdFactory) -> Assembly:
     """A-05 遗产转译节点 — 8 bracket sets cast in steel at the eave columns."""
     g, lv = params.grid, params.levels
     asm = Assembly("A-05", "遗产转译节点", "Heritage translation nodes")
-    for ix, iy in BRACKET_NODES:
+    for ix, iy in bracket_nodes(g):
         x, y = g.node_xy(ix, iy)
         z = lv.roof_eave + shengqi_lift(ix, iy, g, params.heritage)
         outward = Vec3(0.0, -1.0 if iy == 0 else 1.0, 0.0)
@@ -55,7 +64,8 @@ def build_model(params: ProjectParams | None = None) -> Model:
     ids = IdFactory(p.project_code)
     root = Assembly("A-00", p.project_name_zh, p.project_name_en)
     for builder in (megaframe.build, floors.build, envelope.build,
-                    transit.build, build_brackets):
+                    transit.build, build_brackets, ornament.build,
+                    monument.build_podium, monument.build_portal):
         root.add_child(builder(p, ids))
     return Model(
         params=p,

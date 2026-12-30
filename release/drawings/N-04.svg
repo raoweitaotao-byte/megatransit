@@ -17,31 +17,39 @@
 <line x1="214.000" y1="253.000" x2="404.000" y2="253.000" stroke="#111417" stroke-width="0.7"/>
 <line x1="314.000" y1="281.000" x2="314.000" y2="253.000" stroke="#111417" stroke-width="0.7"/>
 <line x1="254.000" y1="281.000" x2="254.000" y2="267.000" stroke="#111417" stroke-width="0.7"/>
-<line x1="40.000" y1="108.000" x2="60.000" y2="110.132" stroke="#111417" stroke-width="0.5"/>
-<line x1="60.000" y1="110.132" x2="80.000" y2="112.796" stroke="#111417" stroke-width="0.5"/>
-<line x1="80.000" y1="112.796" x2="100.000" y2="116.127" stroke="#111417" stroke-width="0.5"/>
-<line x1="100.000" y1="116.127" x2="120.000" y2="120.290" stroke="#111417" stroke-width="0.5"/>
-<line x1="120.000" y1="120.290" x2="140.000" y2="125.495" stroke="#111417" stroke-width="0.5"/>
-<line x1="140.000" y1="125.495" x2="160.000" y2="132.000" stroke="#111417" stroke-width="0.5"/>
-<line x1="40.000" y1="108.240" x2="40.000" y2="107.760" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="60.000" y1="110.372" x2="60.000" y2="109.892" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="80.000" y1="113.036" x2="80.000" y2="112.556" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="100.000" y1="116.367" x2="100.000" y2="115.887" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="120.000" y1="120.530" x2="120.000" y2="120.050" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="140.000" y1="125.735" x2="140.000" y2="125.255" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="40.000" y1="100.000" x2="55.000" y2="102.602" stroke="#111417" stroke-width="0.5"/>
+<line x1="55.000" y1="102.602" x2="70.000" y2="105.516" stroke="#111417" stroke-width="0.5"/>
+<line x1="70.000" y1="105.516" x2="85.000" y2="108.779" stroke="#111417" stroke-width="0.5"/>
+<line x1="85.000" y1="108.779" x2="100.000" y2="112.434" stroke="#111417" stroke-width="0.5"/>
+<line x1="100.000" y1="112.434" x2="115.000" y2="116.528" stroke="#111417" stroke-width="0.5"/>
+<line x1="115.000" y1="116.528" x2="130.000" y2="121.113" stroke="#111417" stroke-width="0.5"/>
+<line x1="130.000" y1="121.113" x2="145.000" y2="126.248" stroke="#111417" stroke-width="0.5"/>
+<line x1="145.000" y1="126.248" x2="160.000" y2="132.000" stroke="#111417" stroke-width="0.5"/>
+<line x1="40.000" y1="100.240" x2="40.000" y2="99.760" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="55.000" y1="102.842" x2="55.000" y2="102.362" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="70.000" y1="105.756" x2="70.000" y2="105.276" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="85.000" y1="109.019" x2="85.000" y2="108.539" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="100.000" y1="112.674" x2="100.000" y2="112.194" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="115.000" y1="116.768" x2="115.000" y2="116.288" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="130.000" y1="121.353" x2="130.000" y2="120.873" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="145.000" y1="126.488" x2="145.000" y2="126.008" stroke="#B0483C" stroke-width="0.18"/>
 <line x1="160.000" y1="132.240" x2="160.000" y2="131.760" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="40.000" y1="108.000" x2="20.000" y2="110.132" stroke="#111417" stroke-width="0.5"/>
-<line x1="20.000" y1="110.132" x2="0.000" y2="112.796" stroke="#111417" stroke-width="0.5"/>
-<line x1="0.000" y1="112.796" x2="-20.000" y2="116.127" stroke="#111417" stroke-width="0.5"/>
-<line x1="-20.000" y1="116.127" x2="-40.000" y2="120.290" stroke="#111417" stroke-width="0.5"/>
-<line x1="-40.000" y1="120.290" x2="-60.000" y2="125.495" stroke="#111417" stroke-width="0.5"/>
-<line x1="-60.000" y1="125.495" x2="-80.000" y2="132.000" stroke="#111417" stroke-width="0.5"/>
-<line x1="40.000" y1="108.240" x2="40.000" y2="107.760" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="60.000" y1="110.372" x2="60.000" y2="109.892" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="80.000" y1="113.036" x2="80.000" y2="112.556" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="100.000" y1="116.367" x2="100.000" y2="115.887" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="120.000" y1="120.530" x2="120.000" y2="120.050" stroke="#B0483C" stroke-width="0.18"/>
-<line x1="140.000" y1="125.735" x2="140.000" y2="125.255" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="40.000" y1="100.000" x2="25.000" y2="102.602" stroke="#111417" stroke-width="0.5"/>
+<line x1="25.000" y1="102.602" x2="10.000" y2="105.516" stroke="#111417" stroke-width="0.5"/>
+<line x1="10.000" y1="105.516" x2="-5.000" y2="108.779" stroke="#111417" stroke-width="0.5"/>
+<line x1="-5.000" y1="108.779" x2="-20.000" y2="112.434" stroke="#111417" stroke-width="0.5"/>
+<line x1="-20.000" y1="112.434" x2="-35.000" y2="116.528" stroke="#111417" stroke-width="0.5"/>
+<line x1="-35.000" y1="116.528" x2="-50.000" y2="121.113" stroke="#111417" stroke-width="0.5"/>
+<line x1="-50.000" y1="121.113" x2="-65.000" y2="126.248" stroke="#111417" stroke-width="0.5"/>
+<line x1="-65.000" y1="126.248" x2="-80.000" y2="132.000" stroke="#111417" stroke-width="0.5"/>
+<line x1="40.000" y1="100.240" x2="40.000" y2="99.760" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="55.000" y1="102.842" x2="55.000" y2="102.362" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="70.000" y1="105.756" x2="70.000" y2="105.276" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="85.000" y1="109.019" x2="85.000" y2="108.539" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="100.000" y1="112.674" x2="100.000" y2="112.194" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="115.000" y1="116.768" x2="115.000" y2="116.288" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="130.000" y1="121.353" x2="130.000" y2="120.873" stroke="#B0483C" stroke-width="0.18"/>
+<line x1="145.000" y1="126.488" x2="145.000" y2="126.008" stroke="#B0483C" stroke-width="0.18"/>
 <line x1="160.000" y1="132.240" x2="160.000" y2="131.760" stroke="#B0483C" stroke-width="0.18"/>
 <line x1="-84.000" y1="132.000" x2="164.000" y2="132.000" stroke="#B0483C" stroke-width="0.18"/>
 <line x1="-80.000" y1="135.600" x2="-80.000" y2="138.412" stroke="#3C6E8F" stroke-width="0.18"/>
@@ -50,10 +58,10 @@
 <polygon points="-80.000,138.400 -76.000,137.275 -76.000,139.525" fill="#3C6E8F" stroke="none"/>
 <polygon points="160.000,138.400 156.000,137.275 156.000,139.525" fill="#3C6E8F" stroke="none"/>
 <line x1="168.000" y1="132.000" x2="171.212" y2="132.000" stroke="#3C6E8F" stroke-width="0.18"/>
-<line x1="168.000" y1="108.000" x2="171.212" y2="108.000" stroke="#3C6E8F" stroke-width="0.18"/>
-<line x1="171.200" y1="132.000" x2="171.200" y2="108.000" stroke="#3C6E8F" stroke-width="0.18"/>
+<line x1="168.000" y1="100.000" x2="171.212" y2="100.000" stroke="#3C6E8F" stroke-width="0.18"/>
+<line x1="171.200" y1="132.000" x2="171.200" y2="100.000" stroke="#3C6E8F" stroke-width="0.18"/>
 <polygon points="171.200,132.000 172.325,128.000 170.075,128.000" fill="#3C6E8F" stroke="none"/>
-<polygon points="171.200,108.000 172.325,112.000 170.075,112.000" fill="#3C6E8F" stroke="none"/>
+<polygon points="171.200,100.000 172.325,104.000 170.075,104.000" fill="#3C6E8F" stroke="none"/>
 <line x1="60.000" y1="237.000" x2="310.000" y2="237.000" stroke="#111417" stroke-width="0.5"/>
 <line x1="310.000" y1="237.000" x2="310.000" y2="212.000" stroke="#111417" stroke-width="0.5"/>
 <line x1="310.000" y1="212.000" x2="60.000" y2="212.000" stroke="#111417" stroke-width="0.5"/>
@@ -194,10 +202,10 @@
 <text x="318.000" y="269.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.40" fill="#111417" text-anchor="start" dominant-baseline="middle">公差 ISO 2768-m</text>
 <text x="218.000" y="277.800" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.20" fill="#111417" text-anchor="start" dominant-baseline="middle">Rev. A</text>
 <text x="20.000" y="12.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="3.00" fill="#111417" text-anchor="start" dominant-baseline="middle">格构通衢 · 巨构交通综合体  |  MEGATRANSIT-ZJU-TP-01</text>
-<text x="20.000" y="17.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.40" fill="#111417" text-anchor="start" dominant-baseline="middle">参数指纹 654103ce3bee9f26</text>
+<text x="20.000" y="17.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.40" fill="#111417" text-anchor="start" dominant-baseline="middle">参数指纹 fc78949afe6a2bb2</text>
 <text x="40.000" y="138.397" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.50" fill="#3C6E8F" text-anchor="middle" dominant-baseline="middle">120000</text>
-<text x="171.203" y="120.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.50" fill="#3C6E8F" text-anchor="middle" dominant-baseline="middle">12000</text>
-<text x="-76.000" y="103.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.60" fill="#111417" text-anchor="start" dominant-baseline="middle">举折 6 段，斜率递增比 1.25</text>
+<text x="171.203" y="116.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.50" fill="#3C6E8F" text-anchor="middle" dominant-baseline="middle">16000</text>
+<text x="-76.000" y="103.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.60" fill="#111417" text-anchor="start" dominant-baseline="middle">举折 8 段，斜率递增比 1.12</text>
 <text x="-76.000" y="110.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.60" fill="#111417" text-anchor="start" dominant-baseline="middle">檐口 36.000 / 屋脊 48.000</text>
 <text x="42.160" y="267.000" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.50" fill="#3C6E8F" text-anchor="middle" dominant-baseline="middle">600</text>
 <text x="185.000" y="178.840" font-family="Inter, Segoe UI, PingFang SC, sans-serif" font-size="2.50" fill="#3C6E8F" text-anchor="middle" dominant-baseline="middle">2500</text>

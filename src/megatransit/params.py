@@ -15,7 +15,7 @@ import json
 from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
-MODEL_VERSION = "1.0.0"
+MODEL_VERSION = "1.1.0"
 
 
 class ParamError(ValueError):
@@ -70,8 +70,8 @@ class LevelParams:
     concourse: float = 9_000.0     # L1 换乘大厅
     mezzanine: float = 18_000.0    # L2 城市轨道站厅
     sky: float = 27_000.0          # L3 城市连廊 / 空中客厅
-    roof_eave: float = 36_000.0    # L4 檐口
-    roof_ridge: float = 48_000.0   # 屋脊
+    roof_eave: float = 36_000.0    # L4 上檐檐口
+    roof_ridge: float = 52_000.0   # 屋脊（举高 16 m，长高比 264:52 ≈ 5:1）
 
     def __post_init__(self) -> None:
         seq = [self.platform, self.concourse, self.mezzanine, self.sky, self.roof_eave]
@@ -158,9 +158,9 @@ class HeritageParams:
     cai_fen: int = 15                    # 材广十五分
     side_lean_ratio: float = 0.010       # 侧脚 1/100
     shengqi_step_mm: float = 60.0        # 生起，逐间递增
-    roof_rise_mm: float = 12_000.0       # 举高
-    roof_segments: int = 6               # 折屋段数
-    roof_slope_ratio: float = 1.25       # 相邻段斜率递增比 (举折)
+    roof_rise_mm: float = 16_000.0       # 举高（原 12 m，抬高以强化巍峨感）
+    roof_segments: int = 8               # 折屋段数（原 6 折，加密使曲线更柔）
+    roof_slope_ratio: float = 1.12       # 相邻段斜率递增比 (举折：檐缓脊陡)
     bracket_sets: int = 8                # 转译为铸钢节点的斗拱攒数
     bay_widening: float = 1.15           # 明间加广系数
     palette: tuple[str, ...] = ("丹", "青", "绿", "白")
@@ -178,6 +178,76 @@ class HeritageParams:
             raise ParamError("举折 requires at least two segments")
         if self.roof_slope_ratio <= 1.0:
             raise ParamError("举折 requires a monotonically steepening slope")
+
+
+@dataclass(frozen=True)
+class AestheticParams:
+    """Monumental-form controls — the "史诗级" layer of the design.
+
+    These parameters do not carry load and are deliberately separated from
+    :class:`FrameParams`: they belong to the architecture of the silhouette
+    (台基 / 重檐 / 起翘 / 脊饰 / 角楼 / 巨门洞) and every one of them is
+    expressed through the same 材分制 module so the composition stays
+    measurable rather than a matter of taste.
+    """
+
+    podium_height_mm: float = 2_400.0        # 台基高（须弥座三段总高）
+    podium_ring_mm: float = 3_600.0          # 台基外扩（十材）
+    podium_step_mm: float = 600.0            # 每级踏步高（4 级上至 2.4 m）
+    podium_socle_mm: float = 450.0           # 须弥座束腰线脚高
+
+    lower_eave_z_mm: float = 27_000.0        # 下檐标高（L3 连廊顶）
+    lower_eave_overhang_mm: float = 5_400.0  # 下檐出挑（15 材）
+    upper_eave_overhang_mm: float = 5_400.0  # 上檐出挑
+    eave_upturn_mm: float = 2_800.0          # 翼角起翘
+    eave_upturn_bays: int = 2                # 起翘影响端部间数
+
+    ridge_z_mm: float = 52_000.0             # 屋脊标高（须等于 LevelParams.roof_ridge）
+    ridge_height_mm: float = 1_600.0         # 正脊高
+    chiwei_height_mm: float = 7_200.0        # 鸱尾高（20 材）
+    fly_rafter_step_mm: float = 1_200.0      # 飞椽间距
+    fly_rafter_len_mm: float = 2_400.0       # 飞椽出挑
+
+    tower_w_mm: float = 12_000.0             # 角楼平面尺寸
+    tower_h_mm: float = 12_000.0             # 角楼超出屋脊的高度
+    gate_bays: int = 3                       # 巨门洞占中轴间数
+    gate_height_mm: float = 27_000.0         # 巨门洞净高（三层通高）
+
+    mullion_module_mm: float = 3_000.0       # 立面竖挺模数（间广八等分）
+    screen_h_mm: float = 2_400.0             # 全高屏蔽门高
+    tactile_w_mm: float = 300.0              # 盲道宽
+    catenary_step_mm: float = 24_000.0       # 接触网门架间距
+    flow_inlay_w_mm: float = 120.0           # 流线铜条宽
+
+    def __post_init__(self) -> None:
+        if self.podium_height_mm < 0:
+            raise ParamError("podium height must not be negative")
+        if not 0 < self.gate_bays < 11 or self.gate_bays % 2 == 0:
+            raise ParamError("gate_bays must be odd and inside the bay count")
+        if self.eave_upturn_bays < 1:
+            raise ParamError("at least one bay must participate in the upturn")
+        if self.chiwei_height_mm <= 0 or self.ridge_height_mm <= 0:
+            raise ParamError("ridge ornaments must have positive height")
+        if self.podium_step_mm <= 0:
+            raise ParamError("podium step must be positive")
+
+    @property
+    def podium_steps(self) -> int:
+        return max(1, int(round(self.podium_height_mm / self.podium_step_mm)))
+
+    @property
+    def roof_height_mm(self) -> float:
+        """正脊 + 鸱尾顶 — the roof's own highest point."""
+        return self.ridge_z_mm + self.ridge_height_mm + self.chiwei_height_mm
+
+    @property
+    def total_height_mm(self) -> float:
+        """Finial of the corner towers — the number the skyline is judged on."""
+        return max(self.roof_height_mm, self.tower_top_mm + 2_480.0)
+
+    @property
+    def tower_top_mm(self) -> float:
+        return self.ridge_z_mm + self.tower_h_mm
 
 
 @dataclass(frozen=True)
@@ -208,8 +278,16 @@ class ProjectParams:
     frame: FrameParams = field(default_factory=FrameParams)
     transit: TransitParams = field(default_factory=TransitParams)
     heritage: HeritageParams = field(default_factory=HeritageParams)
+    aesthetic: AestheticParams = field(default_factory=AestheticParams)
     environment: EnvironmentParams = field(default_factory=EnvironmentParams)
     tolerance_class: str = "m"
+
+    def __post_init__(self) -> None:
+        if abs(self.aesthetic.ridge_z_mm - self.levels.roof_ridge) > 1e-6:
+            raise ParamError(
+                "aesthetic.ridge_z_mm must equal levels.roof_ridge "
+                f"({self.aesthetic.ridge_z_mm:.0f} != {self.levels.roof_ridge:.0f})"
+            )
 
     # -- derived -----------------------------------------------------------
     @property
@@ -230,6 +308,7 @@ class ProjectParams:
             "height_mm": self.building_height_mm,
             "gross_floor_area_m2": round(self.gross_floor_area_m2, 1),
             "cai_mm": self.heritage.cai_mm,
+            "total_height_mm": self.aesthetic.total_height_mm,
             "model_version": MODEL_VERSION,
         }
         return data
@@ -251,6 +330,7 @@ class ProjectParams:
             ("frame", FrameParams),
             ("transit", TransitParams),
             ("heritage", HeritageParams),
+            ("aesthetic", AestheticParams),
             ("environment", EnvironmentParams),
         ):
             if key in data:

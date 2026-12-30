@@ -7,7 +7,7 @@ import pytest
 from megatransit import verify
 from megatransit.analysis import overall_pass, run_all
 from megatransit.model import materials
-from megatransit.model.scene import BRACKET_NODES, build_model
+from megatransit.model.scene import bracket_nodes, build_model
 
 
 def test_element_and_solid_counts(model):
@@ -21,7 +21,9 @@ def test_envelope_matches_the_parameter_grid(model):
     p = model.params
     assert box.dx >= p.grid.length_mm
     assert box.dy >= p.grid.width_mm
-    assert box.dz == pytest.approx(p.levels.roof_ridge + 650.0, abs=1_200.0)
+    # the silhouette is topped by the corner-tower finial, which rises
+    # 2 480 mm above the tower top
+    assert box.dz == pytest.approx(p.aesthetic.tower_top_mm + 2_480.0, abs=1_200.0)
     assert box.zmin == pytest.approx(0.0, abs=1.0)
 
 
@@ -37,14 +39,15 @@ def test_all_solids_are_watertight(model):
     assert all(s.is_closed() for s in solids)
 
 
-def test_assemblies_are_the_declared_five(model):
+def test_assemblies_are_the_declared_eight(model):
     codes = [child.code for child in model.root.children]
-    assert codes == ["A-01", "A-02", "A-03", "A-04", "A-05"]
+    assert codes == ["A-01", "A-02", "A-03", "A-04", "A-05", "A-06",
+                     "A-07", "A-08"]
 
 
 def test_heritage_nodes_are_present(model):
-    brackets = [e for e in model.elements if "heritage" in e.tags]
-    assert len(brackets) == len(BRACKET_NODES)
+    brackets = [e for e in model.elements if "cast-node" in e.tags]
+    assert len(brackets) == len(bracket_nodes(model.params.grid))
     for element in brackets:
         assert len(element.solids) == 11
 

@@ -1,14 +1,14 @@
 {
-  "dead_load_kpa": 7.653,
+  "dead_load_kpa": 8.849,
   "live_load_kpa": 4.0,
   "steel_grade": "S355J2",
   "checks": [
     {
       "name": "巨柱轴压稳定（含屈曲）",
       "unit": "kN",
-      "demand": 37627.813,
+      "demand": 41346.584,
       "capacity": 199368.0,
-      "utilisation": 0.189,
+      "utilisation": 0.207,
       "verdict": "PASS",
       "reference": "EN 1993-1-1 §6.3.1.2",
       "note": "λ̄=0.123, χ=1.000, A=0.5616 m2, L_cr=9.0 m（桁架侧向约束）"
@@ -16,19 +16,19 @@
     {
       "name": "转换桁架弦杆轴力",
       "unit": "kN",
-      "demand": 6719.252,
+      "demand": 7383.319,
       "capacity": 40328.0,
-      "utilisation": 0.167,
+      "utilisation": 0.183,
       "verdict": "PASS",
       "reference": "EN 1993-1-1 §6.2.4",
-      "note": "M=28,221 kNm, 力臂 4.20 m, A_chord=1136 cm2"
+      "note": "M=31,010 kNm, 力臂 4.20 m, A_chord=1136 cm2"
     },
     {
       "name": "转换桁架挠度 (SLS)",
       "unit": "mm",
-      "demand": 5.742,
+      "demand": 6.331,
       "capacity": 60.0,
-      "utilisation": 0.096,
+      "utilisation": 0.106,
       "verdict": "PASS",
       "reference": "EN 1993-1-1 §7.2 (L/400)",
       "note": "L=24 m, I≈1.002 m4"
@@ -36,9 +36,9 @@
     {
       "name": "悬挂吊杆抗拉",
       "unit": "kN",
-      "demand": 1533.482,
+      "demand": 1638.073,
       "capacity": 4014.955,
-      "utilisation": 0.382,
+      "utilisation": 0.408,
       "verdict": "PASS",
       "reference": "EN 1993-1-11 §7.2",
       "note": "Ø120 mm, A=11310 mm2, 每格 4 根（模型为代表性布置）"
@@ -58,7 +58,7 @@
   "utilisation_max": 1.0,
   "assumptions": [
     "线弹性筛选，未做整体屈曲/二阶效应分析",
-    "恒载取模型自身质量反算：7.65 kPa",
+    "恒载取模型自身质量反算：8.85 kPa",
     "活载 4.0 kPa（GB 50009 人群密集公共区）"
   ]
 }

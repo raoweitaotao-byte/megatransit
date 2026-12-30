@@ -204,6 +204,56 @@ def slope_series(half_span: float, rise: float, segments: int,
     return [round(s0 * w, 6) for w in weights]
 
 
+def eave_extension(profile: list[tuple[float, float]],
+                   overhang: float) -> list[tuple[float, float]]:
+    """Continue the rafter line beyond the column line by ``overhang``.
+
+    Chinese roofs overhang far beyond the last purlin (出檐); the extension is
+    tangent to the lowest 举折 segment so the silhouette keeps its curvature
+    instead of being rescaled.
+    """
+    if overhang <= 0:
+        return list(profile)
+    (y0, z0), (y1, z1) = profile[-2], profile[-1]
+    if abs(y1 - y0) < 1e-9:
+        raise HeritageError("degenerate 举折 segment")
+    slope = (z1 - z0) / (y1 - y0)
+    return [*profile, (y1 + overhang, z1 + slope * overhang)]
+
+
+def eave_upturn(x: float, half_length: float, upturn: float, zone: float) -> float:
+    """翼角起翘 — lift of the eave line towards both gable ends.
+
+    Parabolic over the last ``zone`` millimetres of the façade, zero on the
+    axis.  The curve is what makes the roof read as "如翚斯飞" rather than as a
+    folded plate.
+    """
+    if upturn <= 0 or zone <= 0:
+        return 0.0
+    distance = half_length - abs(x)
+    if distance >= zone:
+        return 0.0
+    t = 1.0 - distance / zone
+    return upturn * t * t
+
+
+def chiwei_curve(height: float, depth: float, samples: int = 9) -> list[tuple[float, float]]:
+    """鸱尾 medial curve (outward, up) used for the ridge-end ornament.
+
+    The tail leaves the 正脊 vertically and hooks outwards at the top — the
+    silhouette Lin Huiyin recorded at 佛光寺 in 1937, here built from stacked
+    rail sections so the ornament is literally made of track.
+    """
+    if height <= 0 or depth <= 0 or samples < 2:
+        raise HeritageError("鸱尾 needs positive height/depth and two samples")
+    points: list[tuple[float, float]] = []
+    for i in range(samples):
+        t = i / (samples - 1)
+        points.append((depth * t ** 1.8, height * t))
+    return points
+
+
+
 # ---------------------------------------------------------------------------
 # 4. bracket-set geometry (斗拱 -> 铸钢节点)
 # ---------------------------------------------------------------------------
@@ -278,4 +328,5 @@ __all__ = [
     "CAI_FEN_TABLE", "PALETTE", "HeritageError", "fen", "cai", "bay_widths",
     "proportion_audit", "lean_offset", "shengqi_steps", "shengqi_lift",
     "juzhe_profile", "slope_series", "bracket_node", "BracketPart",
+    "eave_extension", "eave_upturn", "chiwei_curve",
 ]
