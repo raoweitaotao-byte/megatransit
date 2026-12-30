@@ -48,6 +48,7 @@ def _summary(model, results, audit) -> dict[str, object]:
         "structure_max_utilisation": results["structure"]["utilisation_max"],
         "transit_max_utilisation": results["transit"]["utilisation_max"],
         "carbon_kg_m2": results["carbon"]["intensity_kg_m2"],
+        "tod_index": results["tod"]["index"],
         "files": {},
     }
 
@@ -102,6 +103,10 @@ def cmd_build(args: argparse.Namespace) -> int:
                 model, caption="MEGATRANSIT — 站台层平面 / platform plan"),
             "elevation": render3d.render_elevation(
                 model, caption="MEGATRANSIT — 正立面 / elevation"),
+            "tod": render3d.render_tod(
+                model, caption="MEGATRANSIT — TOD 街区（毛坯/轻量）/ district"),
+            "zoneplan": render3d.render_zone_plan(
+                model, caption="MEGATRANSIT — 功能分区 / zoning plan"),
         }
         half = model.bbox.dz * 0.5
         views["detail"] = render3d.render_detail(

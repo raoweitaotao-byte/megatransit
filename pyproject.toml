@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "megatransit"
-version = "1.1.0"
-description = "Parametric megastructure transit interchange kernel (transport engineering x megastructure theory x Lin Huiyin scholarship)"
+version = "1.2.0"
+description = "Parametric megastructure transit interchange kernel with a full TOD district (transport engineering x megastructure theory x Lin Huiyin scholarship)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

@@ -188,6 +188,32 @@ MATERIALS: dict[str, Material] = {
         standard="EN 1504-2",
         note="对应林徽因《中国建筑彩画图案》所录丹青绿三色",
     ),
+    "WATER": Material(
+        key="WATER",
+        name_zh="雨水花园蓄水面",
+        name_en="Rain-garden water surface",
+        category="water",
+        density_kg_m3=1000.0,
+        lambda_w_mk=0.60,
+        gwp_kg_per_kg=0.001,
+        rgb=(0.34, 0.53, 0.62),
+        hex="#57879E",
+        standard="GB 50400 / 海绵城市",
+        note="下沉庭院与生物滞留带，调蓄容积按 24 h 降雨计",
+    ),
+    "FOLIAGE": Material(
+        key="FOLIAGE",
+        name_zh="乔木冠层",
+        name_en="Tree canopy (vegetation)",
+        category="vegetation",
+        density_kg_m3=80.0,
+        lambda_w_mk=0.10,
+        gwp_kg_per_kg=0.02,
+        rgb=(0.36, 0.52, 0.32),
+        hex="#5C8552",
+        standard="CJJ 75-97",
+        note="按树冠体积折算的生物量，仅用于质量与遮荫面积统计",
+    ),
 }
 
 

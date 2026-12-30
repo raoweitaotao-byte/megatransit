@@ -35,11 +35,17 @@ class Element:
     tags: tuple[str, ...] = ()
     reference: str = ""
     note: str = ""
+    #: TOD 功能分区代码（``zones.ZONE_ORDER``）；空串表示枢纽本体，按材料着色
+    zone: str = ""
 
     def __post_init__(self) -> None:
         if not self.solids:
             raise ValueError(f"{self.id}: element without geometry")
         mat_lib.get(self.material_key)
+        if self.zone:
+            from .zones import get as zone_get
+
+            zone_get(self.zone)
 
     @property
     def volume_mm3(self) -> float:
@@ -70,6 +76,7 @@ class Element:
             "level": self.level,
             "material": self.material_key,
             "assembly": self.assembly,
+            "zone": self.zone,
             "solids": len(self.solids),
             "volume_m3": round(self.volume_m3, 4),
             "mass_kg": round(self.mass_kg, 1),
@@ -183,6 +190,19 @@ class Model:
             acc[element.material_key] = acc.get(element.material_key, 0.0) + element.mass_kg
         return dict(sorted(acc.items(), key=lambda kv: -kv[1]))
 
+    def mass_by_zone(self) -> dict[str, float]:
+        """Mass per TOD zone; the hub itself is reported under ``""``."""
+        acc: dict[str, float] = {}
+        for element in self.elements:
+            acc[element.zone] = acc.get(element.zone, 0.0) + element.mass_kg
+        return dict(sorted(acc.items()))
+
+    def element_count_by_zone(self) -> dict[str, int]:
+        acc: dict[str, int] = {}
+        for element in self.elements:
+            acc[element.zone] = acc.get(element.zone, 0) + 1
+        return dict(sorted(acc.items()))
+
     def volume_by_material(self) -> dict[str, float]:
         acc: dict[str, float] = {}
         for element in self.elements:
@@ -205,6 +225,7 @@ class Model:
             "volume_by_material_m3": {k: round(v, 2) for k, v in self.volume_by_material().items()},
             "mass_by_material_t": {k: round(v / 1000.0, 1) for k, v in self.mass_by_material().items()},
             "elements_by_level": self.elements_by_level(),
+            "elements_by_zone": self.element_count_by_zone(),
             "bbox_mm": box.as_dict(),
             "envelope_m": {
                 "length": round(box.dx / 1000.0, 3),

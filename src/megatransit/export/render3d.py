@@ -25,6 +25,7 @@ from xml.sax.saxutils import escape
 from ..kernel.vec import Vec3
 from ..model import materials
 from ..model.entity import Model
+from ..model.zones import TOD_ZONES, ZONE_RGB
 
 #: 主光方向（指向光源），从左上后方打过来，让屋顶受光、正立面进入阴影
 LIGHT_KEY = Vec3(-0.52, 0.60, 0.74).normalized()
@@ -33,6 +34,9 @@ LIGHT_FILL = Vec3(0.74, -0.50, 0.22).normalized()
 
 #: 玻璃与膜材以半透明绘制，让内部结构读得出来
 TRANSLUCENT = {"GLASS": 0.42, "ETFE": 0.46}
+
+#: TOD 街区的"毛坯"洗白基色：向这个颜色混合，让骨架读起来轻而透
+WASH_RGB = (0.93, 0.92, 0.88)
 
 #: 明暗系数（每通道），相加后落在约 0.32..1.24，配合 clamp 保证无纯黑纯白
 _AMB = (0.30, 0.315, 0.355)
@@ -109,6 +113,11 @@ class Look:
     sky: bool = True
     ground: bool = True
     vignette: float = 0.15
+    #: TOD 分区构件的透明度与"毛坯洗白"量（1.0 = 完全实色）
+    zone_alpha: float = 0.82
+    zone_wash: float = 0.10
+    #: 把无分区构件强制当作某个功能区着色（分区平面图用）
+    force_zone: str = ""
 
     def shrunk(self, **changes: object) -> Look:
         """Copy with a few fields replaced (view variants)."""
@@ -118,10 +127,24 @@ class Look:
 #: 技术图用的"纸面"外观：无天空、无雾、细线
 TECHNICAL = Look(background="#FFFFFF", sky=False, ground=False,
                  fog_strength=0.0, line_px=0.34, vignette=0.0,
-                 shadow_opacity=0.0)
+                 shadow_opacity=0.0, zone_alpha=1.0, zone_wash=0.0)
 
 #: 爆炸轴测：保留天空但把雾调弱，避免层叠关系被雾吃掉
-EXPLODE_LOOK = Look(fog_strength=0.40, shadow_opacity=0.0, line_px=0.50)
+EXPLODE_LOOK = Look(fog_strength=0.40, shadow_opacity=0.0, line_px=0.50,
+                    zone_alpha=0.9, zone_wash=0.05)
+
+#: 毛坯街区：更透明、更洗白、线更清楚——骨架读得出来，体量不压人
+GHOST_LOOK = Look(zone_alpha=0.70, zone_wash=0.08, line_px=0.62,
+                  fog_strength=0.36, shadow_opacity=0.10)
+
+#: 功能分区平面：实色、无阴影，色彩即图例
+ZONE_PLAN_LOOK = Look(background="#FFFFFF", sky=False, ground=False,
+                      fog_strength=0.0, line_px=0.46, vignette=0.0,
+                      shadow_opacity=0.0, zone_alpha=1.0, zone_wash=0.0,
+                      force_zone="TRA")
+
+#: 枢纽本体（用于把 TOD 从枢纽视角里排除）
+HUB_ONLY: frozenset[str] = frozenset(TOD_ZONES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -255,6 +278,7 @@ def _collect(
     look: Look,
     *,
     include: set[str] | None,
+    exclude_zones: set[str] | None = None,
     min_area_px: float,
     lift: dict[str, float] | None,
     shadows: bool,
@@ -303,8 +327,18 @@ def _collect(
     for element in model.elements:
         if include is not None and element.material_key not in include:
             continue
-        base_r, base_g, base_b = materials.get(element.material_key).rgb
-        opacity = TRANSLUCENT.get(element.material_key, 1.0)
+        if exclude_zones is not None and element.zone in exclude_zones:
+            continue
+        zone_rgb = ZONE_RGB.get(element.zone or look.force_zone)
+        if zone_rgb is None:
+            base_r, base_g, base_b = materials.get(element.material_key).rgb
+            opacity = TRANSLUCENT.get(element.material_key, 1.0)
+            glass = opacity < 1.0
+        else:
+            base_r, base_g, base_b = zone_rgb
+            opacity = look.zone_alpha
+            glass = False
+        wash = look.zone_wash if zone_rgb is not None else 0.0
         dz = lift.get(element.level, 0.0) if lift is not None else 0.0
         for solid in element.solids:
             box = solid.bbox
@@ -470,8 +504,15 @@ def _collect(
                 cr = base_r * (a_r + k_r * kd + f_r * fd + h_r * hemi)
                 cg = base_g * (a_g + k_g * kd + f_g * fd + h_g * hemi)
                 cb = base_b * (a_b + k_b * kd + f_b * fd + h_b * hemi)
-                if opacity < 1.0:
-                    # 半透明材质向浅色压缩，保留"玻璃"读感
+                if wash > 0.0:
+                    # 毛坯洗白：向浅色混合，骨架轻而不腻
+                    inv_wash = 1.0 - wash
+                    cr = cr * inv_wash + WASH_RGB[0] * wash
+                    cg = cg * inv_wash + WASH_RGB[1] * wash
+                    cb = cb * inv_wash + WASH_RGB[2] * wash
+                if glass:
+                    # 半透明材质向浅色压缩，保留"玻璃"读感；分区色不做此处理，
+                    # 否则毛坯街区会被洗成一片灰
                     cr = cr * 0.45 + 0.56
                     cg = cg * 0.45 + 0.56
                     cb = cb * 0.45 + 0.56
@@ -680,6 +721,18 @@ def _emit(records: list[tuple], view: _View, look: Look, caption: str,
 # ---------------------------------------------------------------------------
 # public entry points
 # ---------------------------------------------------------------------------
+def _bbox_for(model: Model, exclude_zones: set[str] | None):
+    """Model bounding box ignoring the excluded zones (framing helper)."""
+    boxes = [e.bbox for e in model.elements
+             if not (exclude_zones is not None and e.zone in exclude_zones)]
+    if not boxes:
+        raise RenderError("no geometry left after excluding zones")
+    box = boxes[0]
+    for item in boxes[1:]:
+        box = box.union(item)
+    return box
+
+
 def render_view(
     model: Model,
     camera: Camera | OrthoCamera,
@@ -689,6 +742,7 @@ def render_view(
     caption: str = "",
     look: Look | None = None,
     include: set[str] | None = None,
+    exclude_zones: set[str] | None = None,
     min_area_px: float = 0.30,
     ground_z: float | None = None,
     shadows: bool | None = None,
@@ -707,6 +761,7 @@ def render_view(
     records, shadow_paths, bounds = _collect(
         model, view, style,
         include=include,
+        exclude_zones=exclude_zones,
         min_area_px=max(min_area_px, 0.0),
         lift=lift,
         shadows=draw_shadows,
@@ -730,11 +785,12 @@ def render_hero(
     fov_deg: float = 42.0,
     look: Look | None = None,
     include: set[str] | None = None,
+    exclude_zones: set[str] | None = HUB_ONLY,
     min_area_px: float = 0.30,
     margin: float = 14.0,
 ) -> str:
     """Low two-point perspective from the south-west — the "epic" shot."""
-    box = model.bbox
+    box = _bbox_for(model, exclude_zones)
     cx, cy, _cz = box.center
     span = max(box.dx, box.dy)
     dist = span * 1.02
@@ -746,7 +802,8 @@ def render_hero(
     target = Vec3(cx, cy, box.zmin + 0.55 * box.dz)
     return render_view(model, Camera(eye, target, fov_deg=fov_deg),
                        width=width, height=height, caption=caption, look=look,
-                       include=include, min_area_px=min_area_px, margin=margin)
+                       include=include, exclude_zones=exclude_zones,
+                       min_area_px=min_area_px, margin=margin)
 
 
 def render_aerial(
@@ -766,7 +823,8 @@ def render_aerial(
     cx, cy, _cz = box.center
     span = max(box.dx, box.dy)
     dist = span * 1.30
-    eye = Vec3(cx + 0.46 * dist, cy - 0.60 * dist, box.zmax + 0.72 * dist)
+    # 从西北看：主光来自西北，这样街区受光面朝向相机，分区色才读得出来
+    eye = Vec3(cx - 0.46 * dist, cy + 0.60 * dist, box.zmax + 0.72 * dist)
     target = Vec3(cx, cy, box.zmin + 0.22 * box.dz)
     return render_view(model, Camera(eye, target, fov_deg=fov_deg),
                        width=width, height=height, caption=caption, look=look,
@@ -783,11 +841,12 @@ def render_explode(
     fov_deg: float = 50.0,
     look: Look | None = None,
     include: set[str] | None = None,
+    exclude_zones: set[str] | None = HUB_ONLY,
     min_area_px: float = 0.25,
     margin: float = 14.0,
 ) -> str:
     """Exploded axonometric: each storey group lifted by ``index * gap_mm``."""
-    box = model.bbox
+    box = _bbox_for(model, exclude_zones)
     cx, cy, _cz = box.center
     span = max(box.dx, box.dy)
     dist = span * 1.35
@@ -799,6 +858,7 @@ def render_explode(
     return render_view(model, Camera(eye, target, fov_deg=fov_deg),
                        width=width, height=height, caption=caption,
                        look=look or EXPLODE_LOOK, include=include,
+                       exclude_zones=exclude_zones,
                        min_area_px=min_area_px, margin=margin, lift=lift,
                        shadows=False)
 
@@ -811,6 +871,7 @@ def render_plan(
     caption: str = "",
     look: Look | None = None,
     include: set[str] | None = None,
+    exclude_zones: set[str] | None = HUB_ONLY,
     min_area_px: float = 0.25,
     margin: float = 24.0,
 ) -> str:
@@ -818,6 +879,7 @@ def render_plan(
     return render_view(model, OrthoCamera(azimuth_deg=90.0, elevation_deg=90.0),
                        width=width, height=height, caption=caption,
                        look=look or TECHNICAL, include=include,
+                       exclude_zones=exclude_zones,
                        min_area_px=min_area_px, margin=margin, shadows=False)
 
 
@@ -830,6 +892,7 @@ def render_elevation(
     azimuth_deg: float = 38.0,
     look: Look | None = None,
     include: set[str] | None = None,
+    exclude_zones: set[str] | None = HUB_ONLY,
     min_area_px: float = 0.25,
     margin: float = 24.0,
 ) -> str:
@@ -838,6 +901,7 @@ def render_elevation(
                                           elevation_deg=0.0),
                        width=width, height=height, caption=caption,
                        look=look or TECHNICAL, include=include,
+                       exclude_zones=exclude_zones,
                        min_area_px=min_area_px, margin=margin, shadows=False)
 
 
@@ -879,6 +943,56 @@ def render_detail(
                        centre=point, radius_mm=radius_mm * 2.5, shadows=False)
 
 
+def render_tod(
+    model: Model,
+    width: float = 1200.0,
+    height: float = 675.0,
+    *,
+    caption: str = "",
+    fov_deg: float = 44.0,
+    look: Look | None = None,
+    include: set[str] | None = None,
+    min_area_px: float = 0.18,
+    margin: float = 14.0,
+) -> str:
+    """District view in the raw-shell rendering: skeleton, colour, and air.
+
+    The camera sits lower than the aerial so the viewer reads the *structure* —
+    pilotis, decks, canopies — rather than a roofscape.  ``GHOST_LOOK`` keeps
+    the blocks translucent, which is the whole point of the "毛坯" clause.
+    """
+    box = model.bbox
+    cx, cy, _cz = box.center
+    span = max(box.dx, box.dy)
+    dist = span * 1.12
+    az = math.radians(225.0)
+    eye = Vec3(cx + math.cos(az) * dist, cy - math.sin(az) * dist,
+               box.zmin + 0.55 * box.dz + 34_000.0)
+    target = Vec3(cx, cy, box.zmin + 14_000.0)
+    return render_view(model, Camera(eye, target, fov_deg=fov_deg),
+                       width=width, height=height, caption=caption,
+                       look=look or GHOST_LOOK, include=include,
+                       min_area_px=min_area_px, margin=margin, shadows=False)
+
+
+def render_zone_plan(
+    model: Model,
+    width: float = 1000.0,
+    height: float = 780.0,
+    *,
+    caption: str = "",
+    look: Look | None = None,
+    include: set[str] | None = None,
+    min_area_px: float = 0.6,
+    margin: float = 28.0,
+) -> str:
+    """Top-down functional zoning plan: the palette is the legend."""
+    return render_view(model, OrthoCamera(azimuth_deg=90.0, elevation_deg=90.0),
+                       width=width, height=height, caption=caption,
+                       look=look or ZONE_PLAN_LOOK, include=include,
+                       min_area_px=min_area_px, margin=margin, shadows=False)
+
+
 __all__ = [
     "Camera",
     "OrthoCamera",
@@ -886,6 +1000,9 @@ __all__ = [
     "RenderError",
     "TECHNICAL",
     "EXPLODE_LOOK",
+    "GHOST_LOOK",
+    "ZONE_PLAN_LOOK",
+    "HUB_ONLY",
     "render_view",
     "render_hero",
     "render_aerial",
@@ -893,4 +1010,6 @@ __all__ = [
     "render_plan",
     "render_elevation",
     "render_detail",
+    "render_tod",
+    "render_zone_plan",
 ]

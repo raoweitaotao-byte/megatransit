@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..model.entity import Model
 from ..params import ProjectParams
-from . import carbon, environment, pedestrian, structure, transit_capacity
+from . import carbon, environment, pedestrian, structure, tod, transit_capacity
 
 
 def run_all(params: ProjectParams, model: Model) -> dict[str, object]:
@@ -15,12 +15,13 @@ def run_all(params: ProjectParams, model: Model) -> dict[str, object]:
         "pedestrian": pedestrian.run(params),
         "environment": environment.run(params),
         "carbon": carbon.run(params, model),
+        "tod": tod.run(params, model),
     }
 
 
 def overall_pass(results: dict[str, object]) -> bool:
     flags: list[bool] = []
-    for key in ("structure", "transit", "environment"):
+    for key in ("structure", "transit", "environment", "tod"):
         section = results.get(key, {})
         if isinstance(section, dict) and "all_pass" in section:
             flags.append(bool(section["all_pass"]))
@@ -31,6 +32,6 @@ def overall_pass(results: dict[str, object]) -> bool:
 
 
 __all__ = [
-    "structure", "transit_capacity", "pedestrian", "environment", "carbon",
+    "structure", "transit_capacity", "pedestrian", "environment", "carbon", "tod",
     "run_all", "overall_pass",
 ]

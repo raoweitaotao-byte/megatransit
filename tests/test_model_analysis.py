@@ -23,8 +23,9 @@ def test_envelope_matches_the_parameter_grid(model):
     assert box.dy >= p.grid.width_mm
     # the silhouette is topped by the corner-tower finial, which rises
     # 2 480 mm above the tower top
-    assert box.dz == pytest.approx(p.aesthetic.tower_top_mm + 2_480.0, abs=1_200.0)
-    assert box.zmin == pytest.approx(0.0, abs=1.0)
+    assert box.zmax == pytest.approx(p.aesthetic.tower_top_mm + 2_480.0, abs=1_200.0)
+    # the sunken courts are the only geometry below grade
+    assert box.zmin == pytest.approx(-p.tod.sunken_depth_mm, abs=1.0)
 
 
 def test_every_element_has_positive_mass_and_valid_material(model):
@@ -39,10 +40,10 @@ def test_all_solids_are_watertight(model):
     assert all(s.is_closed() for s in solids)
 
 
-def test_assemblies_are_the_declared_eight(model):
+def test_assemblies_are_the_declared_thirteen(model):
     codes = [child.code for child in model.root.children]
-    assert codes == ["A-01", "A-02", "A-03", "A-04", "A-05", "A-06",
-                     "A-07", "A-08"]
+    assert codes == ["A-01", "A-02", "A-03", "A-04", "A-05", "A-06", "A-07",
+                     "A-08", "A-09", "A-10", "A-11", "A-12", "A-13"]
 
 
 def test_heritage_nodes_are_present(model):
@@ -121,7 +122,7 @@ def test_audit_detects_a_broken_dimension(model):
     import copy
 
     clone = copy.deepcopy(model)
-    columns = [e for e in clone.elements if e.ifc_class == "IfcColumn"]
+    columns = [e for e in clone.elements if e.ifc_class == "IfcColumn" and not e.zone]
     target = columns[0]
     target.solids = [s.translated(50.0, 0, 0) for s in target.solids]
     audit = verify.run(clone)

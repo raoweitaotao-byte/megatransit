@@ -117,8 +117,9 @@ def test_cli_build_end_to_end(tmp_path):
     assert code == 0
     for relative in ("manifest.json", "model/megatransit.obj",
                      "model/model.ifclite.json", "analysis/verify.json",
-                     "analysis/structure.json", "drawings/N-03.dxf",
-                     "drawings/N-03.svg", "report/index.html"):
+                     "analysis/structure.json", "analysis/tod.json",
+                     "drawings/N-03.dxf", "drawings/N-03.svg",
+                     "report/index.html"):
         assert (tmp_path / relative).exists(), relative
     manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["audit_pass"] is True

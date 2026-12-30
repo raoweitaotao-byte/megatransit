@@ -83,6 +83,16 @@ figure img{display:block}
 .node .cap{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.4}
 .node .cap b{color:var(--ink);font-weight:600}
 .figline{margin-top:20px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.zc{display:flex;gap:12px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.zc .sw{width:36px;height:36px;border-radius:12px;flex:0 0 auto;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.zc b{font-size:13.5px;display:block}
+.zc .meta{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.zc .share{margin-left:auto;font-variant-numeric:tabular-nums;font-size:15px;
+  font-weight:650;color:var(--muted);white-space:nowrap}
+.zc .share small{display:block;font-size:10.5px;font-weight:400;letter-spacing:.06em}
 @media (max-width:820px){.two,.three{grid-template-columns:1fr}.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:28px}}
 """
 
@@ -152,6 +162,7 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
     ped = results["pedestrian"]
     env = results["environment"]
     carbon = results["carbon"]
+    tod = results["tod"]
 
     def fig(name: str, no: str, caption: str, alt: str) -> str:
         return (f'<figure><img src="{out_dir_hint}/{name}.svg" alt="{_esc(alt)}">'
@@ -223,6 +234,29 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
         f"<td class='num'>±{r['allowed_mm']:.2f}</td>"
         f"<td>{_tag('PASS' if r['pass'] else 'FAIL')}</td></tr>"
         for r in audit["tolerance"]["rows"])
+
+    zone_legend = "".join(
+        f'<div class="zc"><span class="sw" style="background:{_esc(z["hex"])}"></span>'
+        f'<div><b>{_esc(z["name_zh"])} · {_esc(z["code"])}</b>'
+        f'<div class="meta">{_esc(z["role"])}</div></div>'
+        f'<span class="share">{z["land_share"]:.1%}'
+        f'<small>用地</small></span></div>'
+        for z in tod["zones"])
+
+    tod_rows = "".join(
+        f"<tr><td>{_esc(c['name'])}</td>"
+        f"<td class='num'>{c['achieved']:,.3f}<span class='unit'> {_esc(c['unit'])}</span></td>"
+        f"<td class='num'>{c['target']:,.3f}</td>"
+        f"<td>{_tag('PASS' if c['pass'] else 'FAIL')}</td>"
+        f"<td style='color:#5B646D;font-size:12.5px'>{_esc(c['reference'])} · "
+        f"{_esc(c['note'])}</td></tr>"
+        for c in tod["checks"])
+
+    tod_green = tod["green"]
+    tod_slow = tod["slow"]
+    tod_cov = tod["coverage"]
+    tod_density = tod["density"]
+    district = carbon["district"]
 
     sheets = [
         ("N-01", "巨柱节点", "1:20"),
@@ -322,27 +356,66 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
 </section>
 
 <section>
-  <h2><span class="num">05</span>性能</h2>
+  <h2><span class="num">05</span>TOD 生态</h2>
+  <div class="grid two">
+    {fig('tod', '07', 'TOD 街区毛坯透视 / raw-shell district', 'TOD 街区')}
+    {fig('zoneplan', '08', '功能分区平面（色彩即图例）', '功能分区平面')}
+  </div>
+  <p class="lede" style="margin-top:18px">枢纽不再是一座孤立的站房：南北两条 24 m 步行街、
+  八栋十层板楼、+9 m 连廊环、公交首末站与自行车库把站台包进一个可步行、可停留、
+  可生长的街区。所有街区建筑只出结构骨架（柱、梁、板、核心筒、栏板与遮阳薄板），
+  不做幕墙与屋面板，因此体量可看穿——"未完成装修"不是效果，而是构造做法。
+  {len(tod['zones'])} 个功能区各有一个颜色，从空中一眼可读。</p>
+  <div class="grid kpi">
+    <div class="card"><div class="label">TOD 指数 / 70 分合格</div>
+      <div class="value">{tod['index']:.0f}<span class="unit">/100</span></div>
+      <div class="label">混合·覆盖·连通·密度·绿地加权</div></div>
+    <div class="card"><div class="label">用地混合度（熵）</div>
+      <div class="value">{tod['mix']['entropy']:.2f}</div>
+      <div class="label">目标 ≥ {p.tod.mix_target:.2f}，六类用地等权</div></div>
+    <div class="card"><div class="label">800 m 步行覆盖</div>
+      <div class="value">{tod_cov['within_share']:.0%}</div>
+      <div class="label">最远住区 {tod_cov['farthest_m']:.0f} m</div></div>
+    <div class="card"><div class="label">公交分担率</div>
+      <div class="value">{tod['mode_share']:.0%}</div>
+      <div class="label">筛查级弹性模型</div></div>
+  </div>
+  <div class="legend">{zone_legend}</div>
+  <div class="card" style="margin-top:20px">
+    <table><thead><tr><th>TOD 指标</th><th>实测</th><th>目标</th>
+      <th>结论</th><th>依据 / 说明</th></tr></thead><tbody>{tod_rows}</tbody></table>
+  </div>
+  <p class="lede" style="margin-top:18px">慢行网 {tod_slow['skywalk_m']:.0f} m 连廊串起
+  {tod_slow['connected_zones']} 个功能区，最不利绕行系数
+  {tod_cov['detour_factor']:.2f}；住 {tod_density['residents']:,.0f} 人、岗位
+  {tod_density['jobs']:,.0f} 个，密度 {tod_density['p_ha']:.0f} 人/ha，
+  绿地率 {tod_green['ratio']:.1%}。街区为毛坯建造，隐含碳强度仅
+  {district['intensity_kg_m2']:,.0f} kgCO₂e/m²，是枢纽的
+  {district['ratio_to_hub']:.0%}。</p>
+</section>
+
+<section>
+  <h2><span class="num">06</span>性能</h2>
   <figure class="card" style="padding:20px 24px">{carbon_bars}
-    <figcaption>图 07 · 材料碳排 tCO₂e</figcaption></figure>
+    <figcaption>图 09 · 枢纽材料碳排 tCO₂e</figcaption></figure>
   <p class="lede" style="margin-top:18px">带形窗分带围护，窗墙比
   {env['envelope']['window_wall_ratio']:.2f}；碳排由模型质量逐构件累加，钢结构占
-  {carbon['steel_share']:.0%}。</p>
+  {carbon['steel_share']:.0%}。街区单列为毛坯建造，不与枢纽混在一起算。</p>
   <div class="grid two">
     <div class="card"><table><thead><tr><th>性能项</th><th>实测</th><th>限值</th>
       <th>结论</th></tr></thead><tbody>{env_rows}</tbody></table></div>
     <div class="card"><table><thead><tr><th>材料</th><th>tCO₂e</th><th>占比</th></tr></thead>
       <tbody>{carbon_rows}</tbody></table>
-      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">总排
+      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">枢纽总排
       {carbon['total_t_co2e']:,.0f} t，基准带 {carbon['benchmark_kg_m2'][0]:,.0f}–{carbon['benchmark_kg_m2'][1]:,.0f}
-      kgCO₂e/m²</p></div>
+      kgCO₂e/m²；街区 {district['total_t_co2e']:,.0f} t</p></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">06</span>精度</h2>
+  <h2><span class="num">07</span>精度</h2>
   <figure><div class="grid atlas">{atlas}</div>
-    <figcaption>图 08 · 构造大样 N-01–N-06</figcaption></figure>
+    <figcaption>图 10 · 构造大样 N-01–N-06</figcaption></figure>
   <p class="lede" style="margin-top:18px">公差由建成几何反测，非参数自证。结构为筛选级验算，
   碳排取行业均值 EPD；后续接 IFC 全量导出与有限元接口。</p>
   <div class="card">

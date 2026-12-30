@@ -1,0 +1,193 @@
+{
+  "index": 87.3,
+  "index_target": 70.0,
+  "weights": {
+    "mix": 0.3,
+    "coverage": 0.25,
+    "connectivity": 0.2,
+    "density": 0.15,
+    "green": 0.1
+  },
+  "mix": {
+    "entropy": 0.8538,
+    "shares": {
+      "TRA": 0.4371,
+      "COM": 0.0793,
+      "RES": 0.07,
+      "PUB": 0.0883,
+      "PED": 0.1009,
+      "ECO": 0.2244
+    },
+    "land_use_m2": {
+      "TRA": 35980.0,
+      "COM": 6528.0,
+      "RES": 5760.0,
+      "PUB": 7264.0,
+      "PED": 8304.0,
+      "ECO": 18470.4
+    }
+  },
+  "coverage": {
+    "radius_m": 800.0,
+    "within_share": 1.0,
+    "farthest_m": 197.621,
+    "detour_factor": 1.384,
+    "residents": 1515.789,
+    "jobs": 652.8
+  },
+  "slow": {
+    "skywalk_m": 792.0,
+    "network_ratio": 1.401,
+    "stairs": 4,
+    "connected_zones": 6,
+    "zones_required": 6
+  },
+  "density": {
+    "population": 2168.6,
+    "residents": 1515.8,
+    "jobs": 652.8,
+    "site_area_ha": 15.7,
+    "p_ha": 138.2,
+    "target_p_ha": 120.0
+  },
+  "green": {
+    "green_m2": 18470.4,
+    "roof_garden_m2": 12288.0,
+    "ratio": 0.1177,
+    "target": 0.1
+  },
+  "mode_share": 0.808,
+  "floor_area_m2": 75408.0,
+  "zones": [
+    {
+      "code": "TRA",
+      "name_zh": "交通枢纽",
+      "name_en": "Transit interchange",
+      "role": "站台、换乘大厅、公交首末站——生态的锚点",
+      "land_use": "铁路/公交用地",
+      "hex": "#428094",
+      "land_m2": 35980.0,
+      "land_share": 0.4371,
+      "floor_m2": 4744.4,
+      "floor_share": 0.0394
+    },
+    {
+      "code": "COM",
+      "name_zh": "商业配套",
+      "name_en": "Commercial frontage",
+      "role": "沿街两层商铺，首层骑楼、二层露台，全天候客流",
+      "land_use": "商业服务业用地",
+      "hex": "#D1A857",
+      "land_m2": 6528.0,
+      "land_share": 0.0793,
+      "floor_m2": 13056.0,
+      "floor_share": 0.1084
+    },
+    {
+      "code": "RES",
+      "name_zh": "居住功能",
+      "name_en": "Residential blocks",
+      "role": "十层板楼，底层架空，五分钟到站台",
+      "land_use": "居住用地",
+      "hex": "#A86157",
+      "land_m2": 5760.0,
+      "land_share": 0.07,
+      "floor_m2": 60057.6,
+      "floor_share": 0.4985
+    },
+    {
+      "code": "PUB",
+      "name_zh": "公共空间",
+      "name_en": "Public realm",
+      "role": "站前广场与下沉庭院，集散、停留、表演",
+      "land_use": "广场用地",
+      "hex": "#9EAD7A",
+      "land_m2": 7264.0,
+      "land_share": 0.0883,
+      "floor_m2": 12321.1,
+      "floor_share": 0.1023
+    },
+    {
+      "code": "PED",
+      "name_zh": "慢行系统",
+      "name_en": "Slow-mobility network",
+      "role": "二层连廊环、自行车道与车库，独立于机动车的连续路径",
+      "land_use": "慢行/道路用地",
+      "hex": "#E6703D",
+      "land_m2": 8304.0,
+      "land_share": 0.1009,
+      "floor_m2": 11590.8,
+      "floor_share": 0.0962
+    },
+    {
+      "code": "ECO",
+      "name_zh": "生态景观",
+      "name_en": "Green infrastructure",
+      "role": "生态绿带、屋顶花园与雨水花园，承担雨洪与热岛调节",
+      "land_use": "绿地与广场用地",
+      "hex": "#577A5C",
+      "land_m2": 18470.4,
+      "land_share": 0.2244,
+      "floor_m2": 18717.0,
+      "floor_share": 0.1553
+    }
+  ],
+  "checks": [
+    {
+      "name": "用地混合度（归一化熵）",
+      "achieved": 0.854,
+      "target": 0.7,
+      "unit": "",
+      "pass": true,
+      "reference": "Cervero & Kockelman 1997",
+      "note": "六类用地等权熵；越接近 1 越复合"
+    },
+    {
+      "name": "800 m 步行覆盖率",
+      "achieved": 1.0,
+      "target": 0.85,
+      "unit": "",
+      "pass": true,
+      "reference": "TOD 800 m 服务半径",
+      "note": "最远住区 198 m"
+    },
+    {
+      "name": "慢行接入功能区",
+      "achieved": 6,
+      "target": 6,
+      "unit": "个",
+      "pass": true,
+      "reference": "GB 50763 / 街道设计导则",
+      "note": "连廊 792 m + 4 组楼梯"
+    },
+    {
+      "name": "人口岗位密度",
+      "achieved": 138.2,
+      "target": 120.0,
+      "unit": "人/ha",
+      "pass": true,
+      "reference": "GB 50180",
+      "note": "住 1516 人 + 岗位 653 个"
+    },
+    {
+      "name": "绿地率（含屋顶折算）",
+      "achieved": 0.118,
+      "target": 0.1,
+      "unit": "",
+      "pass": true,
+      "reference": "GB 50420 / 海绵城市",
+      "note": "绿地 18470 m² / 用地 156960 m²"
+    },
+    {
+      "name": "公交分担率",
+      "achieved": 0.808,
+      "target": 0.7,
+      "unit": "",
+      "pass": true,
+      "reference": "TCRP Report 95",
+      "note": "筛查级弹性模型，非出行调查"
+    }
+  ],
+  "pass": true,
+  "all_pass": true
+}

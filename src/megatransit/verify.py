@@ -10,12 +10,17 @@ from __future__ import annotations
 from .kernel.solid import Solid
 from .model.entity import Element, Model
 from .model.heritage import juzhe_profile, proportion_audit, shengqi_lift
+from .model.zones import ENCLOSING_MATERIALS, ZONE_ORDER, min_separation
 from .params import ProjectParams
 from .tolerance import EN1090_2, ToleranceChain, general_linear
 from .units import to_m
 
 #: absolute ceiling used for dimensions above the DIN ISO 2768 scope (4 m)
 LARGE_DIM_MIN_TOL = 3.0
+#: palette legibility floor (Euclidean RGB distance)
+MIN_ZONE_SEPARATION = 0.18
+#: no TOD element may sit further than this from the hub centre
+MAX_ZONE_RADIUS_MM = 500_000.0
 
 
 class AuditError(RuntimeError):
@@ -74,7 +79,8 @@ def geometry_audit(model: Model) -> dict[str, object]:
 def tolerance_audit(model: Model) -> dict[str, object]:
     p = model.params
     cls = p.tolerance_class
-    columns = [e for e in model.elements if e.ifc_class == "IfcColumn"]
+    columns = [e for e in model.elements
+               if e.ifc_class == "IfcColumn" and not e.zone]
     if not columns:
         raise AuditError("no mega columns found — was A-01 built?")
     centres = [_bottom_face_centre(e) for e in columns]
@@ -179,7 +185,7 @@ def transit_audit(model: Model) -> dict[str, object]:
     platforms = [e for e in model.elements
                  if e.ifc_class == "IfcSlab" and "platform" in e.tags]
     psd = [e for e in model.elements if e.ifc_class == "IfcPlate" and "psd" in e.tags]
-    cores = [e for e in model.elements if "core" in e.tags]
+    cores = [e for e in model.elements if "core" in e.tags and not e.zone]
     return {
         "platform_count": len(platforms),
         "platform_length_m": round(max((e.bbox.dx for e in platforms), default=0) / 1000.0, 3),
@@ -190,6 +196,23 @@ def transit_audit(model: Model) -> dict[str, object]:
     }
 
 
+def _hub_bbox(model: Model):
+    """Bounding box of the hub itself (elements without a TOD zone).
+
+    The aesthetic clause is about the monument, not about the district that now
+    surrounds it: measuring 长高比 over the whole 436 m site would punish the hub
+    for having a city around it.
+    """
+    box = None
+    for element in model.elements:
+        if element.zone:
+            continue
+        box = element.bbox if box is None else box.union(element.bbox)
+    if box is None:
+        raise AuditError("no hub elements found — every element carries a zone")
+    return box
+
+
 def aesthetic_audit(model: Model) -> dict[str, object]:
     """Proportion checks — the 美学 clause expressed as numbers.
 
@@ -198,7 +221,7 @@ def aesthetic_audit(model: Model) -> dict[str, object]:
     audit instead of quietly shipping.
     """
     p = model.params
-    box = model.bbox
+    box = _hub_bbox(model)
     ae = p.aesthetic
     rows: list[dict[str, object]] = []
 
@@ -223,7 +246,8 @@ def aesthetic_audit(model: Model) -> dict[str, object]:
         "唐风屋面 ≈ 1:3.75")
 
     tops = _unique_sorted(
-        [e.bbox.zmax for e in model.elements if e.bbox.zmax > 30_000.0], eps=3_000.0)
+        [e.bbox.zmax for e in model.elements if not e.zone and e.bbox.zmax > 30_000.0],
+        eps=3_000.0)
     rows.append({
         "item": "天际线层次数",
         "nominal": 4,
@@ -244,6 +268,55 @@ def aesthetic_audit(model: Model) -> dict[str, object]:
     return {"rows": rows, "pass": all(bool(r["pass"]) for r in rows)}
 
 
+def tod_audit(model: Model) -> dict[str, object]:
+    """Audit the TOD ecosystem: six zones, a raw-shell rule and a colour rule.
+
+    The "毛坯" clause is checked as mass, not as an intention: no TOD element may
+    be built from an enclosing material (roof cassette / curtain-wall glass), so
+    the district cannot quietly acquire a solid envelope.  The zone colours are
+    checked pairwise, so a palette edit that collapses two zones into one hue
+    fails the audit.
+    """
+    zoned = [e for e in model.elements if e.zone]
+    counts = {code: 0 for code in ZONE_ORDER}
+    for element in zoned:
+        counts[element.zone] = counts.get(element.zone, 0) + 1
+    missing = [code for code, count in counts.items() if count == 0]
+
+    zoned_mass = sum(e.mass_kg for e in zoned)
+    enclosing_mass = sum(e.mass_kg for e in zoned
+                         if e.material_key in ENCLOSING_MATERIALS)
+    enclosing_share = enclosing_mass / zoned_mass if zoned_mass else 0.0
+
+    separation, pair_a, pair_b = min_separation()
+
+    farthest = 0.0
+    for element in zoned:
+        cx, cy, _cz = element.bbox.center
+        farthest = max(farthest, (cx * cx + cy * cy) ** 0.5)
+
+    skywalk = sum(max(e.bbox.dx, e.bbox.dy) for e in zoned
+                  if "skywalk" in e.tags) / 1000.0
+    raw_share = 1.0 - enclosing_share
+    return {
+        "zone_count": len([c for c in ZONE_ORDER if counts.get(c, 0) > 0]),
+        "zones": counts,
+        "missing_zones": missing,
+        "element_count": len(zoned),
+        "mass_t": round(zoned_mass / 1000.0, 1),
+        "raw_shell_share": round(raw_share, 5),
+        "enclosing_mass_share": round(enclosing_share, 5),
+        "palette_separation": round(separation, 4),
+        "palette_pair": [pair_a, pair_b],
+        "farthest_zone_m": round(farthest / 1000.0, 1),
+        "skywalk_m": round(skywalk, 1),
+        "pass": (not missing
+                 and enclosing_share <= 0.01
+                 and separation >= MIN_ZONE_SEPARATION
+                 and farthest <= MAX_ZONE_RADIUS_MM),
+    }
+
+
 def run(model: Model) -> dict[str, object]:
     sections = {
         "geometry": geometry_audit(model),
@@ -251,6 +324,7 @@ def run(model: Model) -> dict[str, object]:
         "heritage": heritage_audit(model.params),
         "transit": transit_audit(model),
         "aesthetic": aesthetic_audit(model),
+        "tod": tod_audit(model),
     }
     sections["pass"] = all(bool(s["pass"]) for s in sections.values())
     sections["summary"] = {

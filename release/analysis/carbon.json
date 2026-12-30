@@ -97,6 +97,79 @@
       "share": 0.0005
     }
   ],
+  "district": {
+    "total_t_co2e": 11500.9,
+    "floor_area_m2": 75408.0,
+    "intensity_kg_m2": 152.5,
+    "by_material": [
+      {
+        "material": "C30",
+        "name_zh": "C30/37 站台混凝土",
+        "mass_t": 38689.3,
+        "gwp_kg_per_kg": 0.128,
+        "carbon_t": 4952.2,
+        "share": 0.4306
+      },
+      {
+        "material": "C40",
+        "name_zh": "C40/50 高性能混凝土",
+        "mass_t": 17682.1,
+        "gwp_kg_per_kg": 0.135,
+        "carbon_t": 2387.1,
+        "share": 0.2076
+      },
+      {
+        "material": "S355",
+        "name_zh": "S355J2 结构钢板",
+        "mass_t": 1433.7,
+        "gwp_kg_per_kg": 1.55,
+        "carbon_t": 2222.2,
+        "share": 0.1932
+      },
+      {
+        "material": "STONE",
+        "name_zh": "花岗岩铺装",
+        "mass_t": 3967.7,
+        "gwp_kg_per_kg": 0.35,
+        "carbon_t": 1388.7,
+        "share": 0.1207
+      },
+      {
+        "material": "ALU",
+        "name_zh": "6063-T6 铝型材",
+        "mass_t": 55.0,
+        "gwp_kg_per_kg": 8.2,
+        "carbon_t": 451.1,
+        "share": 0.0392
+      },
+      {
+        "material": "ETFE",
+        "name_zh": "ETFE 气枕膜",
+        "mass_t": 18.1,
+        "gwp_kg_per_kg": 5.0,
+        "carbon_t": 90.4,
+        "share": 0.0079
+      },
+      {
+        "material": "FOLIAGE",
+        "name_zh": "乔木冠层",
+        "mass_t": 427.9,
+        "gwp_kg_per_kg": 0.02,
+        "carbon_t": 8.6,
+        "share": 0.0007
+      },
+      {
+        "material": "WATER",
+        "name_zh": "雨水花园蓄水面",
+        "mass_t": 586.8,
+        "gwp_kg_per_kg": 0.001,
+        "carbon_t": 0.6,
+        "share": 0.0001
+      }
+    ],
+    "ratio_to_hub": 0.18,
+    "note": "毛坯街区：只有结构骨架与薄膜，无幕墙与屋面板"
+  },
   "reduction_options": [
     "主桁架弦杆由 40 mm 板改为 30 mm + 加劲肋，可减钢约 8%",
     "S355 改用 EAF 电炉钢（GWP 0.7 kg/kg），可减碳约 26%",

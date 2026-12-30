@@ -15,7 +15,7 @@ import json
 from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
-MODEL_VERSION = "1.1.0"
+MODEL_VERSION = "1.2.0"
 
 
 class ParamError(ValueError):
@@ -267,6 +267,226 @@ class EnvironmentParams:
 
 
 @dataclass(frozen=True)
+class TodParams:
+    """TOD 生态圈设计基准 — the district wrapped around the interchange.
+
+    The hub is the anchor; this group sizes the *rest* of the ecosystem:
+    commercial frontage along a 24 m pedestrian street, ten-storey residential
+    slabs behind a 28 m green belt, a +9 m skywalk ring, a bus terminal and a
+    bike hub.  Every clause is a planning number with a source, not a shape:
+
+    * 800 m 步行半径 —— TOD 标准服务半径（Cervero & Kockelman 1997）；
+    * 24 m 商业街 + 8 m 商铺开间 —— 骑楼街区的可租单元模数；
+    * 底层架空 4.5 m —— 板楼通透，视线与风穿过的"未完成"底界面；
+    * 连廊 6 m 宽、每 24 m 落柱 —— 与枢纽 24 m 巨柱网格同模。
+
+    All lengths are millimetres.  Areas are derived, never stored, so a change
+    of bay count propagates to the analysis, the report and the carbon split.
+    """
+
+    # -- 商业街 ------------------------------------------------------------
+    plaza_depth_mm: float = 18_000.0      # 站前广场进深
+    street_offset_mm: float = 106_000.0   # 商业步行街中心线距中轴
+    street_width_mm: float = 24_000.0     # 步行街净宽
+    shop_depth_mm: float = 12_000.0       # 单侧商铺进深
+    shop_bay_mm: float = 8_000.0          # 商铺开间
+    shop_bays: int = 17                   # 每排开间数（136 m 长）
+    shop_storeys: int = 2
+    shop_storey_h_mm: float = 4_500.0
+    shop_column_mm: float = 400.0
+    shop_beam_w_mm: float = 300.0
+    shop_beam_d_mm: float = 700.0
+    shop_slab_t_mm: float = 200.0
+    shop_parapet_mm: float = 1_100.0
+    fin_w_mm: float = 120.0               # 竖向遮阳薄板
+    fin_depth_mm: float = 600.0
+
+    # -- 居住板楼 ----------------------------------------------------------
+    res_offset_mm: float = 158_000.0      # 板楼近边距中轴
+    res_blocks_per_side: int = 4
+    res_block_len_mm: float = 48_000.0
+    res_block_depth_mm: float = 15_000.0
+    res_block_gap_mm: float = 24_000.0
+    res_storeys: int = 10
+    res_storey_h_mm: float = 3_000.0
+    res_ground_h_mm: float = 4_500.0      # 底层架空
+    res_column_mm: float = 500.0
+    res_slab_t_mm: float = 160.0
+    res_core_mm: float = 6_000.0
+    res_core_wall_mm: float = 200.0
+    res_parapet_mm: float = 1_100.0
+    res_parapet_t_mm: float = 120.0
+    res_bay_mm: float = 8_000.0
+
+    # -- 慢行系统 ----------------------------------------------------------
+    skywalk_z_mm: float = 9_000.0         # 与 L1 换乘大厅同层
+    skywalk_width_mm: float = 6_000.0
+    skywalk_half_len_mm: float = 100_000.0
+    skywalk_column_mm: float = 300.0
+    skywalk_deck_t_mm: float = 250.0
+    skywalk_post_mm: float = 60.0
+    skywalk_rail_mm: float = 80.0
+    skywalk_rail_z_mm: float = 1_100.0
+    skywalk_post_gap_mm: float = 6_000.0
+
+    bike_lane_w_mm: float = 4_000.0
+    bike_lane_offset_mm: float = 80_000.0
+    bike_lane_t_mm: float = 60.0
+    bike_dash_mm: float = 2_000.0
+    bike_dash_gap_mm: float = 4_000.0
+    bike_centre_x_mm: float = -178_000.0
+    bike_hub_len_mm: float = 60_000.0
+    bike_hub_depth_mm: float = 24_000.0
+    bike_hub_storey_h_mm: float = 3_200.0
+    bike_racks: int = 24
+
+    # -- 公共空间 ----------------------------------------------------------
+    sunken_depth_mm: float = 6_000.0
+    sunken_len_mm: float = 40_000.0
+    sunken_wid_mm: float = 14_000.0
+    sunken_x_mm: float = 66_000.0
+    sunken_y_mm: float = 69_000.0
+    sunken_wall_mm: float = 300.0
+    sunken_step_mm: float = 1_500.0
+    water_t_mm: float = 150.0
+    canopy_len_mm: float = 36_000.0
+    canopy_wid_mm: float = 12_000.0
+    canopy_z_mm: float = 7_000.0
+    canopy_membrane_t_mm: float = 2.0
+
+    # -- 公交首末站 --------------------------------------------------------
+    bus_bays: int = 6
+    bus_bay_len_mm: float = 16_000.0
+    bus_bay_wid_mm: float = 3_500.0
+    bus_bay_pitch_mm: float = 7_000.0
+    bus_centre_x_mm: float = 175_000.0
+    bus_centre_y_mm: float = 106_000.0
+    bus_canopy_len_mm: float = 86_000.0
+    bus_canopy_wid_mm: float = 50_000.0
+    bus_canopy_z_mm: float = 6_500.0
+    bus_column_d_mm: float = 300.0
+
+    # -- 生态景观 ----------------------------------------------------------
+    green_depth_mm: float = 28_000.0      # 商业与居住之间的生态绿带
+    trees: int = 12                       # 每组树阵株数
+    tree_trunk_d_mm: float = 240.0
+    tree_trunk_h_mm: float = 2_800.0
+    tree_crown_d_mm: float = 6_000.0
+    tree_crown_h_mm: float = 6_400.0
+    planter_w_mm: float = 900.0
+    planter_h_mm: float = 500.0
+
+    # -- 指标基准 ----------------------------------------------------------
+    residents_per_floor_area_m2: float = 38.0   # 人均住宅建筑面积
+    jobs_per_floor_area_m2: float = 20.0        # 人均商业建筑面积
+    coverage_radius_mm: float = 800_000.0       # 800 m 服务半径
+    mix_target: float = 0.70                    # 用地混合度（熵）
+    coverage_target: float = 0.85
+    density_target_p_ha: float = 120.0
+    green_target: float = 0.10
+    mode_share_target: float = 0.70
+    index_target: float = 70.0
+
+    def __post_init__(self) -> None:
+        if self.street_offset_mm <= self.street_width_mm / 2.0:
+            raise ParamError("street_offset must clear half the street width")
+        if self.shop_bays < 3 or self.shop_storeys < 1:
+            raise ParamError("a commercial street needs >= 3 bays and >= 1 storey")
+        if self.res_blocks_per_side < 1 or self.res_storeys < 2:
+            raise ParamError("residential blocks need >= 1 per side and >= 2 storeys")
+        if self.res_offset_mm <= self.street_offset_mm + self.shop_depth_mm:
+            raise ParamError("residential blocks would sit inside the shop row")
+        if self.skywalk_z_mm > self.levels_hint:
+            raise ParamError("skywalk must not rise above the commercial roof")
+        if self.sunken_depth_mm <= 0 or self.sunken_len_mm <= self.sunken_wid_mm:
+            raise ParamError("sunken court must be a positive, elongated void")
+        if self.bus_bays < 1 or self.bus_bay_wid_mm <= 0:
+            raise ParamError("bus terminal needs at least one bay")
+        if self.trees < 1:
+            raise ParamError("tree groves must not be empty")
+        if not 0.0 < self.mix_target <= 1.0:
+            raise ParamError("mix_target is an entropy index in (0, 1]")
+        if not 0.0 <= self.green_target < 1.0:
+            raise ParamError("green_target must be a ratio")
+        if self.residents_per_floor_area_m2 <= 0 or self.jobs_per_floor_area_m2 <= 0:
+            raise ParamError("per-capita floor areas must be positive")
+
+    #: commercial roof level = two shop storeys; the skywalk must stay below it
+    @property
+    def levels_hint(self) -> float:
+        return self.shop_storeys * self.shop_storey_h_mm
+
+    # -- derived -----------------------------------------------------------
+    @property
+    def shop_length_mm(self) -> float:
+        return self.shop_bays * self.shop_bay_mm
+
+    @property
+    def shop_bars(self) -> int:
+        """Two sides of the street times two rows of shops."""
+        return 4
+
+    @property
+    def shop_floor_area_m2(self) -> float:
+        return (self.shop_bars * self.shop_length_mm * self.shop_depth_mm
+                * self.shop_storeys / 1e6)
+
+    @property
+    def shop_footprint_m2(self) -> float:
+        return self.shop_bars * self.shop_length_mm * self.shop_depth_mm / 1e6
+
+    @property
+    def res_blocks(self) -> int:
+        return 2 * self.res_blocks_per_side
+
+    @property
+    def res_length_mm(self) -> float:
+        return (self.res_blocks_per_side * self.res_block_len_mm
+                + (self.res_blocks_per_side - 1) * self.res_block_gap_mm)
+
+    @property
+    def res_floor_area_m2(self) -> float:
+        return (self.res_blocks * self.res_block_len_mm * self.res_block_depth_mm
+                * self.res_storeys / 1e6)
+
+    @property
+    def res_footprint_m2(self) -> float:
+        return self.res_blocks * self.res_block_len_mm * self.res_block_depth_mm / 1e6
+
+    @property
+    def residents(self) -> float:
+        return self.res_floor_area_m2 / self.residents_per_floor_area_m2
+
+    @property
+    def jobs(self) -> float:
+        return self.shop_floor_area_m2 / self.jobs_per_floor_area_m2
+
+    @property
+    def roof_garden_m2(self) -> float:
+        return self.shop_footprint_m2 + self.res_footprint_m2
+
+    @property
+    def eco_m2(self) -> float:
+        """Green land: the two belts plus roof greening credited at 30 %."""
+        ground = 2.0 * self.res_length_mm * self.green_depth_mm / 1e6
+        return ground + 0.3 * self.roof_garden_m2
+
+    @property
+    def site_half_x_mm(self) -> float:
+        return max(self.shop_length_mm / 2.0, self.res_length_mm / 2.0,
+                   abs(self.bike_centre_x_mm) + self.bike_hub_len_mm / 2.0,
+                   self.bus_centre_x_mm + self.bus_canopy_len_mm / 2.0)
+
+    @property
+    def site_half_y_mm(self) -> float:
+        return self.res_offset_mm + self.res_block_depth_mm + 7_000.0
+
+    @property
+    def site_area_m2(self) -> float:
+        return (2.0 * self.site_half_x_mm) * (2.0 * self.site_half_y_mm) / 1e6
+
+
+@dataclass(frozen=True)
 class ProjectParams:
     """Root parameter set; ``fingerprint`` identifies a build."""
 
@@ -280,6 +500,7 @@ class ProjectParams:
     heritage: HeritageParams = field(default_factory=HeritageParams)
     aesthetic: AestheticParams = field(default_factory=AestheticParams)
     environment: EnvironmentParams = field(default_factory=EnvironmentParams)
+    tod: TodParams = field(default_factory=TodParams)
     tolerance_class: str = "m"
 
     def __post_init__(self) -> None:
@@ -288,6 +509,18 @@ class ProjectParams:
                 "aesthetic.ridge_z_mm must equal levels.roof_ridge "
                 f"({self.aesthetic.ridge_z_mm:.0f} != {self.levels.roof_ridge:.0f})"
             )
+        # -- TOD 与枢纽的几何咬合：广场、商铺、绿带依次向外，不得相互侵占 ----
+        tod = self.tod
+        if tod.street_offset_mm - tod.street_width_mm / 2.0 - tod.shop_depth_mm \
+                <= self.grid.width_mm / 2.0 + tod.plaza_depth_mm:
+            raise ParamError("commercial street overlaps the station forecourt")
+        if tod.sunken_x_mm + tod.sunken_len_mm / 2.0 >= self.grid.length_mm / 2.0:
+            raise ParamError("sunken court runs into the hall footprint")
+        if tod.sunken_y_mm + tod.sunken_wid_mm / 2.0 > \
+                self.grid.width_mm / 2.0 + tod.plaza_depth_mm:
+            raise ParamError("sunken court exceeds the forecourt depth")
+        if tod.bus_centre_x_mm - tod.bus_canopy_len_mm / 2.0 < self.grid.length_mm / 2.0:
+            raise ParamError("bus terminal must sit clear of the hall and track throat")
 
     # -- derived -----------------------------------------------------------
     @property
@@ -299,6 +532,49 @@ class ProjectParams:
     def building_height_mm(self) -> float:
         return self.levels.roof_ridge
 
+    # -- TOD derived -------------------------------------------------------
+    @property
+    def skywalk_length_mm(self) -> float:
+        """Four hub-to-residential links plus the two long street decks."""
+        cross = self.tod.res_offset_mm - self.grid.width_mm / 2.0
+        return 4.0 * cross + 4.0 * self.tod.skywalk_half_len_mm
+
+    @property
+    def tod_floor_area_m2(self) -> float:
+        """Covered TOD floor area: shops + housing + skywalk deck."""
+        return (self.tod.shop_floor_area_m2 + self.tod.res_floor_area_m2
+                + self.skywalk_length_mm * self.tod.skywalk_width_mm / 1e6)
+
+    @property
+    def site_area_m2(self) -> float:
+        return self.tod.site_area_m2
+
+    @property
+    def population(self) -> float:
+        return self.tod.residents + self.tod.jobs
+
+    @property
+    def density_p_ha(self) -> float:
+        return self.population / (self.site_area_m2 / 10_000.0)
+
+    @property
+    def land_use_m2(self) -> dict[str, float]:
+        """Land take per zone, m2 — the basis of the entropy mix index."""
+        tod = self.tod
+        plaza = (2.0 * self.grid.length_mm * tod.plaza_depth_mm / 1e6
+                 - 4.0 * tod.sunken_len_mm * tod.sunken_wid_mm / 1e6)
+        bus = tod.bus_canopy_len_mm * tod.bus_canopy_wid_mm / 1e6
+        bike_lane = 2.0 * self.grid.length_mm * tod.bike_lane_w_mm / 1e6
+        bike_hub = tod.bike_hub_len_mm * tod.bike_hub_depth_mm / 1e6
+        return {
+            "TRA": self.grid.length_mm * self.grid.width_mm / 1e6 + bus,
+            "COM": tod.shop_footprint_m2,
+            "RES": tod.res_footprint_m2,
+            "PUB": plaza,
+            "PED": self.skywalk_length_mm * tod.skywalk_width_mm / 1e6 + bike_lane + bike_hub,
+            "ECO": tod.eco_m2,
+        }
+
     # -- serialisation -----------------------------------------------------
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -309,6 +585,10 @@ class ProjectParams:
             "gross_floor_area_m2": round(self.gross_floor_area_m2, 1),
             "cai_mm": self.heritage.cai_mm,
             "total_height_mm": self.aesthetic.total_height_mm,
+            "skywalk_length_mm": round(self.skywalk_length_mm, 1),
+            "tod_floor_area_m2": round(self.tod_floor_area_m2, 1),
+            "site_area_m2": round(self.site_area_m2, 1),
+            "population": round(self.population, 1),
             "model_version": MODEL_VERSION,
         }
         return data
@@ -332,6 +612,7 @@ class ProjectParams:
             ("heritage", HeritageParams),
             ("aesthetic", AestheticParams),
             ("environment", EnvironmentParams),
+            ("tod", TodParams),
         ):
             if key in data:
                 payload = dict(data[key])

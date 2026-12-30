@@ -1,7 +1,7 @@
 {
   "geometry": {
-    "solid_count": 10231,
-    "closed_solids": 10231,
+    "solid_count": 12355,
+    "closed_solids": 12355,
     "non_manifold": 0,
     "non_positive_volume": 0,
     "pass": true
@@ -221,14 +221,38 @@
     ],
     "pass": true
   },
+  "tod": {
+    "zone_count": 6,
+    "zones": {
+      "TRA": 3,
+      "COM": 12,
+      "RES": 32,
+      "PUB": 22,
+      "PED": 21,
+      "ECO": 20
+    },
+    "missing_zones": [],
+    "element_count": 110,
+    "mass_t": 62860.7,
+    "raw_shell_share": 1.0,
+    "enclosing_mass_share": 0.0,
+    "palette_separation": 0.2349,
+    "palette_pair": [
+      "TRA",
+      "ECO"
+    ],
+    "farthest_zone_m": 204.6,
+    "skywalk_m": 1586.2,
+    "pass": true
+  },
   "pass": true,
   "summary": {
-    "elements": 978,
-    "solids": 10231,
+    "elements": 1088,
+    "solids": 12355,
     "envelope_m": {
-      "length": 271.72,
-      "width": 134.4,
-      "height": 66.48
+      "length": 428.0,
+      "width": 346.0,
+      "height": 72.48
     }
   }
 }

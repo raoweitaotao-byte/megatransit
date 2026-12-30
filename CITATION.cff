@@ -3,13 +3,14 @@ message: "若在学术工作中使用本模型，请按以下格式引用。"
 title: "MEGATRANSIT: 参数化巨构交通综合体 — 交通运输工程、巨构建筑理论与林徽因建筑学术的三元耦合建模"
 abstract: >-
   一个零依赖的参数化建模内核，将交通场站设计（站台容量、疏散、换乘优化）、
-  巨构建筑的空间与结构逻辑（超框架、悬挂楼板、超大尺度建构），以及林徽因一脉的
-  中国建筑研究（材分制比例、侧举折、侧脚生起、彩画美学）统一到同一组毫米级参数中，
-  并输出可复现的几何、构造大样、性能分析与审核报告。
+  巨构建筑的空间与结构逻辑（超框架、悬挂楼板、超大尺度建构）、林徽因一脉的
+  中国建筑研究（材分制比例、侧举折、侧脚生起、彩画美学），以及以枢纽为锚点的
+  TOD 街区（商业、居住、公共空间、慢行、生态与六区色彩体系）统一到同一组
+  毫米级参数中，并输出可复现的几何、构造大样、性能分析与审核报告。
 authors:
   - family-names: "MEGATRANSIT contributors"
     affiliation: "Zhejiang University · Transportation Engineering"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-30"
 license: "Apache-2.0"
 repository-code: "https://github.com/OWNER/megatransit"
