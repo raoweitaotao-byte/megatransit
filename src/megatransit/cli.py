@@ -182,7 +182,27 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _force_utf8_streams() -> None:
+    """Make CLI output encoding-independent.
+
+    On Windows the console defaults to a legacy code page (cp1252 / cp936), and
+    printing the audit table — which contains Chinese item names — raises
+    ``UnicodeEncodeError``.  Because that error is a ``ValueError`` subclass it
+    used to be swallowed by the error handler and turn a *passing* audit into
+    exit code 2.  Reconfiguring the streams keeps the audit human readable
+    everywhere, including CI.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):  # pragma: no cover - exotic stdout
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
     try:

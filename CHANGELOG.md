@@ -29,6 +29,13 @@
 - **工程化**：`pyproject.toml`、Makefile、GitHub Actions（3 OS × 3 Python）、
   86 项测试、Contributing、Code of Conduct、CITATION、Apache-2.0。
 
+### Fixed
+
+- Windows 控制台使用 legacy code page（cp936 / cp1252）时，`megatransit verify`
+  打印中文审核表会抛 `UnicodeEncodeError`；该异常是 `ValueError` 子类，被 CLI 的
+  统一错误处理器捕获，导致**本应通过的审核**返回非零退出码，CI 的 Windows 矩阵假失败。
+  CLI 现在在入口强制 stdout/stderr 为 UTF-8（`errors="replace"`），行为与平台无关。
+
 ### Known limitations
 
 - 结构为线弹性单构件筛选，不含整体屈曲、二阶效应与地震时程。
