@@ -1,0 +1,713 @@
+{
+  "config": {
+    "duration_s": 900.0,
+    "dt_s": 0.5,
+    "seed": 20261230,
+    "car_demand_vph": 480.0,
+    "bus_demand_vph": 96.0,
+    "pedestrian_demand_pph": 3200.0,
+    "signal_cycle_s": 45.0,
+    "walk_s": 16.0
+  },
+  "agents": {
+    "pedestrians": 30,
+    "passengers_waiting": 16,
+    "buses": 4,
+    "cars": 6,
+    "cyclists": 2,
+    "dogs": 3,
+    "birds": 6
+  },
+  "kpis": {
+    "vehicles_completed": 302,
+    "throughput_vph": 1208.0,
+    "mean_speed_kmh": 15.3,
+    "mean_delay_s": 15.7,
+    "min_gap_m": 2.0,
+    "pedestrians_completed": 163,
+    "ped_mean_trip_s": 473.1,
+    "ped_mean_wait_s": 7.0,
+    "max_density_p_m2": 0.17,
+    "conflicts": 1,
+    "animal_intrusions": 8,
+    "animal_collisions": 0,
+    "dog_intrusion_s": 5.0
+  },
+  "checks": [
+    {
+      "name": "机动车平均延误",
+      "achieved": 15.7,
+      "target": 35.0,
+      "unit": "s",
+      "pass": true,
+      "reference": "HCM 6th / 信号交叉口服务水平"
+    },
+    {
+      "name": "行人过街平均等待",
+      "achieved": 7.0,
+      "target": 25.0,
+      "unit": "s",
+      "pass": true,
+      "reference": "GB 50647 / 行人过街等待容忍度"
+    },
+    {
+      "name": "人车冲突（1.5 m 内）",
+      "achieved": 1,
+      "target": 2,
+      "unit": "次",
+      "pass": true,
+      "reference": "TTC < 1.5 s 视为冲突；900 s 内 ≤ 2 次"
+    },
+    {
+      "name": "最大局部行人密度",
+      "achieved": 0.17,
+      "target": 1.5,
+      "unit": "人/m²",
+      "pass": true,
+      "reference": "Fruin LOS C 上限"
+    },
+    {
+      "name": "动物碰撞（犬只 × 车辆）",
+      "achieved": 0,
+      "target": 0,
+      "unit": "次",
+      "pass": true,
+      "reference": "仿真事件计数；闯入被避让不计碰撞"
+    }
+  ],
+  "timeseries": [
+    {
+      "t_s": 10.0,
+      "vehicles": 2,
+      "mean_speed_kmh": 22.5,
+      "peds": 34,
+      "ped_wait_s": 0.0
+    },
+    {
+      "t_s": 20.0,
+      "vehicles": 4,
+      "mean_speed_kmh": 23.8,
+      "peds": 34,
+      "ped_wait_s": 0.0
+    },
+    {
+      "t_s": 30.0,
+      "vehicles": 6,
+      "mean_speed_kmh": 23.8,
+      "peds": 34,
+      "ped_wait_s": 0.0
+    },
+    {
+      "t_s": 40.0,
+      "vehicles": 12,
+      "mean_speed_kmh": 20.4,
+      "peds": 34,
+      "ped_wait_s": 12.5
+    },
+    {
+      "t_s": 50.0,
+      "vehicles": 14,
+      "mean_speed_kmh": 13.1,
+      "peds": 34,
+      "ped_wait_s": 30.5
+    },
+    {
+      "t_s": 60.0,
+      "vehicles": 14,
+      "mean_speed_kmh": 8.6,
+      "peds": 34,
+      "ped_wait_s": 31.0
+    },
+    {
+      "t_s": 70.0,
+      "vehicles": 17,
+      "mean_speed_kmh": 18.9,
+      "peds": 34,
+      "ped_wait_s": 21.5
+    },
+    {
+      "t_s": 80.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 20.0,
+      "peds": 34,
+      "ped_wait_s": 26.0
+    },
+    {
+      "t_s": 90.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 18.4,
+      "peds": 34,
+      "ped_wait_s": 56.0
+    },
+    {
+      "t_s": 100.0,
+      "vehicles": 17,
+      "mean_speed_kmh": 14.5,
+      "peds": 34,
+      "ped_wait_s": 59.0
+    },
+    {
+      "t_s": 110.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 11.4,
+      "peds": 31,
+      "ped_wait_s": 65.5
+    },
+    {
+      "t_s": 120.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 19.5,
+      "peds": 34,
+      "ped_wait_s": 69.5
+    },
+    {
+      "t_s": 130.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 18.6,
+      "peds": 34,
+      "ped_wait_s": 80.5
+    },
+    {
+      "t_s": 140.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 16.6,
+      "peds": 31,
+      "ped_wait_s": 66.0
+    },
+    {
+      "t_s": 150.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 13.3,
+      "peds": 29,
+      "ped_wait_s": 54.0
+    },
+    {
+      "t_s": 160.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 18.6,
+      "peds": 29,
+      "ped_wait_s": 39.5
+    },
+    {
+      "t_s": 170.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 20.0,
+      "peds": 30,
+      "ped_wait_s": 48.0
+    },
+    {
+      "t_s": 180.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 20.2,
+      "peds": 30,
+      "ped_wait_s": 58.0
+    },
+    {
+      "t_s": 190.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 15.5,
+      "peds": 30,
+      "ped_wait_s": 29.0
+    },
+    {
+      "t_s": 200.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 11.4,
+      "peds": 34,
+      "ped_wait_s": 33.0
+    },
+    {
+      "t_s": 210.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 18.7,
+      "peds": 31,
+      "ped_wait_s": 44.0
+    },
+    {
+      "t_s": 220.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 19.3,
+      "peds": 34,
+      "ped_wait_s": 68.0
+    },
+    {
+      "t_s": 230.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 16.4,
+      "peds": 34,
+      "ped_wait_s": 91.0
+    },
+    {
+      "t_s": 240.0,
+      "vehicles": 17,
+      "mean_speed_kmh": 10.0,
+      "peds": 33,
+      "ped_wait_s": 101.5
+    },
+    {
+      "t_s": 250.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 16.8,
+      "peds": 34,
+      "ped_wait_s": 120.0
+    },
+    {
+      "t_s": 260.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 19.3,
+      "peds": 34,
+      "ped_wait_s": 153.5
+    },
+    {
+      "t_s": 270.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 18.0,
+      "peds": 33,
+      "ped_wait_s": 221.5
+    },
+    {
+      "t_s": 280.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 11.3,
+      "peds": 34,
+      "ped_wait_s": 239.5
+    },
+    {
+      "t_s": 290.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 12.7,
+      "peds": 32,
+      "ped_wait_s": 250.0
+    },
+    {
+      "t_s": 300.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 18.5,
+      "peds": 33,
+      "ped_wait_s": 258.5
+    },
+    {
+      "t_s": 310.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 16.7,
+      "peds": 33,
+      "ped_wait_s": 260.5
+    },
+    {
+      "t_s": 320.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 15.0,
+      "peds": 29,
+      "ped_wait_s": 186.0
+    },
+    {
+      "t_s": 330.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 11.9,
+      "peds": 31,
+      "ped_wait_s": 178.5
+    },
+    {
+      "t_s": 340.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 17.0,
+      "peds": 34,
+      "ped_wait_s": 198.5
+    },
+    {
+      "t_s": 350.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 16.2,
+      "peds": 34,
+      "ped_wait_s": 194.0
+    },
+    {
+      "t_s": 360.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 16.8,
+      "peds": 34,
+      "ped_wait_s": 204.5
+    },
+    {
+      "t_s": 370.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 12.3,
+      "peds": 32,
+      "ped_wait_s": 189.5
+    },
+    {
+      "t_s": 380.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 10.1,
+      "peds": 34,
+      "ped_wait_s": 165.5
+    },
+    {
+      "t_s": 390.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 17.3,
+      "peds": 33,
+      "ped_wait_s": 193.5
+    },
+    {
+      "t_s": 400.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 19.5,
+      "peds": 32,
+      "ped_wait_s": 192.5
+    },
+    {
+      "t_s": 410.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 17.6,
+      "peds": 33,
+      "ped_wait_s": 191.5
+    },
+    {
+      "t_s": 420.0,
+      "vehicles": 20,
+      "mean_speed_kmh": 13.1,
+      "peds": 34,
+      "ped_wait_s": 191.5
+    },
+    {
+      "t_s": 430.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 18.9,
+      "peds": 34,
+      "ped_wait_s": 197.0
+    },
+    {
+      "t_s": 440.0,
+      "vehicles": 17,
+      "mean_speed_kmh": 18.5,
+      "peds": 32,
+      "ped_wait_s": 188.5
+    },
+    {
+      "t_s": 450.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 17.0,
+      "peds": 34,
+      "ped_wait_s": 197.0
+    },
+    {
+      "t_s": 460.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 12.1,
+      "peds": 34,
+      "ped_wait_s": 153.0
+    },
+    {
+      "t_s": 470.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 15.4,
+      "peds": 34,
+      "ped_wait_s": 157.0
+    },
+    {
+      "t_s": 480.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 17.9,
+      "peds": 32,
+      "ped_wait_s": 134.5
+    },
+    {
+      "t_s": 490.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 16.9,
+      "peds": 34,
+      "ped_wait_s": 126.5
+    },
+    {
+      "t_s": 500.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 14.6,
+      "peds": 30,
+      "ped_wait_s": 91.5
+    },
+    {
+      "t_s": 510.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 10.1,
+      "peds": 32,
+      "ped_wait_s": 90.5
+    },
+    {
+      "t_s": 520.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 15.3,
+      "peds": 34,
+      "ped_wait_s": 95.5
+    },
+    {
+      "t_s": 530.0,
+      "vehicles": 25,
+      "mean_speed_kmh": 16.6,
+      "peds": 31,
+      "ped_wait_s": 124.5
+    },
+    {
+      "t_s": 540.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 18.3,
+      "peds": 31,
+      "ped_wait_s": 126.5
+    },
+    {
+      "t_s": 550.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 14.2,
+      "peds": 32,
+      "ped_wait_s": 125.5
+    },
+    {
+      "t_s": 560.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 14.4,
+      "peds": 32,
+      "ped_wait_s": 102.0
+    },
+    {
+      "t_s": 570.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 16.8,
+      "peds": 34,
+      "ped_wait_s": 112.0
+    },
+    {
+      "t_s": 580.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 17.4,
+      "peds": 33,
+      "ped_wait_s": 101.0
+    },
+    {
+      "t_s": 590.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 15.3,
+      "peds": 33,
+      "ped_wait_s": 100.5
+    },
+    {
+      "t_s": 600.0,
+      "vehicles": 16,
+      "mean_speed_kmh": 9.6,
+      "peds": 32,
+      "ped_wait_s": 103.5
+    },
+    {
+      "t_s": 610.0,
+      "vehicles": 23,
+      "mean_speed_kmh": 13.6,
+      "peds": 32,
+      "ped_wait_s": 96.5
+    },
+    {
+      "t_s": 620.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 15.9,
+      "peds": 34,
+      "ped_wait_s": 133.5
+    },
+    {
+      "t_s": 630.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 15.2,
+      "peds": 34,
+      "ped_wait_s": 199.5
+    },
+    {
+      "t_s": 640.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 10.2,
+      "peds": 34,
+      "ped_wait_s": 204.0
+    },
+    {
+      "t_s": 650.0,
+      "vehicles": 23,
+      "mean_speed_kmh": 8.9,
+      "peds": 32,
+      "ped_wait_s": 200.0
+    },
+    {
+      "t_s": 660.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 14.1,
+      "peds": 34,
+      "ped_wait_s": 211.5
+    },
+    {
+      "t_s": 670.0,
+      "vehicles": 25,
+      "mean_speed_kmh": 14.6,
+      "peds": 34,
+      "ped_wait_s": 237.0
+    },
+    {
+      "t_s": 680.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 12.4,
+      "peds": 31,
+      "ped_wait_s": 205.0
+    },
+    {
+      "t_s": 690.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 8.7,
+      "peds": 31,
+      "ped_wait_s": 203.5
+    },
+    {
+      "t_s": 700.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 13.8,
+      "peds": 34,
+      "ped_wait_s": 178.0
+    },
+    {
+      "t_s": 710.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 14.5,
+      "peds": 34,
+      "ped_wait_s": 180.5
+    },
+    {
+      "t_s": 720.0,
+      "vehicles": 21,
+      "mean_speed_kmh": 13.3,
+      "peds": 34,
+      "ped_wait_s": 167.0
+    },
+    {
+      "t_s": 730.0,
+      "vehicles": 23,
+      "mean_speed_kmh": 12.0,
+      "peds": 31,
+      "ped_wait_s": 119.5
+    },
+    {
+      "t_s": 740.0,
+      "vehicles": 23,
+      "mean_speed_kmh": 9.7,
+      "peds": 34,
+      "ped_wait_s": 92.5
+    },
+    {
+      "t_s": 750.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 14.6,
+      "peds": 32,
+      "ped_wait_s": 98.0
+    },
+    {
+      "t_s": 760.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 15.1,
+      "peds": 34,
+      "ped_wait_s": 122.0
+    },
+    {
+      "t_s": 770.0,
+      "vehicles": 24,
+      "mean_speed_kmh": 12.9,
+      "peds": 32,
+      "ped_wait_s": 138.0
+    },
+    {
+      "t_s": 780.0,
+      "vehicles": 22,
+      "mean_speed_kmh": 6.4,
+      "peds": 34,
+      "ped_wait_s": 148.5
+    },
+    {
+      "t_s": 790.0,
+      "vehicles": 25,
+      "mean_speed_kmh": 9.5,
+      "peds": 34,
+      "ped_wait_s": 160.5
+    },
+    {
+      "t_s": 800.0,
+      "vehicles": 26,
+      "mean_speed_kmh": 13.6,
+      "peds": 33,
+      "ped_wait_s": 167.5
+    },
+    {
+      "t_s": 810.0,
+      "vehicles": 27,
+      "mean_speed_kmh": 13.7,
+      "peds": 32,
+      "ped_wait_s": 172.0
+    },
+    {
+      "t_s": 820.0,
+      "vehicles": 27,
+      "mean_speed_kmh": 10.6,
+      "peds": 30,
+      "ped_wait_s": 143.0
+    },
+    {
+      "t_s": 830.0,
+      "vehicles": 26,
+      "mean_speed_kmh": 13.2,
+      "peds": 30,
+      "ped_wait_s": 145.5
+    },
+    {
+      "t_s": 840.0,
+      "vehicles": 25,
+      "mean_speed_kmh": 17.8,
+      "peds": 33,
+      "ped_wait_s": 147.5
+    },
+    {
+      "t_s": 850.0,
+      "vehicles": 25,
+      "mean_speed_kmh": 18.9,
+      "peds": 34,
+      "ped_wait_s": 187.0
+    },
+    {
+      "t_s": 860.0,
+      "vehicles": 17,
+      "mean_speed_kmh": 16.9,
+      "peds": 34,
+      "ped_wait_s": 228.5
+    },
+    {
+      "t_s": 870.0,
+      "vehicles": 15,
+      "mean_speed_kmh": 8.2,
+      "peds": 33,
+      "ped_wait_s": 204.0
+    },
+    {
+      "t_s": 880.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 18.4,
+      "peds": 33,
+      "ped_wait_s": 231.0
+    },
+    {
+      "t_s": 890.0,
+      "vehicles": 19,
+      "mean_speed_kmh": 20.4,
+      "peds": 33,
+      "ped_wait_s": 256.5
+    },
+    {
+      "t_s": 900.0,
+      "vehicles": 18,
+      "mean_speed_kmh": 20.0,
+      "peds": 33,
+      "ped_wait_s": 308.0
+    }
+  ],
+  "pass": true,
+  "all_pass": true,
+  "notes": "IDM 跟驰 + 社会力行人 + 路权让行；随机种子固定，结果可复现"
+}

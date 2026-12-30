@@ -73,6 +73,14 @@ figure img{display:block}
 .node .cap{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.4}
 .node .cap b{color:var(--ink);font-weight:600}
 .figline{margin-top:20px}
+.callout{margin-top:22px;background:linear-gradient(180deg,#FBF8F1,#F6F1E6);
+  border:1px solid #E4DCCB;border-left:4px solid #428094;border-radius:14px;
+  padding:18px 22px;box-shadow:var(--shadow)}
+.callout b{font-size:13.5px;letter-spacing:.02em}
+.callout p{margin:8px 0 6px;font-size:13.5px;line-height:1.75;color:#3C444C}
+.callout ul{margin:6px 0 0 18px;padding:0;font-size:12.8px;line-height:1.85;color:#4A5259}
+.callout code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  background:#EFE8D8;padding:1px 5px;border-radius:5px}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
 .zc{display:flex;gap:12px;align-items:flex-start;background:var(--card);
   border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -92,7 +100,7 @@ figure img{display:block}
   <h1>格构通衢 · 巨构交通综合体
     <small>Lattice Thoroughfare — Megastructure Transit Interchange — MEGATRANSIT-ZJU-TP-01</small></h1>
   <div class="badges">
-    <span class="badge">指纹 6ee8cc68d0689e5b</span>
+    <span class="badge">指纹 0e0146cf845527fc</span>
     <span class="badge">01</span>
     <span class="badge">mm · ISO 2768-m</span>
     <span class="badge">18/18 通过</span>
@@ -103,9 +111,21 @@ figure img{display:block}
 <section>
   <h2><span class="num">01</span>方案</h2>
   <figure><img src="../drawings/hero.svg" alt="人视透视"><figcaption>图 01 · 人视透视</figcaption></figure>
-  <div class="grid kpi"><div class="card"><div class="label">构件数</div><div class="value">1,088<span class="unit"></span></div></div><div class="card"><div class="label">实体数</div><div class="value">12,355<span class="unit"></span></div></div><div class="card"><div class="label">结构质量</div><div class="value">191,449<span class="unit">t</span></div></div><div class="card"><div class="label">碳排强度</div><div class="value">847<span class="unit">kgCO₂e/m²</span></div></div></div>
+  <div class="grid kpi"><div class="card"><div class="label">构件数</div><div class="value">1,097<span class="unit"></span></div></div><div class="card"><div class="label">实体数</div><div class="value">12,558<span class="unit"></span></div></div><div class="card"><div class="label">结构质量</div><div class="value">191,681<span class="unit">t</span></div></div><div class="card"><div class="label">碳排强度</div><div class="value">847<span class="unit">kgCO₂e/m²</span></div></div></div>
   <p class="lede" style="margin-top:20px">三种话语互为约束：巨构给尺度，交通工程给净空与疏散指标，
   《营造法式》给比例与举折。改一处参数，模型、图纸与校核表同步。</p>
+  <div class="callout">
+    <b>怎么读这份报告</b>
+    <p>每一节都给同一件事的三种证据：<b>图</b>看形体与关系，<b>表</b>看数值与依据，
+    <b>徽标</b>看结论。<span class="tag pass">PASS</span> 表示实测落在条文或设计基准之内，
+    <span class="tag fail">FAIL</span> 会同时给出差值与出处。第 06 节的三维场景与
+    动态仿真可以对照着看：先看模型里站着谁、车在哪，再看他们怎么动。</p>
+    <ul>
+      <li><b>参数先行</b>：所有尺寸来自 <code>params.py</code>，报告里的数字是算出来的，不是写上去的。</li>
+      <li><b>可复现</b>：指纹 0e0146cf845527fc 对应唯一一组参数；仿真是固定随机种子。</li>
+      <li><b>可落地</b>：每条校核都带标准号或设计基准，可直接进评审文件。</li>
+    </ul>
+  </div>
 </section>
 
 <section>
@@ -130,7 +150,7 @@ figure img{display:block}
   </div>
   <p class="lede" style="margin-top:18px">24 m 格网巨柱、4 道 4.8 m 转换桁架，
   楼板全部悬挂，站台层无柱。筛选级验算按 EN 1993-1-1。</p>
-  <div class="card"><div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>巨柱轴压稳定（含屈曲）<div class='pill'>EN 1993-1-1 §6.3.1.2</div></td><td class='num'>54,801.05 kN</td><td class='num'>199,368.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:27.5%"></i></div><span class="num" style="font-size:12px;color:#5B646D">28%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>λ̄=0.123, χ=1.000, A=0.5616 m2, L_cr=9.0 m（桁架侧向约束）</td></tr><tr><td>转换桁架弦杆轴力<div class='pill'>EN 1993-1-1 §6.2.4</div></td><td class='num'>9,785.90 kN</td><td class='num'>40,328.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:24.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">24%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>M=41,101 kNm, 力臂 4.20 m, A_chord=1136 cm2</td></tr><tr><td>转换桁架挠度 (SLS)<div class='pill'>EN 1993-1-1 §7.2 (L/400)</div></td><td class='num'>8.46 mm</td><td class='num'>60.00 mm</td><td style='width:150px'><div class="bar"><i class="" style="width:14.1%"></i></div><span class="num" style="font-size:12px;color:#5B646D">14%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>L=24 m, I≈1.002 m4</td></tr><tr><td>悬挂吊杆抗拉<div class='pill'>EN 1993-1-11 §7.2</div></td><td class='num'>2,016.48 kN</td><td class='num'>4,014.95 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:50.2%"></i></div><span class="num" style="font-size:12px;color:#5B646D">50%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>Ø120 mm, A=11310 mm2, 每格 4 根（模型为代表性布置）</td></tr><tr><td>侧脚柱顶内倾位移<div class='pill'>营造法式 卷五·柱 / DIN ISO 2768-m</div></td><td class='num'>90.00 mm</td><td class='num'>90.00 mm</td><td style='width:150px'><div class="bar"><i class="warn" style="width:100.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">100%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>1/100 × 9 m = 90 mm（公差 ±0.8 mm）</td></tr></tbody></table></div></div>
+  <div class="card"><div class="scroll"><table><thead><tr><th>校核项</th><th>需求</th><th>能力</th><th>利用率</th><th>结论</th><th>依据 / 说明</th></tr></thead><tbody><tr><td>巨柱轴压稳定（含屈曲）<div class='pill'>EN 1993-1-1 §6.3.1.2</div></td><td class='num'>54,850.72 kN</td><td class='num'>199,368.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:27.5%"></i></div><span class="num" style="font-size:12px;color:#5B646D">28%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>λ̄=0.123, χ=1.000, A=0.5616 m2, L_cr=9.0 m（桁架侧向约束）</td></tr><tr><td>转换桁架弦杆轴力<div class='pill'>EN 1993-1-1 §6.2.4</div></td><td class='num'>9,794.77 kN</td><td class='num'>40,328.00 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:24.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">24%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>M=41,138 kNm, 力臂 4.20 m, A_chord=1136 cm2</td></tr><tr><td>转换桁架挠度 (SLS)<div class='pill'>EN 1993-1-1 §7.2 (L/400)</div></td><td class='num'>8.47 mm</td><td class='num'>60.00 mm</td><td style='width:150px'><div class="bar"><i class="" style="width:14.1%"></i></div><span class="num" style="font-size:12px;color:#5B646D">14%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>L=24 m, I≈1.002 m4</td></tr><tr><td>悬挂吊杆抗拉<div class='pill'>EN 1993-1-11 §7.2</div></td><td class='num'>2,017.88 kN</td><td class='num'>4,014.95 kN</td><td style='width:150px'><div class="bar"><i class="" style="width:50.3%"></i></div><span class="num" style="font-size:12px;color:#5B646D">50%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>Ø120 mm, A=11310 mm2, 每格 4 根（模型为代表性布置）</td></tr><tr><td>侧脚柱顶内倾位移<div class='pill'>营造法式 卷五·柱 / DIN ISO 2768-m</div></td><td class='num'>90.00 mm</td><td class='num'>90.00 mm</td><td style='width:150px'><div class="bar"><i class="warn" style="width:100.0%"></i></div><span class="num" style="font-size:12px;color:#5B646D">100%</span></td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>1/100 × 9 m = 90 mm（公差 ±0.8 mm）</td></tr></tbody></table></div></div>
 </section>
 
 <section>
@@ -193,14 +213,67 @@ figure img{display:block}
   1.38；住 1,516 人、岗位
   653 个，密度 138 人/ha，
   绿地率 11.8%。街区为毛坯建造，隐含碳强度仅
-  152 kgCO₂e/m²，是枢纽的
+  153 kgCO₂e/m²，是枢纽的
   18%。</p>
 </section>
 
 <section>
-  <h2><span class="num">06</span>性能</h2>
+  <h2><span class="num">06</span>动态仿真</h2>
+  <figure><img src="../drawings/sim-plan.svg" alt="动态仿真"><figcaption>图 09 · 交通场景动态仿真（180 s 循环，浏览器内播放）</figcaption></figure>
+  <div class="grid kpi" style="margin-top:18px">
+    <div class="card"><div class="label">机动车通行能力</div>
+      <div class="value">1,208<span class="unit">veh/h</span></div>
+      <div class="label">完成 302 车次 / 900 s</div></div>
+    <div class="card"><div class="label">平均延误</div>
+      <div class="value">15.7<span class="unit">s</span></div>
+      <div class="label">目标 ≤ 45 s 周期下的 35 s</div></div>
+    <div class="card"><div class="label">行人完成行程</div>
+      <div class="value">163<span class="unit">人次</span></div>
+      <div class="label">平均等待 7.0 s</div></div>
+    <div class="card"><div class="label">人车冲突 / 动物闯入</div>
+      <div class="value">1<span class="unit">次</span></div>
+      <div class="label">犬只进入车道 8 次，车辆已让行</div></div>
+  </div>
+  <p class="lede" style="margin-top:18px">仿真里跑着 30 位行人、
+  16 位候车乘客、4 辆公交、
+  6 辆小汽车、2 位骑行者、
+  3 只犬与 6 只鸟。车辆用 IDM 跟驰（期望速度
+  480 pcu/h 到达），行人用社会力互斥并判断路权：
+  信号相位 45 s 周期、16 s 绿灯，
+  无信号斑马线按 30 m 内来车让行。犬只在广场随机游走，遇车或人 6 m 内以
+  4.2 m/s 逃避——车辆会把它们当成 0 速前车制动，所以"动物闯入"是可被计数的物理事件，
+  不是贴图。</p>
+  <div class="grid two" style="margin-top:6px">
+    <figure><img src="../drawings/sim-frames.svg" alt="四帧切片"><figcaption>图 10 · 四帧切片：t = 0 / 60 / 120 / 178 s</figcaption></figure>
+    <div class="card">
+      <div class="scroll"><table><thead><tr><th>仿真指标</th><th>实测</th><th>目标</th><th>结论</th><th>依据</th></tr></thead>
+        <tbody><tr><td>机动车平均延误</td><td class='num'>15.70<span class='unit'> s</span></td><td class='num'>35.00</td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>HCM 6th / 信号交叉口服务水平</td></tr><tr><td>行人过街平均等待</td><td class='num'>7.00<span class='unit'> s</span></td><td class='num'>25.00</td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>GB 50647 / 行人过街等待容忍度</td></tr><tr><td>人车冲突（1.5 m 内）</td><td class='num'>1.00<span class='unit'> 次</span></td><td class='num'>2.00</td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>TTC &lt; 1.5 s 视为冲突；900 s 内 ≤ 2 次</td></tr><tr><td>最大局部行人密度</td><td class='num'>0.17<span class='unit'> 人/m²</span></td><td class='num'>1.50</td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>Fruin LOS C 上限</td></tr><tr><td>动物碰撞（犬只 × 车辆）</td><td class='num'>0.00<span class='unit'> 次</span></td><td class='num'>0.00</td><td><span class="tag pass">PASS</span></td><td style='color:#5B646D;font-size:12.5px'>仿真事件计数；闯入被避让不计碰撞</td></tr></tbody></table></div>
+      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">步长 0.5 s，
+      时长 900 s，随机种子 20261230；
+      同一组参数重跑，轨迹逐点一致。最小车头间距
+      2.00 m。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="scroll"><table><thead><tr><th>术语</th><th>含义</th><th>本项目取值</th></tr></thead><tbody>
+      <tr><td>IDM 跟驰</td><td>智能驾驶员模型，用期望速度、车头时距与安全间距算加速度</td>
+        <td>a=1.2 m/s²，T=1.2 s，s₀=2.0 m</td></tr>
+      <tr><td>社会力</td><td>行人之间、行人与边界之间的短程斥力，避免重叠</td>
+        <td>1.5 m 作用半径，速度 1.25 m/s ±14%</td></tr>
+      <tr><td>路权 / 让行</td><td>无信号斑马线：行人优先，来车 30 m 内停车让行</td>
+        <td>3 处横道，2 处无信号</td></tr>
+      <tr><td>TTC</td><td>碰撞时间，用于判定人车冲突</td>
+        <td>1.5 m 内且车速 &gt; 2 m/s 计 1 次</td></tr>
+      <tr><td>LOS</td><td>行人服务水平，按密度分级</td>
+        <td>1.5 人/m² 为 C 级上限</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">07</span>性能</h2>
   <figure class="card" style="padding:20px 24px"><svg viewBox="0 0 460 164" width="100%" style="max-width:460px"><text x="0" y="17" font-size="11" fill="#5B646D">S355J2 结构钢板</text><rect x="112" y="8" width="310.0" height="11" rx="5.5" fill="#9EA3AB"/><text x="428.0" y="17" font-size="10.5" fill="#14171A">85,077</text><text x="0" y="43" font-size="11" fill="#5B646D">6063-T6 铝型材</text><rect x="112" y="34" width="56.6" height="11" rx="5.5" fill="#B8BAC0"/><text x="174.6" y="43" font-size="10.5" fill="#14171A">15,537</text><text x="0" y="69" font-size="11" fill="#5B646D">C40/50 高性能混凝土</text><rect x="112" y="60" width="17.8" height="11" rx="5.5" fill="#C2BFB7"/><text x="135.8" y="69" font-size="10.5" fill="#14171A">4,894</text><text x="0" y="95" font-size="11" fill="#5B646D">花岗岩铺装</text><rect x="112" y="86" width="15.0" height="11" rx="5.5" fill="#A8A399"/><text x="133.0" y="95" font-size="10.5" fill="#14171A">4,130</text><text x="0" y="121" font-size="11" fill="#5B646D">超白三玻两腔幕墙玻璃</text><rect x="112" y="112" width="11.2" height="11" rx="5.5" fill="#94B8C7"/><text x="129.2" y="121" font-size="10.5" fill="#14171A">3,063</text><text x="0" y="147" font-size="11" fill="#5B646D">C30/37 站台混凝土</text><rect x="112" y="138" width="8.0" height="11" rx="5.5" fill="#B3B0A8"/><text x="126.0" y="147" font-size="10.5" fill="#14171A">2,200</text></svg>
-    <figcaption>图 09 · 枢纽材料碳排 tCO₂e</figcaption></figure>
+    <figcaption>图 11 · 枢纽材料碳排 tCO₂e</figcaption></figure>
   <p class="lede" style="margin-top:18px">带形窗分带围护，窗墙比
   0.52；碳排由模型质量逐构件累加，钢结构占
   70%。街区单列为毛坯建造，不与枢纽混在一起算。</p>
@@ -211,14 +284,14 @@ figure img{display:block}
       <tbody><tr><td>S355J2 结构钢板</td><td class='num'>85,077</td><td class='num'>70.5%</td></tr><tr><td>6063-T6 铝型材</td><td class='num'>15,537</td><td class='num'>12.9%</td></tr><tr><td>C40/50 高性能混凝土</td><td class='num'>4,894</td><td class='num'>4.0%</td></tr><tr><td>花岗岩铺装</td><td class='num'>4,130</td><td class='num'>3.4%</td></tr><tr><td>超白三玻两腔幕墙玻璃</td><td class='num'>3,063</td><td class='num'>2.5%</td></tr><tr><td>C30/37 站台混凝土</td><td class='num'>2,200</td><td class='num'>1.8%</td></tr></tbody></table></div>
       <p style="color:#5B646D;font-size:12.5px;margin-top:10px">枢纽总排
       120,754 t，基准带 400–900
-      kgCO₂e/m²；街区 11,501 t</p></div>
+      kgCO₂e/m²；街区 11,567 t</p></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">07</span>精度</h2>
+  <h2><span class="num">08</span>精度</h2>
   <figure><div class="grid atlas"><div class="node"><img src="../drawings/N-01.svg" alt="N-01"><div class="cap"><b>N-01</b> · 巨柱节点 · 1:20 · <a href="../drawings/N-01.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-02.svg" alt="N-02"><div class="cap"><b>N-02</b> · 吊杆节点 · 1:10 · <a href="../drawings/N-02.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-03.svg" alt="N-03"><div class="cap"><b>N-03</b> · 斗拱节点 · 1:10 · <a href="../drawings/N-03.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-04.svg" alt="N-04"><div class="cap"><b>N-04</b> · 举折檐口 · 1:500 / 1:10 · <a href="../drawings/N-04.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-05.svg" alt="N-05"><div class="cap"><b>N-05</b> · 幕墙连接 · 1:5 · <a href="../drawings/N-05.dxf">DXF</a></div></div><div class="node"><img src="../drawings/N-06.svg" alt="N-06"><div class="cap"><b>N-06</b> · 站台边缘 · 1:20 · <a href="../drawings/N-06.dxf">DXF</a></div></div></div>
-    <figcaption>图 10 · 构造大样 N-01–N-06</figcaption></figure>
+    <figcaption>图 12 · 构造大样 N-01–N-06</figcaption></figure>
   <p class="lede" style="margin-top:18px">公差由建成几何反测，非参数自证。结构为筛选级验算，
   碳排取行业均值 EPD；后续接 IFC 全量导出与有限元接口。</p>
   <div class="card">
@@ -229,15 +302,15 @@ figure img{display:block}
 python -m megatransit verify --json
 pytest -q</pre>
   <div class="card" style="margin-top:16px">
-    <span class="pill">指纹 6ee8cc68d0689e5b</span>
-    <span class="pill">闭合实体 12,355/12,355</span>
+    <span class="pill">指纹 0e0146cf845527fc</span>
+    <span class="pill">闭合实体 12,558/12,558</span>
     <span class="pill">公差链 ±8.0 mm</span>
     <span class="pill">ISO 2768-m</span>
   </div>
 </section>
 
 <footer>
-  格构通衢 · 巨构交通综合体 · MEGATRANSIT-ZJU-TP-01 · 指纹 6ee8cc68d0689e5b ·
-  megatransit.scene.build_model · 2026-12-30
+  格构通衢 · 巨构交通综合体 · MEGATRANSIT-ZJU-TP-01 · 指纹 0e0146cf845527fc ·
+  megatransit.scene.build_model · 2026-12-31
 </footer>
 </div></body></html>

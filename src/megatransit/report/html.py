@@ -83,6 +83,14 @@ figure img{display:block}
 .node .cap{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.4}
 .node .cap b{color:var(--ink);font-weight:600}
 .figline{margin-top:20px}
+.callout{margin-top:22px;background:linear-gradient(180deg,#FBF8F1,#F6F1E6);
+  border:1px solid #E4DCCB;border-left:4px solid #428094;border-radius:14px;
+  padding:18px 22px;box-shadow:var(--shadow)}
+.callout b{font-size:13.5px;letter-spacing:.02em}
+.callout p{margin:8px 0 6px;font-size:13.5px;line-height:1.75;color:#3C444C}
+.callout ul{margin:6px 0 0 18px;padding:0;font-size:12.8px;line-height:1.85;color:#4A5259}
+.callout code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  background:#EFE8D8;padding:1px 5px;border-radius:5px}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
 .zc{display:flex;gap:12px;align-items:flex-start;background:var(--card);
   border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -258,6 +266,17 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
     tod_density = tod["density"]
     district = carbon["district"]
 
+    sim = results["simulation"]
+    sim_kpi = sim["kpis"]
+    sim_rows = "".join(
+        f"<tr><td>{_esc(c['name'])}</td>"
+        f"<td class='num'>{c['achieved']:,.2f}<span class='unit'> {_esc(c['unit'])}</span></td>"
+        f"<td class='num'>{c['target']:,.2f}</td>"
+        f"<td>{_tag('PASS' if c['pass'] else 'FAIL')}</td>"
+        f"<td style='color:#5B646D;font-size:12.5px'>{_esc(c['reference'])}</td></tr>"
+        for c in sim["checks"])
+    sim_agents = sim["agents"]
+
     sheets = [
         ("N-01", "巨柱节点", "1:20"),
         ("N-02", "吊杆节点", "1:10"),
@@ -303,6 +322,18 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
   <div class="grid kpi">{kpi_html}</div>
   <p class="lede" style="margin-top:20px">三种话语互为约束：巨构给尺度，交通工程给净空与疏散指标，
   《营造法式》给比例与举折。改一处参数，模型、图纸与校核表同步。</p>
+  <div class="callout">
+    <b>怎么读这份报告</b>
+    <p>每一节都给同一件事的三种证据：<b>图</b>看形体与关系，<b>表</b>看数值与依据，
+    <b>徽标</b>看结论。<span class="tag pass">PASS</span> 表示实测落在条文或设计基准之内，
+    <span class="tag fail">FAIL</span> 会同时给出差值与出处。第 06 节的三维场景与
+    动态仿真可以对照着看：先看模型里站着谁、车在哪，再看他们怎么动。</p>
+    <ul>
+      <li><b>参数先行</b>：所有尺寸来自 <code>params.py</code>，报告里的数字是算出来的，不是写上去的。</li>
+      <li><b>可复现</b>：指纹 {_esc(p.fingerprint())} 对应唯一一组参数；仿真是固定随机种子。</li>
+      <li><b>可落地</b>：每条校核都带标准号或设计基准，可直接进评审文件。</li>
+    </ul>
+  </div>
 </section>
 
 <section>
@@ -395,9 +426,62 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
 </section>
 
 <section>
-  <h2><span class="num">06</span>性能</h2>
+  <h2><span class="num">06</span>动态仿真</h2>
+  {fig('sim-plan', '09', '交通场景动态仿真（180 s 循环，浏览器内播放）', '动态仿真')}
+  <div class="grid kpi" style="margin-top:18px">
+    <div class="card"><div class="label">机动车通行能力</div>
+      <div class="value">{sim_kpi['throughput_vph']:,.0f}<span class="unit">veh/h</span></div>
+      <div class="label">完成 {sim_kpi['vehicles_completed']} 车次 / {sim['config']['duration_s']:.0f} s</div></div>
+    <div class="card"><div class="label">平均延误</div>
+      <div class="value">{sim_kpi['mean_delay_s']:,.1f}<span class="unit">s</span></div>
+      <div class="label">目标 ≤ {sim['config']['signal_cycle_s']:.0f} s 周期下的 35 s</div></div>
+    <div class="card"><div class="label">行人完成行程</div>
+      <div class="value">{sim_kpi['pedestrians_completed']:,}<span class="unit">人次</span></div>
+      <div class="label">平均等待 {sim_kpi['ped_mean_wait_s']:.1f} s</div></div>
+    <div class="card"><div class="label">人车冲突 / 动物闯入</div>
+      <div class="value">{sim_kpi['conflicts']:,}<span class="unit">次</span></div>
+      <div class="label">犬只进入车道 {sim_kpi['animal_intrusions']} 次，车辆已让行</div></div>
+  </div>
+  <p class="lede" style="margin-top:18px">仿真里跑着 {sim_agents['pedestrians']} 位行人、
+  {sim_agents['passengers_waiting']} 位候车乘客、{sim_agents['buses']} 辆公交、
+  {sim_agents['cars']} 辆小汽车、{sim_agents['cyclists']} 位骑行者、
+  {sim_agents['dogs']} 只犬与 {sim_agents['birds']} 只鸟。车辆用 IDM 跟驰（期望速度
+  {sim['config']['car_demand_vph']:.0f} pcu/h 到达），行人用社会力互斥并判断路权：
+  信号相位 {sim['config']['signal_cycle_s']:.0f} s 周期、{sim['config']['walk_s']:.0f} s 绿灯，
+  无信号斑马线按 30 m 内来车让行。犬只在广场随机游走，遇车或人 6 m 内以
+  4.2 m/s 逃避——车辆会把它们当成 0 速前车制动，所以"动物闯入"是可被计数的物理事件，
+  不是贴图。</p>
+  <div class="grid two" style="margin-top:6px">
+    {fig('sim-frames', '10', '四帧切片：t = 0 / 60 / 120 / 178 s', '四帧切片')}
+    <div class="card">
+      <table><thead><tr><th>仿真指标</th><th>实测</th><th>目标</th><th>结论</th><th>依据</th></tr></thead>
+        <tbody>{sim_rows}</tbody></table>
+      <p style="color:#5B646D;font-size:12.5px;margin-top:10px">步长 {sim['config']['dt_s']:.1f} s，
+      时长 {sim['config']['duration_s']:.0f} s，随机种子 {sim['config']['seed']}；
+      同一组参数重跑，轨迹逐点一致。最小车头间距
+      {sim_kpi['min_gap_m'] if sim_kpi['min_gap_m'] is not None else 0:.2f} m。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <table><thead><tr><th>术语</th><th>含义</th><th>本项目取值</th></tr></thead><tbody>
+      <tr><td>IDM 跟驰</td><td>智能驾驶员模型，用期望速度、车头时距与安全间距算加速度</td>
+        <td>a={p.sim.idm_accel_mps2:.1f} m/s²，T={p.sim.idm_time_headway_s:.1f} s，s₀={p.sim.idm_min_gap_mm / 1000:.1f} m</td></tr>
+      <tr><td>社会力</td><td>行人之间、行人与边界之间的短程斥力，避免重叠</td>
+        <td>1.5 m 作用半径，速度 {p.sim.pedestrian_speed_mps:.2f} m/s ±14%</td></tr>
+      <tr><td>路权 / 让行</td><td>无信号斑马线：行人优先，来车 30 m 内停车让行</td>
+        <td>3 处横道，2 处无信号</td></tr>
+      <tr><td>TTC</td><td>碰撞时间，用于判定人车冲突</td>
+        <td>1.5 m 内且车速 &gt; 2 m/s 计 1 次</td></tr>
+      <tr><td>LOS</td><td>行人服务水平，按密度分级</td>
+        <td>1.5 人/m² 为 C 级上限</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">07</span>性能</h2>
   <figure class="card" style="padding:20px 24px">{carbon_bars}
-    <figcaption>图 09 · 枢纽材料碳排 tCO₂e</figcaption></figure>
+    <figcaption>图 11 · 枢纽材料碳排 tCO₂e</figcaption></figure>
   <p class="lede" style="margin-top:18px">带形窗分带围护，窗墙比
   {env['envelope']['window_wall_ratio']:.2f}；碳排由模型质量逐构件累加，钢结构占
   {carbon['steel_share']:.0%}。街区单列为毛坯建造，不与枢纽混在一起算。</p>
@@ -413,9 +497,9 @@ def render(model: Model, results: dict, out_dir_hint: str = "../drawings") -> st
 </section>
 
 <section>
-  <h2><span class="num">07</span>精度</h2>
+  <h2><span class="num">08</span>精度</h2>
   <figure><div class="grid atlas">{atlas}</div>
-    <figcaption>图 10 · 构造大样 N-01–N-06</figcaption></figure>
+    <figcaption>图 12 · 构造大样 N-01–N-06</figcaption></figure>
   <p class="lede" style="margin-top:18px">公差由建成几何反测，非参数自证。结构为筛选级验算，
   碳排取行业均值 EPD；后续接 IFC 全量导出与有限元接口。</p>
   <div class="card">

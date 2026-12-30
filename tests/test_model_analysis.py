@@ -40,10 +40,10 @@ def test_all_solids_are_watertight(model):
     assert all(s.is_closed() for s in solids)
 
 
-def test_assemblies_are_the_declared_thirteen(model):
+def test_assemblies_are_the_declared_fourteen(model):
     codes = [child.code for child in model.root.children]
     assert codes == ["A-01", "A-02", "A-03", "A-04", "A-05", "A-06", "A-07",
-                     "A-08", "A-09", "A-10", "A-11", "A-12", "A-13"]
+                     "A-08", "A-09", "A-10", "A-11", "A-12", "A-13", "A-14"]
 
 
 def test_heritage_nodes_are_present(model):

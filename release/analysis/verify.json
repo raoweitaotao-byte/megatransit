@@ -1,7 +1,7 @@
 {
   "geometry": {
-    "solid_count": 12355,
-    "closed_solids": 12355,
+    "solid_count": 12558,
+    "closed_solids": 12558,
     "non_manifold": 0,
     "non_positive_volume": 0,
     "pass": true
@@ -224,16 +224,16 @@
   "tod": {
     "zone_count": 6,
     "zones": {
-      "TRA": 3,
+      "TRA": 8,
       "COM": 12,
       "RES": 32,
-      "PUB": 22,
-      "PED": 21,
-      "ECO": 20
+      "PUB": 24,
+      "PED": 22,
+      "ECO": 21
     },
     "missing_zones": [],
-    "element_count": 110,
-    "mass_t": 62860.7,
+    "element_count": 119,
+    "mass_t": 63092.7,
     "raw_shell_share": 1.0,
     "enclosing_mass_share": 0.0,
     "palette_separation": 0.2349,
@@ -245,10 +245,28 @@
     "skywalk_m": 1586.2,
     "pass": true
   },
+  "scene": {
+    "counts": {
+      "trees": 48,
+      "pedestrians": 30,
+      "passengers": 16,
+      "vehicles": 12,
+      "animals": 9
+    },
+    "required": {
+      "trees": 20,
+      "pedestrians": 20,
+      "passengers": 10,
+      "vehicles": 6,
+      "animals": 4
+    },
+    "missing": {},
+    "pass": true
+  },
   "pass": true,
   "summary": {
-    "elements": 1088,
-    "solids": 12355,
+    "elements": 1097,
+    "solids": 12558,
     "envelope_m": {
       "length": 428.0,
       "width": 346.0,

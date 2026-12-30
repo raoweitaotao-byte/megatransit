@@ -118,6 +118,7 @@ def test_cli_build_end_to_end(tmp_path):
     for relative in ("manifest.json", "model/megatransit.obj",
                      "model/model.ifclite.json", "analysis/verify.json",
                      "analysis/structure.json", "analysis/tod.json",
+                     "analysis/simulation.json",
                      "drawings/N-03.dxf", "drawings/N-03.svg",
                      "report/index.html"):
         assert (tmp_path / relative).exists(), relative

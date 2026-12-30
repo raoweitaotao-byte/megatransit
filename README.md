@@ -28,13 +28,27 @@
 咬合不在排版：无柱要求迫使楼板悬挂，悬挂需要节点，节点按材分制放大，出跳再定檐口与起坡；
 站台把人流交给连廊，连廊的 24 m 柱距又回到枢纽的巨柱网格。
 
+## 跑起来的交通系统
+
+几何回答"建成什么样"，仿真回答"用起来顺不顺"。模型里已经站好了 30 名行人、
+16 名候车乘客、4 辆公交、6 辆小汽车、2 名骑行者、3 只犬与 6 只鸟，仿真在同一套
+毫米坐标上让它们动起来：
+
+- **车**按 IDM 跟驰，红灯停停止线、前车排队、公交进站驻留 18 s；
+- **人**按社会力避让，在信号横道看灯、在无信号横道看 30 m 内来车、在自行车道看间隙；
+- **动物**随机游走，被靠近就逃开，偶尔闯进落客车道，车辆随即制动。
+
+900 s 仿真给出五项验收指标（机动车延误 ≤ 35 s、行人等待 ≤ 25 s、人车冲突 ≤ 2 次、
+最大行人密度 ≤ 1.5 人/m²、动物碰撞 0 次），不达标 `verify` 直接判负。
+动画是自包含 SVG，浏览器打开就播，不用装任何东西。
+
 ## 快速开始
 
 ```bash
 python -m pip install -e ".[dev]"
 
-megatransit build --out build   # 模型、6 张 A3 大样、分析、报告
-megatransit verify              # 几何、公差、美学与 TOD 审核
+megatransit build --out build   # 模型、6 张 A3 大样、分析、仿真、报告
+megatransit verify              # 几何、公差、美学、TOD 与场景审核
 pytest -q
 ```
 
@@ -42,17 +56,19 @@ pytest -q
 
 ```
 src/megatransit/
-├── params.py     参数数据类（含 TOD 街区）、校验、SHA-256 指纹
+├── params.py     参数数据类（含 TOD、场景 agent、仿真标定）、校验、SHA-256 指纹
 ├── kernel/       凸平面 B-rep，水密不变量
-├── model/        巨构、悬挂楼板、重檐、交通装饰、台基角楼、TOD 街区
+├── model/        巨构、悬挂楼板、重檐、交通装饰、台基角楼、TOD 街区、站前场景
 │   ├── zones.py  六功能区色彩体系
-│   └── tod.py    商业、居住、公共空间、慢行、生态（A-09–A-13）
-├── analysis/     结构、容量、行人、环境、碳排、TOD 绩效
+│   ├── tod.py    商业、居住、公共空间、慢行、生态（A-09–A-13）
+│   └── scene_actors.py  行人、乘客、车辆、骑行者、犬、鸟（A-14）
+├── sim/          IDM 跟驰、社会力行人、路权判断、动物行为、指标
+├── analysis/     结构、容量、行人、环境、碳排、TOD 绩效、仿真
 ├── detail/       ISO 7200 图框与 6 张节点大样
-└── export/       OBJ、STL、DXF、IfcLite、透视/轴测/爆炸/分区渲染
+└── export/       OBJ、STL、DXF、IfcLite、透视/轴测/爆炸/分区渲染、仿真动画
 ```
 
-文档：[概念](docs/01-concept.md) · [体系](docs/02-system.md) · [遗产](docs/03-heritage.md) · [性能与复现](docs/04-performance-and-reproducibility.md)
+文档：[概念](docs/01-concept.md) · [体系](docs/02-system.md) · [遗产](docs/03-heritage.md) · [性能与复现](docs/04-performance-and-reproducibility.md) · [动态仿真](docs/06-dynamic-simulation.md)
 
 ## 许可与引用
 

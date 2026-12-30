@@ -15,10 +15,10 @@ import pathlib
 import sys
 import time
 
-from . import __version__, verify
+from . import __version__, sim, verify
 from .analysis import overall_pass, run_all
 from .detail.node_atlas import build_atlas
-from .export import ifclite, obj, render3d
+from .export import ifclite, obj, render3d, simsvg
 from .export.dxf import sheet_to_dxf
 from .kernel.vec import Vec3
 from .model.scene import build_model
@@ -49,6 +49,8 @@ def _summary(model, results, audit) -> dict[str, object]:
         "transit_max_utilisation": results["transit"]["utilisation_max"],
         "carbon_kg_m2": results["carbon"]["intensity_kg_m2"],
         "tod_index": results["tod"]["index"],
+        "sim_throughput_vph": results["simulation"]["kpis"]["throughput_vph"],
+        "sim_mean_delay_s": results["simulation"]["kpis"]["mean_delay_s"],
         "files": {},
     }
 
@@ -58,7 +60,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     params = load_params(args.config)
     out = pathlib.Path(args.out)
     model = build_model(params)
-    results = run_all(params, model)
+    sim_result = sim.run(params)
+    results = run_all(params, model, sim_result.payload)
     audit = verify.run(model)
     summary = _summary(model, results, audit)
 
@@ -107,6 +110,15 @@ def cmd_build(args: argparse.Namespace) -> int:
                 model, caption="MEGATRANSIT — TOD 街区（毛坯/轻量）/ district"),
             "zoneplan": render3d.render_zone_plan(
                 model, caption="MEGATRANSIT — 功能分区 / zoning plan"),
+            "scene": render3d.render_tod(
+                model, width=900.0, height=520.0,
+                caption="MEGATRANSIT — 站前场景（行人/车辆/动物）"),
+            "sim-plan": simsvg.render_animation(
+                params, sim_result.tracks,
+                caption=f"MEGATRANSIT · 动态仿真种子 {params.sim.seed}"),
+            "sim-frames": simsvg.render_frames(
+                params, sim_result.tracks,
+                caption="t = 0 / 60 / 120 / 178 s"),
         }
         half = model.bbox.dz * 0.5
         views["detail"] = render3d.render_detail(

@@ -68,8 +68,8 @@
       "hex": "#428094",
       "land_m2": 35980.0,
       "land_share": 0.4371,
-      "floor_m2": 4744.4,
-      "floor_share": 0.0394
+      "floor_m2": 6095.3,
+      "floor_share": 0.05
     },
     {
       "code": "COM",
@@ -81,7 +81,7 @@
       "land_m2": 6528.0,
       "land_share": 0.0793,
       "floor_m2": 13056.0,
-      "floor_share": 0.1084
+      "floor_share": 0.1072
     },
     {
       "code": "RES",
@@ -93,7 +93,7 @@
       "land_m2": 5760.0,
       "land_share": 0.07,
       "floor_m2": 60057.6,
-      "floor_share": 0.4985
+      "floor_share": 0.4929
     },
     {
       "code": "PUB",
@@ -105,7 +105,7 @@
       "land_m2": 7264.0,
       "land_share": 0.0883,
       "floor_m2": 12321.1,
-      "floor_share": 0.1023
+      "floor_share": 0.1011
     },
     {
       "code": "PED",
@@ -117,7 +117,7 @@
       "land_m2": 8304.0,
       "land_share": 0.1009,
       "floor_m2": 11590.8,
-      "floor_share": 0.0962
+      "floor_share": 0.0951
     },
     {
       "code": "ECO",
@@ -129,7 +129,7 @@
       "land_m2": 18470.4,
       "land_share": 0.2244,
       "floor_m2": 18717.0,
-      "floor_share": 0.1553
+      "floor_share": 0.1536
     }
   ],
   "checks": [

@@ -5,7 +5,7 @@
     "project_name_zh": "格构通衢 · 巨构交通综合体",
     "project_name_en": "Lattice Thoroughfare — Megastructure Transit Interchange",
     "unit": "mm",
-    "model_version": "6ee8cc68d0689e5b",
+    "model_version": "0e0146cf845527fc",
     "generator": "megatransit.scene.build_model"
   },
   "project": {
@@ -22,7 +22,7 @@
             "id": "L0",
             "name": "站台层",
             "elevation_mm": 0.0,
-            "element_count": 115
+            "element_count": 123
           },
           {
             "id": "L1",
@@ -34,7 +34,7 @@
             "id": "L2",
             "name": "站厅层",
             "elevation_mm": 18000.0,
-            "element_count": 168
+            "element_count": 169
           },
           {
             "id": "L3",
@@ -132,6 +132,12 @@
             "code": "A-13",
             "name_zh": "生态景观",
             "name_en": "Green infrastructure",
+            "depth": 1
+          },
+          {
+            "code": "A-14",
+            "name_zh": "交通场景",
+            "name_en": "Transport scene",
             "depth": 1
           }
         ],
@@ -39967,18 +39973,356 @@
               "y": -150500.0,
               "z": 34750.0
             }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-RD-0001",
+            "name_zh": "落客车道与公交专用道",
+            "name_en": "Kiss-and-ride lane and bus lane",
+            "ifc_class": "IfcSlab",
+            "level": "L0",
+            "material": {
+              "key": "C30",
+              "name_zh": "C30/37 站台混凝土",
+              "standard": "EN 206"
+            },
+            "assembly": "A-14",
+            "zone": "TRA",
+            "solids": 2,
+            "volume_m3": 76.32,
+            "mass_kg": 186984.0,
+            "bbox": {
+              "xmin": -120000.0,
+              "ymin": 72000.0,
+              "zmin": 100.0,
+              "xmax": 214000.0,
+              "ymax": 108000.0,
+              "zmax": 160.0
+            },
+            "tags": [
+              "scene",
+              "road",
+              "traffic"
+            ],
+            "reference": "CJJ 37 / GB 50688",
+            "note": "双向各一车道，限速 30 km/h，与广场铺装同标高",
+            "placement_mm": {
+              "x": 47000.0,
+              "y": 90000.0,
+              "z": 130.0
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-MK-0001",
+            "name_zh": "斑马线与停止线",
+            "name_en": "Zebra crossings and stop lines",
+            "ifc_class": "IfcCovering",
+            "level": "L0",
+            "material": {
+              "key": "MARKING",
+              "name_zh": "路面标线（热熔反光）",
+              "standard": "GB 5768.3 / JT/T 280"
+            },
+            "assembly": "A-14",
+            "zone": "TRA",
+            "solids": 31,
+            "volume_m3": 1.0632,
+            "mass_kg": 2020.1,
+            "bbox": {
+              "xmin": -48000.0,
+              "ymin": 71000.0,
+              "zmin": 160.0,
+              "xmax": 140000.0,
+              "ymax": 108900.0,
+              "zmax": 180.0
+            },
+            "tags": [
+              "scene",
+              "road",
+              "marking"
+            ],
+            "reference": "GB 5768.3 道路交通标志和标线",
+            "note": "3 处人行横道 + 3 条停止线，仿真按此判定让行与信号相位",
+            "placement_mm": {
+              "x": 46000.0,
+              "y": 89950.0,
+              "z": 170.0
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-PE-0001",
+            "name_zh": "站前广场行人",
+            "name_en": "Pedestrians on the forecourt",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "FIGURE",
+              "name_zh": "行人 / 乘客（当量体）",
+              "standard": "ISO 7250 人体尺度"
+            },
+            "assembly": "A-14",
+            "zone": "PUB",
+            "solids": 60,
+            "volume_m3": 4.273,
+            "mass_kg": 1837.4,
+            "bbox": {
+              "xmin": -190.0,
+              "ymin": -190.0,
+              "zmin": 80.0,
+              "xmax": 190.0,
+              "ymax": 190.0,
+              "zmax": 1729.0
+            },
+            "tags": [
+              "scene",
+              "pedestrian",
+              "agent"
+            ],
+            "reference": "GB 50180 / 街道设计导则",
+            "note": "30 人，按 70 kg 当量，仿真中按社会力模型行走",
+            "placement_mm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 904.5
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-PX-0001",
+            "name_zh": "站台候车乘客",
+            "name_en": "Passengers waiting on the platforms",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "FIGURE",
+              "name_zh": "行人 / 乘客（当量体）",
+              "standard": "ISO 7250 人体尺度"
+            },
+            "assembly": "A-14",
+            "zone": "TRA",
+            "solids": 32,
+            "volume_m3": 2.2119,
+            "mass_kg": 951.1,
+            "bbox": {
+              "xmin": -190.0,
+              "ymin": -190.0,
+              "zmin": 1250.0,
+              "xmax": 190.0,
+              "ymax": 190.0,
+              "zmax": 2850.5
+            },
+            "tags": [
+              "scene",
+              "passenger",
+              "agent"
+            ],
+            "reference": "GB 50157 / 站台候车区",
+            "note": "16 人，分布在两座岛式站台的候车带",
+            "placement_mm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 2050.25
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-BS-0001",
+            "name_zh": "公交车辆（首末站）",
+            "name_en": "Buses at the terminal",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "VEHICLE",
+              "name_zh": "车辆（公交 / 小汽车当量）",
+              "standard": "GB 1589 车辆外廓尺寸"
+            },
+            "assembly": "A-14",
+            "zone": "TRA",
+            "solids": 24,
+            "volume_m3": 275.7099,
+            "mass_kg": 33085.2,
+            "bbox": {
+              "xmin": 168000.0,
+              "ymin": 87135.0,
+              "zmin": 200.0,
+              "xmax": 180000.0,
+              "ymax": 117865.0,
+              "zmax": 3944.0
+            },
+            "tags": [
+              "scene",
+              "vehicle",
+              "bus",
+              "agent"
+            ],
+            "reference": "GB 1589 / CJJ/T 15-2011",
+            "note": "4 辆 12 m 级公交，按 12 t 当量",
+            "placement_mm": {
+              "x": 174000.0,
+              "y": 102500.0,
+              "z": 2072.0
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-CR2-0001",
+            "name_zh": "落客车道小汽车",
+            "name_en": "Cars on the drop-off lane",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "VEHICLE",
+              "name_zh": "车辆（公交 / 小汽车当量）",
+              "standard": "GB 1589 车辆外廓尺寸"
+            },
+            "assembly": "A-14",
+            "zone": "TRA",
+            "solids": 36,
+            "volume_m3": 57.6534,
+            "mass_kg": 6918.4,
+            "bbox": {
+              "xmin": -112400.0,
+              "ymin": 71960.0,
+              "zmin": 200.0,
+              "xmax": 102400.0,
+              "ymax": 76040.0,
+              "zmax": 1931.6
+            },
+            "tags": [
+              "scene",
+              "vehicle",
+              "car",
+              "agent"
+            ],
+            "reference": "GB 1589",
+            "note": "6 辆小汽车，双向行驶，按 1.5 t 当量",
+            "placement_mm": {
+              "x": -5000.0,
+              "y": 74000.0,
+              "z": 1065.8
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-CY-0001",
+            "name_zh": "自行车与骑行者",
+            "name_en": "Cyclists on the cycle lane",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "VEHICLE",
+              "name_zh": "车辆（公交 / 小汽车当量）",
+              "standard": "GB 1589 车辆外廓尺寸"
+            },
+            "assembly": "A-14",
+            "zone": "PED",
+            "solids": 6,
+            "volume_m3": 0.8984,
+            "mass_kg": 107.8,
+            "bbox": {
+              "xmin": -70875.0,
+              "ymin": -171.0,
+              "zmin": 200.0,
+              "xmax": 20875.0,
+              "ymax": 81250.0,
+              "zmax": 2018.14
+            },
+            "tags": [
+              "scene",
+              "vehicle",
+              "cycle",
+              "agent"
+            ],
+            "reference": "CJJ 37",
+            "note": "2 位骑行者，仿真中按 15 km/h 跟驰",
+            "placement_mm": {
+              "x": -25000.0,
+              "y": 40539.5,
+              "z": 1109.07
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-DG-0001",
+            "name_zh": "广场犬只",
+            "name_en": "Dogs on the plaza",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L0",
+            "material": {
+              "key": "ANIMAL",
+              "name_zh": "动物（犬 / 鸟当量）",
+              "standard": "—"
+            },
+            "assembly": "A-14",
+            "zone": "PUB",
+            "solids": 6,
+            "volume_m3": 0.4761,
+            "mass_kg": 100.0,
+            "bbox": {
+              "xmin": -52450.0,
+              "ymin": 66335.0,
+              "zmin": 80.0,
+              "xmax": 16472.8,
+              "ymax": 72665.0,
+              "zmax": 720.0
+            },
+            "tags": [
+              "scene",
+              "animal",
+              "dog",
+              "agent"
+            ],
+            "reference": "—",
+            "note": "3 只，仿真中随机游走并对车辆/行人避让",
+            "placement_mm": {
+              "x": -17988.6,
+              "y": 69500.0,
+              "z": 400.0
+            }
+          },
+          {
+            "id": "MEGATRANSIT-ZJU-TP-01-BD2-0001",
+            "name_zh": "低空鸟群",
+            "name_en": "Birds over the plaza",
+            "ifc_class": "IfcBuildingElementProxy",
+            "level": "L2",
+            "material": {
+              "key": "ANIMAL",
+              "name_zh": "动物（犬 / 鸟当量）",
+              "standard": "—"
+            },
+            "assembly": "A-14",
+            "zone": "ECO",
+            "solids": 6,
+            "volume_m3": 0.18,
+            "mass_kg": 37.8,
+            "bbox": {
+              "xmin": -60360.0,
+              "ymin": 65840.0,
+              "zmin": 8500.0,
+              "xmax": 44360.0,
+              "ymax": 102160.0,
+              "zmax": 11160.0
+            },
+            "tags": [
+              "scene",
+              "animal",
+              "bird",
+              "agent"
+            ],
+            "reference": "—",
+            "note": "6 只，飞行高度 8.5 m，不进入车行道",
+            "placement_mm": {
+              "x": -8000.0,
+              "y": 84000.0,
+              "z": 9830.0
+            }
           }
         ]
       }
     }
   },
   "quantities": {
-    "element_count": 1088,
-    "solid_count": 12355,
-    "assemblies": 14,
-    "total_mass_t": 191449.0,
+    "element_count": 1097,
+    "solid_count": 12558,
+    "assemblies": 15,
+    "total_mass_t": 191681.1,
     "volume_by_material_m3": {
-      "C30": 22807.17,
+      "C30": 22883.49,
       "C40": 21572.78,
       "ROOF": 18821.92,
       "S355": 7174.81,
@@ -39988,13 +40332,17 @@
       "ALU": 722.12,
       "WATER": 586.82,
       "GL28h": 459.69,
+      "VEHICLE": 334.26,
       "ETFE": 206.19,
       "RAIL": 88.28,
-      "G20Mn5": 51.58
+      "G20Mn5": 51.58,
+      "FIGURE": 6.48,
+      "MARKING": 1.06,
+      "ANIMAL": 0.66
     },
     "mass_by_material_t": {
       "S355": 56322.2,
-      "C30": 55877.6,
+      "C30": 56064.5,
       "C40": 53931.9,
       "STONE": 15767.1,
       "ROOF": 2541.0,
@@ -40005,27 +40353,31 @@
       "FOLIAGE": 427.9,
       "G20Mn5": 404.9,
       "ETFE": 360.8,
-      "GL28h": 229.8
+      "GL28h": 229.8,
+      "VEHICLE": 40.1,
+      "FIGURE": 2.8,
+      "MARKING": 2.0,
+      "ANIMAL": 0.1
     },
     "elements_by_level": {
-      "L0": 115,
+      "L0": 123,
       "L0-L1": 1,
       "L0-L3": 2,
       "L0-L4": 76,
       "L1": 169,
       "L1-L4": 2,
-      "L2": 168,
+      "L2": 169,
       "L3": 211,
       "L4": 344
     },
     "elements_by_zone": {
       "": 978,
       "COM": 12,
-      "ECO": 20,
-      "PED": 21,
-      "PUB": 22,
+      "ECO": 21,
+      "PED": 22,
+      "PUB": 24,
       "RES": 32,
-      "TRA": 3
+      "TRA": 8
     },
     "bbox_mm": {
       "xmin": -210000.0,
@@ -40139,6 +40491,34 @@
       "density_kg_m3": 80.0,
       "gwp_kg_per_kg": 0.02,
       "standard": "CJJ 75-97"
+    },
+    "FIGURE": {
+      "name_zh": "行人 / 乘客（当量体）",
+      "name_en": "Pedestrian / passenger proxy",
+      "density_kg_m3": 430.0,
+      "gwp_kg_per_kg": 0.45,
+      "standard": "ISO 7250 人体尺度"
+    },
+    "VEHICLE": {
+      "name_zh": "车辆（公交 / 小汽车当量）",
+      "name_en": "Vehicle proxy",
+      "density_kg_m3": 120.0,
+      "gwp_kg_per_kg": 0.9,
+      "standard": "GB 1589 车辆外廓尺寸"
+    },
+    "ANIMAL": {
+      "name_zh": "动物（犬 / 鸟当量）",
+      "name_en": "Animal proxy",
+      "density_kg_m3": 210.0,
+      "gwp_kg_per_kg": 0.1,
+      "standard": "—"
+    },
+    "MARKING": {
+      "name_zh": "路面标线（热熔反光）",
+      "name_en": "Road marking (thermoplastic)",
+      "density_kg_m3": 1900.0,
+      "gwp_kg_per_kg": 2.4,
+      "standard": "GB 5768.3 / JT/T 280"
     }
   }
 }

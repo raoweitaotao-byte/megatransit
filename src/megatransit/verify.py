@@ -317,6 +317,43 @@ def tod_audit(model: Model) -> dict[str, object]:
     }
 
 
+def scene_audit(model: Model) -> dict[str, object]:
+    """Four-element check: trees, pedestrians, passengers, vehicles, animals.
+
+    The brief asks for a *complete* transport scene, so the audit counts the
+    protagonist families rather than trusting the report's prose.  Trees are
+    counted from trunk solids, people from A-14 proxies.
+    """
+    counts = {"trees": 0, "pedestrians": 0, "passengers": 0,
+              "vehicles": 0, "animals": 0}
+    for element in model.elements:
+        if "tree-trunk" in {s.label for s in element.solids}:
+            counts["trees"] += sum(1 for s in element.solids
+                                   if s.label == "tree-trunk")
+        if "pedestrian" in element.tags:
+            counts["pedestrians"] += sum(1 for s in element.solids
+                                         if s.label == "pedestrian")
+        if "passenger" in element.tags:
+            counts["passengers"] += sum(1 for s in element.solids
+                                        if s.label == "passenger")
+        if "vehicle" in element.tags:
+            counts["vehicles"] += sum(1 for s in element.solids
+                                      if s.label.endswith("-body")
+                                      or s.label == "bike-frame")
+        if "animal" in element.tags:
+            counts["animals"] += sum(1 for s in element.solids
+                                     if s.label in ("dog-body", "bird"))
+    floors = {"trees": 20, "pedestrians": 20, "passengers": 10,
+              "vehicles": 6, "animals": 4}
+    gaps = {k: max(0, need - counts[k]) for k, need in floors.items()}
+    return {
+        "counts": counts,
+        "required": floors,
+        "missing": {k: v for k, v in gaps.items() if v},
+        "pass": not any(gaps.values()),
+    }
+
+
 def run(model: Model) -> dict[str, object]:
     sections = {
         "geometry": geometry_audit(model),
@@ -325,6 +362,7 @@ def run(model: Model) -> dict[str, object]:
         "transit": transit_audit(model),
         "aesthetic": aesthetic_audit(model),
         "tod": tod_audit(model),
+        "scene": scene_audit(model),
     }
     sections["pass"] = all(bool(s["pass"]) for s in sections.values())
     sections["summary"] = {

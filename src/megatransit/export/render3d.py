@@ -32,17 +32,31 @@ LIGHT_KEY = Vec3(-0.52, 0.60, 0.74).normalized()
 #: 补光方向（指向光源），从右前方低位打过来，避免暗面死黑
 LIGHT_FILL = Vec3(0.74, -0.50, 0.22).normalized()
 
+
+def sun_vector(azimuth_deg: float, elevation_deg: float) -> Vec3:
+    """Unit vector towards the sun for a compass azimuth and altitude."""
+    az = math.radians(azimuth_deg)
+    el = math.radians(elevation_deg)
+    return Vec3(math.cos(el) * math.cos(az),
+                math.cos(el) * math.sin(az),
+                math.sin(el)).normalized()
+
+
+def fill_vector(key: Vec3) -> Vec3:
+    """A low, opposite-side fill so shadowed faces never go to pure black."""
+    return Vec3(-key.y, key.x, 0.22).normalized()
+
 #: 玻璃与膜材以半透明绘制，让内部结构读得出来
 TRANSLUCENT = {"GLASS": 0.42, "ETFE": 0.46}
 
 #: TOD 街区的"毛坯"洗白基色：向这个颜色混合，让骨架读起来轻而透
 WASH_RGB = (0.93, 0.92, 0.88)
 
-#: 明暗系数（每通道），相加后落在约 0.32..1.24，配合 clamp 保证无纯黑纯白
-_AMB = (0.30, 0.315, 0.355)
-_KEY = (0.62, 0.595, 0.545)
-_FILL = (0.20, 0.235, 0.300)
-_HEMI = (0.085, 0.095, 0.115)
+#: 明暗系数（每通道）：环境项托底，主光项拉开受光/背光反差
+_AMB = (0.395, 0.400, 0.420)
+_KEY = (0.780, 0.745, 0.670)
+_FILL = (0.235, 0.265, 0.330)
+_HEMI = (0.105, 0.115, 0.135)
 
 _LO, _HI = 0.045, 0.965
 _INF = float("inf")
@@ -96,23 +110,33 @@ class Look:
     """Colour and atmosphere of a view; shared by every helper."""
 
     background: str = "#F5F2EC"
-    sky_top: str = "#7E9CB8"
-    sky_mid: str = "#BFCBD2"
-    sky_horizon: str = "#EFE6D3"
-    ground_horizon: str = "#E7DFCE"
-    ground_far: str = "#C9C2B2"
-    ground_near: str = "#96907F"
+    sky_top: str = "#5E7FA6"
+    sky_mid: str = "#A9C0CE"
+    sky_horizon: str = "#F2E3C8"
+    ground_horizon: str = "#E4D8BF"
+    ground_far: str = "#C6BEA9"
+    ground_near: str = "#7E7868"
     horizon_line: str = "#D8CEB9"
-    shadow_fill: str = "#2B2F35"
-    shadow_opacity: float = 0.16
-    fog_rgb: tuple[float, float, float] = (0.855, 0.845, 0.805)
-    fog_start_mm: float = 45_000.0
-    fog_end_mm: float = 1_450_000.0
-    fog_strength: float = 0.62
+    shadow_fill: str = "#25303B"
+    shadow_opacity: float = 0.22
+    #: 太阳方位 / 高度角（度）：决定主光方向、阴影长度与天空辉光
+    sun_azimuth_deg: float = 128.0
+    sun_elevation_deg: float = 34.0
+    #: 阴影柔化半径（px）与近地环境光遮蔽强度（0 = 关）
+    shadow_soft_px: float = 6.0
+    ambient_occlusion: float = 0.22
+    #: 太阳辉光强度（0 = 不画）
+    sun_glow: float = 0.40
+    fog_rgb: tuple[float, float, float] = (0.900, 0.888, 0.855)
+    fog_start_mm: float = 120_000.0
+    fog_end_mm: float = 1_650_000.0
+    fog_strength: float = 0.50
     line_px: float = 0.52
     sky: bool = True
     ground: bool = True
-    vignette: float = 0.15
+    vignette: float = 0.08
+    #: 色调曲线（<1 提亮暗部；1.0 = 线性）
+    tone_gamma: float = 0.80
     #: TOD 分区构件的透明度与"毛坯洗白"量（1.0 = 完全实色）
     zone_alpha: float = 0.82
     zone_wash: float = 0.10
@@ -134,8 +158,8 @@ EXPLODE_LOOK = Look(fog_strength=0.40, shadow_opacity=0.0, line_px=0.50,
                     zone_alpha=0.9, zone_wash=0.05)
 
 #: 毛坯街区：更透明、更洗白、线更清楚——骨架读得出来，体量不压人
-GHOST_LOOK = Look(zone_alpha=0.70, zone_wash=0.08, line_px=0.62,
-                  fog_strength=0.36, shadow_opacity=0.10)
+GHOST_LOOK = Look(zone_alpha=0.82, zone_wash=0.045, line_px=0.62,
+                  fog_strength=0.34, shadow_opacity=0.12)
 
 #: 功能分区平面：实色、无阴影，色彩即图例
 ZONE_PLAN_LOOK = Look(background="#FFFFFF", sky=False, ground=False,
@@ -306,8 +330,11 @@ def _collect(
     scr_x, scr_y = view.cx, view.cy
     vw, vh = view.width, view.height
 
-    kx, ky, kz = LIGHT_KEY.x, LIGHT_KEY.y, LIGHT_KEY.z
-    gx, gy, gz = LIGHT_FILL.x, LIGHT_FILL.y, LIGHT_FILL.z
+    sun = sun_vector(look.sun_azimuth_deg, look.sun_elevation_deg)
+    fill_dir = fill_vector(sun)
+    kx, ky, kz = sun.x, sun.y, sun.z
+    gx, gy, gz = fill_dir.x, fill_dir.y, fill_dir.z
+    ao_k = look.ambient_occlusion
     a_r, a_g, a_b = _AMB
     k_r, k_g, k_b = _KEY
     f_r, f_g, f_b = _FILL
@@ -316,6 +343,7 @@ def _collect(
     fog_start = look.fog_start_mm
     fog_span = max(look.fog_end_mm - look.fog_start_mm, 1.0)
     fog_k = look.fog_strength
+    tone_gamma = look.tone_gamma
     fog_r, fog_g, fog_b = look.fog_rgb
     line_px = look.line_px
     want_shadow = shadows and not ortho and look.shadow_opacity > 0.0 and kz > 1e-3
@@ -329,7 +357,8 @@ def _collect(
             continue
         if exclude_zones is not None and element.zone in exclude_zones:
             continue
-        zone_rgb = ZONE_RGB.get(element.zone or look.force_zone)
+        zone_rgb = (ZONE_RGB.get(element.zone or look.force_zone)
+                    if "scene" not in element.tags else None)
         if zone_rgb is None:
             base_r, base_g, base_b = materials.get(element.material_key).rgb
             opacity = TRANSLUCENT.get(element.material_key, 1.0)
@@ -510,6 +539,12 @@ def _collect(
                     cr = cr * inv_wash + WASH_RGB[0] * wash
                     cg = cg * inv_wash + WASH_RGB[1] * wash
                     cb = cb * inv_wash + WASH_RGB[2] * wash
+                if ao_k > 0.0 and mz < 9_000.0:
+                    # 近地环境光遮蔽：贴地的面压暗，体量才"落"在地面上
+                    ao = 1.0 - ao_k * (1.0 - max(mz, 0.0) / 9_000.0)
+                    cr *= ao
+                    cg *= ao
+                    cb *= ao
                 if glass:
                     # 半透明材质向浅色压缩，保留"玻璃"读感；分区色不做此处理，
                     # 否则毛坯街区会被洗成一片灰
@@ -521,6 +556,11 @@ def _collect(
                     cr = cr * inv_fog + fog_r * fog
                     cg = cg * inv_fog + fog_g * fog
                     cb = cb * inv_fog + fog_b * fog
+                if tone_gamma != 1.0:
+                    # 提亮中暗调（<1 的伽马），保持相对明暗关系，避免死黑
+                    cr = 0.0 if cr <= 0.0 else cr ** tone_gamma
+                    cg = 0.0 if cg <= 0.0 else cg ** tone_gamma
+                    cb = 0.0 if cb <= 0.0 else cb ** tone_gamma
                 fill = _hex_of(_clamp(cr), _clamp(cg), _clamp(cb))
 
                 # 深度相关的线宽：近处更暗更粗，远处融进空气透视
@@ -543,7 +583,7 @@ def _collect(
                 records.append((depth, area, tuple(sxs), tuple(sys_),
                                 fill, stroke, stroke_w, opacity))
 
-    shadow_paths = (_shadow_paths(casters, view, ground_z)
+    shadow_paths = (_shadow_paths(casters, view, ground_z, sun)
                     if want_shadow and casters else [])
     if ortho and records:
         bounds = (min_x, min_y, max_x, max_y)
@@ -554,12 +594,12 @@ def _collect(
 
 
 def _shadow_paths(casters: list[tuple[float, object, float]], view: _View,
-                  ground_z: float) -> list[str]:
+                  ground_z: float, light: Vec3) -> list[str]:
     """Ground shadows: the big casters' faces are projected along the key light
     onto ``z = ground_z``.  Every subpath is forced into one winding so that a
     single non-zero fill unions them without double darkening."""
     casters.sort(key=_DEPTH, reverse=True)
-    lx, ly, lz = LIGHT_KEY.x, LIGHT_KEY.y, LIGHT_KEY.z
+    lx, ly, lz = light.x, light.y, light.z
     rx, ry, rz = view.right.x, view.right.y, view.right.z
     ux, uy, uz = view.up.x, view.up.y, view.up.z
     fx, fy, fz = view.fwd.x, view.fwd.y, view.fwd.z
@@ -615,8 +655,47 @@ def _horizon_y(view: _View) -> float | None:
     return view.cy - view.focal * (d_up / horizontal)
 
 
+def _sun_screen(view: _View, look: Look,
+                elevation_deg: float | None = None) -> tuple[float, float] | None:
+    """Screen position of the sun (perspective only); ``None`` if it is behind."""
+    if view.ortho:
+        return None
+    sun = sun_vector(look.sun_azimuth_deg,
+                     look.sun_elevation_deg if elevation_deg is None
+                     else elevation_deg)
+    px = view.eye.x + sun.x * 4.0e6
+    py = view.eye.y + sun.y * 4.0e6
+    pz = view.eye.z + sun.z * 4.0e6
+    wx, wy, wz = px - view.eye.x, py - view.eye.y, pz - view.eye.z
+    cz = wx * view.fwd.x + wy * view.fwd.y + wz * view.fwd.z
+    if cz < view.near * 4.0:
+        return None
+    inv = view.focal / cz
+    sx = view.cx + (wx * view.right.x + wy * view.right.y + wz * view.right.z) * inv
+    sy = view.cy - (wx * view.up.x + wy * view.up.y + wz * view.up.z) * inv
+    if not (-view.width * 0.6 <= sx <= view.width * 1.6
+            and -view.height * 0.8 <= sy <= view.height * 1.2):
+        return None
+    return sx, sy
+
+
+def _sun_spot(view: _View | None, look: Look,
+              width: float = 1200.0) -> tuple[float, float] | None:
+    """Where to paint the sun haze: the disc if it is in frame, else the
+    horizon point under it — a high sun still glows along the skyline."""
+    if view is None or view.ortho or look.sun_glow <= 0.0 or not look.sky:
+        return None
+    spot = _sun_screen(view, look)
+    if spot is not None:
+        return spot
+    spot = _sun_screen(view, look, 0.0)
+    if spot is None:
+        return None
+    return min(max(spot[0], width * 0.06), width * 0.94), spot[1]
+
+
 def _background(width: float, height: float, look: Look,
-                horizon: float | None) -> list[str]:
+                horizon: float | None, view: _View | None = None) -> list[str]:
     out: list[str] = ["<defs>"]
     if look.sky or look.ground:
         sky_end = max(horizon if horizon is not None else height, 1.0)
@@ -638,6 +717,21 @@ def _background(width: float, height: float, look: Look,
                    '<stop offset="52%" stop-color="#101418" stop-opacity="0"/>'
                    '<stop offset="100%" stop-color="#101418" '
                    f'stop-opacity="{look.vignette:.2f}"/></radialGradient>')
+    if look.shadow_opacity > 0.0 and look.shadow_soft_px > 0.0:
+        out.append('<filter id="mt-shadow" x="-30%" y="-30%" width="160%" '
+                   'height="160%">'
+                   f'<feGaussianBlur stdDeviation="{look.shadow_soft_px:.1f}"/>'
+                   '</filter>')
+    spot = _sun_spot(view, look, width)
+    if spot is not None:
+        radius = max(width, height) * 0.60
+        out.append('<radialGradient id="mt-sun" gradientUnits="userSpaceOnUse" '
+                   f'cx="{spot[0]:.1f}" cy="{spot[1]:.1f}" r="{radius:.1f}">'
+                   '<stop offset="0%" stop-color="#FFF8E4" stop-opacity="0.98"/>'
+                   '<stop offset="26%" stop-color="#FFEDC4" stop-opacity="0.62"/>'
+                   '<stop offset="62%" stop-color="#FFE3AE" stop-opacity="0.22"/>'
+                   '<stop offset="100%" stop-color="#FFE7B8" stop-opacity="0"/>'
+                   '</radialGradient>')
     out.append("</defs>")
 
     if look.sky:
@@ -647,6 +741,12 @@ def _background(width: float, height: float, look: Look,
     else:
         out.append(f'<rect x="0" y="0" width="{width:.1f}" height="{height:.1f}" '
                    f'fill="{look.background}"/>')
+
+    if spot is not None:
+        radius = max(width, height) * 0.60
+        out.append(f'<circle cx="{spot[0]:.1f}" cy="{spot[1]:.1f}" '
+                   f'r="{radius:.1f}" fill="url(#mt-sun)" '
+                   f'opacity="{look.sun_glow:.2f}"/>')
 
     if look.ground and horizon is not None and horizon < height:
         top = max(horizon, 0.0)
@@ -663,11 +763,18 @@ def _emit(records: list[tuple], view: _View, look: Look, caption: str,
           shadows: list[str], bounds: tuple[float, float, float, float],
           margin: float, min_area_px: float) -> str:
     width, height = view.width, view.height
-    out = _background(width, height, look, _horizon_y(view))
+    out = _background(width, height, look, _horizon_y(view), view)
 
     if shadows and look.shadow_opacity > 0.0:
+        # 两层阴影：模糊的软影负责体量，锐利的近影负责接触，合起来才有"落地"
+        blur = (' filter="url(#mt-shadow)"'
+                if look.shadow_soft_px > 0.0 else "")
+        out.append(f'<g{blur}><path d="{shadows[0]}" fill="{look.shadow_fill}" '
+                   f'fill-opacity="{look.shadow_opacity:.2f}" '
+                   'fill-rule="nonzero"/></g>')
         out.append(f'<path d="{shadows[0]}" fill="{look.shadow_fill}" '
-                   f'fill-opacity="{look.shadow_opacity:.2f}" fill-rule="nonzero"/>')
+                   f'fill-opacity="{look.shadow_opacity * 0.45:.2f}" '
+                   'fill-rule="nonzero"/>')
 
     out.append('<g shape-rendering="geometricPrecision" '
                'stroke-linejoin="round" stroke-linecap="round">')
@@ -698,6 +805,11 @@ def _emit(records: list[tuple], view: _View, look: Look, caption: str,
                        f'fill-opacity="{opacity:.2f}" stroke="{stroke}" '
                        f'stroke-width="{stroke_w:.2f}"/>')
     out.append("</g>")
+
+    if _sun_spot(view, look, width) is not None:
+        # 逆光空气感：把同一处暖光以极低不透明度叠在建筑上，避免"贴纸"感
+        out.append(f'<rect x="0" y="0" width="{width:.1f}" height="{height:.1f}" '
+                   'fill="url(#mt-sun)" opacity="0.13"/>')
 
     if look.vignette > 0.0:
         out.append(f'<rect x="0" y="0" width="{width:.1f}" height="{height:.1f}" '
@@ -822,9 +934,9 @@ def render_aerial(
     box = model.bbox
     cx, cy, _cz = box.center
     span = max(box.dx, box.dy)
-    dist = span * 1.30
-    # 从西北看：主光来自西北，这样街区受光面朝向相机，分区色才读得出来
-    eye = Vec3(cx - 0.46 * dist, cy + 0.60 * dist, box.zmax + 0.72 * dist)
+    dist = span * 1.55
+    # 从东南看：太阳方位 128°，相机与主光同侧，受光面朝向观者
+    eye = Vec3(cx + 0.46 * dist, cy - 0.60 * dist, box.zmax + 0.72 * dist)
     target = Vec3(cx, cy, box.zmin + 0.22 * box.dz)
     return render_view(model, Camera(eye, target, fov_deg=fov_deg),
                        width=width, height=height, caption=caption, look=look,
@@ -965,7 +1077,7 @@ def render_tod(
     cx, cy, _cz = box.center
     span = max(box.dx, box.dy)
     dist = span * 1.12
-    az = math.radians(225.0)
+    az = math.radians(45.0)
     eye = Vec3(cx + math.cos(az) * dist, cy - math.sin(az) * dist,
                box.zmin + 0.55 * box.dz + 34_000.0)
     target = Vec3(cx, cy, box.zmin + 14_000.0)

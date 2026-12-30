@@ -15,7 +15,7 @@ import json
 from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
-MODEL_VERSION = "1.2.0"
+MODEL_VERSION = "1.3.0"
 
 
 class ParamError(ValueError):
@@ -487,6 +487,118 @@ class TodParams:
 
 
 @dataclass(frozen=True)
+class SceneParams:
+    """交通场景要素（A-14）：行人、乘客、车辆、动物与路面标线。
+
+    这些不是"配景"：每一类都对应仿真里的一个智能体族，尺寸决定了几何体积，
+    体积乘以当量密度得到质量，质量进入碳排与结构统计。行人按 70 kg、小汽车
+    按 1.5 t、公交车按 12 t 反算，因此模型质量表里能读出"街上有人"。
+    """
+
+    pedestrians: int = 30
+    passengers: int = 16
+    buses: int = 4
+    cars: int = 6
+    cyclists: int = 2
+    dogs: int = 3
+    birds: int = 6
+
+    person_h_mm: float = 1_700.0
+    person_d_mm: float = 380.0
+    passenger_h_mm: float = 1_650.0
+
+    car_l_mm: float = 4_800.0
+    car_w_mm: float = 1_900.0
+    car_h_mm: float = 1_480.0
+    bus_l_mm: float = 12_000.0
+    bus_w_mm: float = 2_550.0
+    bus_h_mm: float = 3_200.0
+    bike_l_mm: float = 1_750.0
+    bike_h_mm: float = 1_050.0
+
+    dog_l_mm: float = 900.0
+    dog_w_mm: float = 330.0
+    dog_h_mm: float = 640.0
+    bird_span_mm: float = 720.0
+    bird_z_mm: float = 8_500.0
+
+    zebra_w_mm: float = 4_000.0
+    stop_line_w_mm: float = 300.0
+
+    def __post_init__(self) -> None:
+        for name in ("pedestrians", "passengers", "buses", "cars", "dogs", "birds"):
+            if getattr(self, name) < 0:
+                raise ParamError(f"scene.{name} must not be negative")
+        if self.pedestrians + self.passengers < 1:
+            raise ParamError("a station scene needs at least one person")
+        if min(self.person_h_mm, self.car_l_mm, self.bus_l_mm,
+               self.dog_l_mm, self.bird_span_mm) <= 0:
+            raise ParamError("scene dimensions must be positive")
+        if not 1_000.0 <= self.zebra_w_mm <= 8_000.0:
+            raise ParamError("zebra width outside 1..8 m")
+
+
+@dataclass(frozen=True)
+class SimParams:
+    """动态仿真设计基准：发车率、信号配时、行为阈值与验收指标。
+
+    参数全部是交通工程里可以查到、也可以被现场观测替换的量：需求用 pcu/h，
+    信号用秒，行为用 m/s 与 m/s²。仿真步长 0.5 s（IDM 的稳定区间），
+    900 s 覆盖一个完整的客流高峰片段，随机种子固定 → 结果可复现。
+    """
+
+    duration_s: float = 900.0
+    dt_s: float = 0.5
+    seed: int = 20261230
+
+    car_demand_vph: float = 480.0
+    bus_demand_vph: float = 96.0
+    pedestrian_demand_pph: float = 3_200.0
+
+    desired_car_kmh: float = 24.0
+    desired_bus_kmh: float = 18.0
+    desired_bike_kmh: float = 15.0
+    pedestrian_speed_mps: float = 1.25
+
+    cycle_s: float = 45.0
+    walk_s: float = 16.0
+    yellow_s: float = 3.0
+    crossing_clear_s: float = 4.0
+
+    # IDM 参数（Treiber & Kesting 2013 的舒适取值）
+    idm_accel_mps2: float = 1.20
+    idm_decel_mps2: float = 2.00
+    idm_emergency_mps2: float = 6.00
+    idm_time_headway_s: float = 1.20
+    idm_min_gap_mm: float = 2_000.0
+
+    animal_flee_mm: float = 6_000.0
+    animal_speed_mps: float = 4.20
+
+    # 验收阈值
+    delay_target_s: float = 35.0
+    ped_wait_target_s: float = 25.0
+    density_target_p_m2: float = 1.50
+    conflict_target: int = 2
+    animal_intrusion_target: int = 0
+
+    def __post_init__(self) -> None:
+        if self.dt_s <= 0.0 or self.duration_s < 60.0:
+            raise ParamError("simulation needs dt > 0 and at least 60 s")
+        if self.dt_s > 1.0:
+            raise ParamError("dt above 1 s destabilises the IDM")
+        if self.cycle_s <= self.walk_s + self.yellow_s:
+            raise ParamError("signal cycle must contain walk + yellow")
+        if self.walk_s < self.crossing_clear_s:
+            raise ParamError("walk interval shorter than the clearance time")
+        if min(self.car_demand_vph, self.bus_demand_vph,
+               self.pedestrian_demand_pph) < 0.0:
+            raise ParamError("demand must not be negative")
+        if self.idm_accel_mps2 <= 0.0 or self.idm_decel_mps2 <= 0.0:
+            raise ParamError("IDM accelerations must be positive")
+
+
+@dataclass(frozen=True)
 class ProjectParams:
     """Root parameter set; ``fingerprint`` identifies a build."""
 
@@ -501,6 +613,8 @@ class ProjectParams:
     aesthetic: AestheticParams = field(default_factory=AestheticParams)
     environment: EnvironmentParams = field(default_factory=EnvironmentParams)
     tod: TodParams = field(default_factory=TodParams)
+    scene: SceneParams = field(default_factory=SceneParams)
+    sim: SimParams = field(default_factory=SimParams)
     tolerance_class: str = "m"
 
     def __post_init__(self) -> None:
@@ -589,6 +703,17 @@ class ProjectParams:
             "tod_floor_area_m2": round(self.tod_floor_area_m2, 1),
             "site_area_m2": round(self.site_area_m2, 1),
             "population": round(self.population, 1),
+            "scene_agents": {
+                "pedestrians": self.scene.pedestrians,
+                "passengers": self.scene.passengers,
+                "vehicles": self.scene.buses + self.scene.cars + self.scene.cyclists,
+                "animals": self.scene.dogs + self.scene.birds,
+            },
+            "simulation": {
+                "duration_s": self.sim.duration_s,
+                "dt_s": self.sim.dt_s,
+                "seed": self.sim.seed,
+            },
             "model_version": MODEL_VERSION,
         }
         return data
@@ -613,6 +738,8 @@ class ProjectParams:
             ("aesthetic", AestheticParams),
             ("environment", EnvironmentParams),
             ("tod", TodParams),
+            ("scene", SceneParams),
+            ("sim", SimParams),
         ):
             if key in data:
                 payload = dict(data[key])

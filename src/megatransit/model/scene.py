@@ -10,7 +10,7 @@ from __future__ import annotations
 from ..kernel.solid import Solid
 from ..kernel.vec import Vec3
 from ..params import GridParams, ProjectParams
-from . import envelope, floors, megaframe, monument, ornament, tod, transit
+from . import envelope, floors, megaframe, monument, ornament, scene_actors, tod, transit
 from .entity import Assembly, Element, IdFactory, Model
 from .heritage import bracket_node, shengqi_lift
 
@@ -30,7 +30,7 @@ BRACKET_NODES: tuple[tuple[int, int], ...] = bracket_nodes(GridParams())
 
 ASSEMBLY_ORDER: tuple[str, ...] = ("A-01", "A-02", "A-03", "A-04", "A-05",
                                    "A-06", "A-07", "A-08", "A-09", "A-10",
-                                   "A-11", "A-12", "A-13")
+                                   "A-11", "A-12", "A-13", "A-14")
 
 
 def build_brackets(params: ProjectParams, ids: IdFactory) -> Assembly:
@@ -68,7 +68,8 @@ def build_model(params: ProjectParams | None = None) -> Model:
                     transit.build, build_brackets, ornament.build,
                     monument.build_podium, monument.build_portal,
                     tod.build_commercial, tod.build_residential,
-                    tod.build_public, tod.build_slow, tod.build_ecology):
+                    tod.build_public, tod.build_slow, tod.build_ecology,
+                    scene_actors.build_scene):
         root.add_child(builder(p, ids))
     return Model(
         params=p,
