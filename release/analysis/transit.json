@@ -1,0 +1,81 @@
+{
+  "headway_s": 120.0,
+  "train_capacity_p": 2480,
+  "pairs_per_hour": 30.0,
+  "platform_accumulation_p": 358.0,
+  "platform_density_p_m2": 0.271,
+  "checks": [
+    {
+      "name": "线路运能（单向）",
+      "unit": "p/h",
+      "demand": 24000.0,
+      "capacity": 74400.0,
+      "utilisation": 0.323,
+      "verdict": "PASS",
+      "reference": "GB 50157-2013 §3.2",
+      "note": "8 辆编组 × 310 人 = 2480 人/列，开行 30 对/h（需求 9.7 对/h）"
+    },
+    {
+      "name": "站台有效长度",
+      "unit": "m",
+      "demand": 176.0,
+      "capacity": 220.0,
+      "utilisation": 0.8,
+      "verdict": "PASS",
+      "reference": "GB 50157-2013 §6.2.1",
+      "note": "列车 176.0 m，站台 220.0 m，余量 44.0 m"
+    },
+    {
+      "name": "站台候车密度",
+      "unit": "p/m2",
+      "demand": 0.271,
+      "capacity": 2.0,
+      "utilisation": 0.135,
+      "verdict": "PASS",
+      "reference": "GB 50157-2013 §6.2 / Fruin LOS",
+      "note": "单站台聚集 358 人，候车区 1,320 m2（带宽 6.0 m）"
+    },
+    {
+      "name": "站台扶梯通过能力",
+      "unit": "p/h",
+      "demand": 6000.0,
+      "capacity": 12000.0,
+      "utilisation": 0.5,
+      "verdict": "PASS",
+      "reference": "GB 16899-2011",
+      "note": "每站台 2 台 × 6000 p/h"
+    },
+    {
+      "name": "站台层疏散时间",
+      "unit": "s",
+      "demand": 263.514,
+      "capacity": 360.0,
+      "utilisation": 0.732,
+      "verdict": "PASS",
+      "reference": "GB 50016-2014 §5.5.17 / NFPA 130 6 min",
+      "note": "站台人数 715，出口净宽 4.4 m，163 p/min"
+    },
+    {
+      "name": "站台门与列车长度匹配",
+      "unit": "-",
+      "demand": 176.0,
+      "capacity": 220.0,
+      "utilisation": 0.8,
+      "verdict": "PASS",
+      "reference": "GB 50157-2013 §9.4",
+      "note": "站台门通长布置，覆盖列车全长（100%）"
+    },
+    {
+      "name": "换乘步行距离（站台—核心筒）",
+      "unit": "m",
+      "demand": 118.0,
+      "capacity": 300.0,
+      "utilisation": 0.393,
+      "verdict": "PASS",
+      "reference": "GB/T 51328-2018 §5.3",
+      "note": "水平 118 m + 垂直 18 m（2 段扶梯），对应约 3.4 min"
+    }
+  ],
+  "all_pass": true,
+  "utilisation_max": 0.8
+}

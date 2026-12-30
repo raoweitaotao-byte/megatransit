@@ -1,0 +1,44 @@
+{
+  "nodes": 11,
+  "edges": 14,
+  "transfer_matrix_min": {
+    "P1": {
+      "P1": 0.0,
+      "P2": 2.85,
+      "P3": 2.85,
+      "P4": 2.85
+    },
+    "P2": {
+      "P1": 2.85,
+      "P2": 0.0,
+      "P3": 2.85,
+      "P4": 2.85
+    },
+    "P3": {
+      "P1": 2.85,
+      "P2": 2.85,
+      "P3": 0.0,
+      "P4": 2.85
+    },
+    "P4": {
+      "P1": 2.85,
+      "P2": 2.85,
+      "P3": 2.85,
+      "P4": 0.0
+    }
+  },
+  "worst_pair": [
+    "P1",
+    "P2"
+  ],
+  "worst_transfer_min": 2.85,
+  "worst_route": [
+    "P1",
+    "H",
+    "P2"
+  ],
+  "transfer_budget_min": 5.0,
+  "pass": true,
+  "concourse_los": "C",
+  "concourse_density_p_m2": 0.694
+}

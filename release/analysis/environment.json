@@ -1,0 +1,179 @@
+{
+  "envelope": {
+    "roof_area_m2": 32390.6,
+    "skylight_m2": 2944.6,
+    "skylight_ratio": 0.0909,
+    "glass_area_m2": 10137.6,
+    "opaque_area_m2": 9216.0,
+    "u_roof": 0.364,
+    "u_glass": 1.4,
+    "u_opaque": 0.19,
+    "u_facade_weighted": 0.824,
+    "window_wall_ratio": 0.524,
+    "checks": [
+      {
+        "name": "屋面平均传热系数",
+        "unit": "W/(m2K)",
+        "demand": 0.364,
+        "capacity": 0.45,
+        "utilisation": 0.808,
+        "verdict": "PASS",
+        "reference": "GB 50189-2015 表4.2.2",
+        "note": "金属屋面 0.19 / ETFE 2.1，采光占比 9.1%"
+      },
+      {
+        "name": "幕墙玻璃传热系数",
+        "unit": "W/(m2K)",
+        "demand": 1.4,
+        "capacity": 2.4,
+        "utilisation": 0.583,
+        "verdict": "PASS",
+        "reference": "GB 50189-2015 表4.2.2",
+        "note": "三玻两腔 + 断热铝框，SHGC 0.32"
+      },
+      {
+        "name": "非透明外墙传热系数",
+        "unit": "W/(m2K)",
+        "demand": 0.19,
+        "capacity": 0.6,
+        "utilisation": 0.317,
+        "verdict": "PASS",
+        "reference": "GB 50189-2015 表4.2.2",
+        "note": "200 mm 保温夹芯墙板"
+      },
+      {
+        "name": "各立面窗墙面积比",
+        "unit": "-",
+        "demand": 0.524,
+        "capacity": 0.7,
+        "utilisation": 0.748,
+        "verdict": "PASS",
+        "reference": "GB 50189-2015 §3.3",
+        "note": "玻璃 10,138 m2 / 围护 19,354 m2"
+      }
+    ],
+    "all_pass": true
+  },
+  "daylight": {
+    "df_percent": 4.85,
+    "target_percent": 2.0,
+    "pass": true,
+    "check": {
+      "name": "换乘大厅平均采光系数",
+      "unit": "%",
+      "demand": 4.853,
+      "capacity": 2.0,
+      "utilisation": 0.412,
+      "verdict": "PASS",
+      "reference": "BRE Digest 309 / GB 50033-2013",
+      "note": "玻璃 6,451 m2，内表面 70,272 m2"
+    },
+    "method": "DF = T·W·θ / (A·(1-R²))"
+  },
+  "acoustics": {
+    "treated": {
+      "rt_s": 1.49,
+      "target_s": 1.8,
+      "treated": true,
+      "pass": true,
+      "check": {
+        "name": "换乘大厅中频混响时间",
+        "unit": "s",
+        "demand": 1.488,
+        "capacity": 1.8,
+        "utilisation": 0.826,
+        "verdict": "PASS",
+        "reference": "Sabine / GB/T 50121-2005",
+        "note": "V=285,120 m3，吸声量 30,859 m2 Sabine（含屋面吸声内衬 + 6 000 m2 吸声体）"
+      },
+      "volume_m3": 285120.0,
+      "absorption_m2": 30858.7
+    },
+    "bare": {
+      "rt_s": 6.8,
+      "target_s": 1.8,
+      "treated": false,
+      "pass": false,
+      "check": {
+        "name": "换乘大厅中频混响时间",
+        "unit": "s",
+        "demand": 6.8,
+        "capacity": 1.8,
+        "utilisation": 3.778,
+        "verdict": "FAIL",
+        "reference": "Sabine / GB/T 50121-2005",
+        "note": "V=285,120 m3，吸声量 6,751 m2 Sabine（未处理）"
+      },
+      "volume_m3": 285120.0,
+      "absorption_m2": 6750.7
+    }
+  },
+  "cooling": {
+    "conditioned_area_m2": 126720.0,
+    "index_w_m2": 120.0,
+    "design_load_kw": 15206.4
+  },
+  "checks": [
+    {
+      "name": "屋面平均传热系数",
+      "unit": "W/(m2K)",
+      "demand": 0.364,
+      "capacity": 0.45,
+      "utilisation": 0.808,
+      "verdict": "PASS",
+      "reference": "GB 50189-2015 表4.2.2",
+      "note": "金属屋面 0.19 / ETFE 2.1，采光占比 9.1%"
+    },
+    {
+      "name": "幕墙玻璃传热系数",
+      "unit": "W/(m2K)",
+      "demand": 1.4,
+      "capacity": 2.4,
+      "utilisation": 0.583,
+      "verdict": "PASS",
+      "reference": "GB 50189-2015 表4.2.2",
+      "note": "三玻两腔 + 断热铝框，SHGC 0.32"
+    },
+    {
+      "name": "非透明外墙传热系数",
+      "unit": "W/(m2K)",
+      "demand": 0.19,
+      "capacity": 0.6,
+      "utilisation": 0.317,
+      "verdict": "PASS",
+      "reference": "GB 50189-2015 表4.2.2",
+      "note": "200 mm 保温夹芯墙板"
+    },
+    {
+      "name": "各立面窗墙面积比",
+      "unit": "-",
+      "demand": 0.524,
+      "capacity": 0.7,
+      "utilisation": 0.748,
+      "verdict": "PASS",
+      "reference": "GB 50189-2015 §3.3",
+      "note": "玻璃 10,138 m2 / 围护 19,354 m2"
+    },
+    {
+      "name": "换乘大厅平均采光系数",
+      "unit": "%",
+      "demand": 4.853,
+      "capacity": 2.0,
+      "utilisation": 0.412,
+      "verdict": "PASS",
+      "reference": "BRE Digest 309 / GB 50033-2013",
+      "note": "玻璃 6,451 m2，内表面 70,272 m2"
+    },
+    {
+      "name": "换乘大厅中频混响时间",
+      "unit": "s",
+      "demand": 1.488,
+      "capacity": 1.8,
+      "utilisation": 0.826,
+      "verdict": "PASS",
+      "reference": "Sabine / GB/T 50121-2005",
+      "note": "V=285,120 m3，吸声量 30,859 m2 Sabine（含屋面吸声内衬 + 6 000 m2 吸声体）"
+    }
+  ],
+  "all_pass": true
+}

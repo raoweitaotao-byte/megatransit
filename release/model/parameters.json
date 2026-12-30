@@ -1,0 +1,89 @@
+{
+  "project_code": "MEGATRANSIT-ZJU-TP-01",
+  "project_name_zh": "格构通衢 · 巨构交通综合体",
+  "project_name_en": "Lattice Thoroughfare — Megastructure Transit Interchange",
+  "grid": {
+    "bays_long": 11,
+    "bays_wide": 5,
+    "bay_mm": 24000.0
+  },
+  "levels": {
+    "platform": 0.0,
+    "concourse": 9000.0,
+    "mezzanine": 18000.0,
+    "sky": 27000.0,
+    "roof_eave": 36000.0,
+    "roof_ridge": 48000.0
+  },
+  "frame": {
+    "column_w_mm": 2400.0,
+    "column_plate_mm": 60.0,
+    "truss_depth_mm": 4800.0,
+    "chord_w_mm": 900.0,
+    "chord_h_mm": 600.0,
+    "web_w_mm": 400.0,
+    "brace_w_mm": 500.0,
+    "hanger_d_mm": 120.0,
+    "slab_t_mm": 180.0,
+    "roof_shell_t_mm": 250.0,
+    "truss_grid_step": 2
+  },
+  "transit": {
+    "platform_length_mm": 220000.0,
+    "island_width_mm": 14000.0,
+    "platform_height_mm": 1250.0,
+    "track_gauge_mm": 1435.0,
+    "rail_height_mm": 176.0,
+    "platform_screen_t_mm": 120.0,
+    "design_pphpd": 24000,
+    "transfer_pph": 18000,
+    "headway_s": 120.0,
+    "dwell_s": 45.0,
+    "train_cars": 8,
+    "car_length_mm": 22000.0,
+    "escalator_width_mm": 1000.0,
+    "escalator_capacity_pph": 6000.0,
+    "stair_capacity_pph_per_m": 3700.0,
+    "walking_speed_mps": 1.2,
+    "standing_area_m2_per_p": 0.5,
+    "evacuation_limit_s": 360.0
+  },
+  "heritage": {
+    "fen_mm": 24.0,
+    "cai_fen": 15,
+    "side_lean_ratio": 0.01,
+    "shengqi_step_mm": 60.0,
+    "roof_rise_mm": 12000.0,
+    "roof_segments": 6,
+    "roof_slope_ratio": 1.25,
+    "bracket_sets": 8,
+    "bay_widening": 1.15,
+    "palette": [
+      "丹",
+      "青",
+      "绿",
+      "白"
+    ]
+  },
+  "environment": {
+    "city": "杭州",
+    "latitude_deg": 30.27,
+    "climate_zone": "夏热冬冷",
+    "indoor_temp_c": 26.0,
+    "outdoor_temp_c": 35.0,
+    "u_limit_roof": 0.45,
+    "u_limit_wall": 0.6,
+    "u_limit_glass": 2.4,
+    "daylight_target_pct": 2.0,
+    "rt_target_s": 1.8
+  },
+  "tolerance_class": "m",
+  "derived": {
+    "length_mm": 264000.0,
+    "width_mm": 120000.0,
+    "height_mm": 48000.0,
+    "gross_floor_area_m2": 142560.0,
+    "cai_mm": 360.0,
+    "model_version": "1.0.0"
+  }
+}

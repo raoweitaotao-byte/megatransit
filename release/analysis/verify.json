@@ -1,0 +1,173 @@
+{
+  "geometry": {
+    "solid_count": 5210,
+    "closed_solids": 5210,
+    "non_manifold": 0,
+    "non_positive_volume": 0,
+    "pass": true
+  },
+  "tolerance": {
+    "tolerance_class": "m",
+    "rows": [
+      {
+        "item": "柱网纵向间距",
+        "nominal_mm": 24000.0,
+        "measured_mm": 24000.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 24.0,
+        "rule": "EN 1090-2 (L/1000, min 3 mm)",
+        "pass": true
+      },
+      {
+        "item": "柱网横向间距",
+        "nominal_mm": 24000.0,
+        "measured_mm": 24000.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 24.0,
+        "rule": "EN 1090-2 (L/1000, min 3 mm)",
+        "pass": true
+      },
+      {
+        "item": "站台有效长度",
+        "nominal_mm": 220000.0,
+        "measured_mm": 220000.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 220.0,
+        "rule": "EN 1090-2 (L/1000, min 3 mm)",
+        "pass": true
+      },
+      {
+        "item": "站台宽度",
+        "nominal_mm": 14000.0,
+        "measured_mm": 14000.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 14.0,
+        "rule": "EN 1090-2 (L/1000, min 3 mm)",
+        "pass": true
+      },
+      {
+        "item": "柱顶侧脚位移",
+        "nominal_mm": 363.0,
+        "measured_mm": 363.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 0.5,
+        "rule": "DIN ISO 2768-m",
+        "pass": true
+      },
+      {
+        "item": "柱壁板厚",
+        "nominal_mm": 60.0,
+        "measured_mm": 60.0,
+        "deviation_mm": 0.0,
+        "allowed_mm": 0.3,
+        "rule": "DIN ISO 2768-m",
+        "pass": true
+      }
+    ],
+    "chain": {
+      "chain": "巨柱—桁架接口",
+      "method": "worst_case",
+      "components": [
+        {
+          "name": "柱网放线",
+          "deviation_mm": 2.0
+        },
+        {
+          "name": "构件加工",
+          "deviation_mm": 3.0
+        },
+        {
+          "name": "安装偏差",
+          "deviation_mm": 3.0
+        }
+      ],
+      "total_mm": 8.0,
+      "governing": "构件加工"
+    },
+    "rss": {
+      "chain": "巨柱—桁架接口",
+      "method": "rss",
+      "components": [
+        {
+          "name": "柱网放线",
+          "deviation_mm": 2.0
+        },
+        {
+          "name": "构件加工",
+          "deviation_mm": 3.0
+        },
+        {
+          "name": "安装偏差",
+          "deviation_mm": 3.0
+        }
+      ],
+      "total_mm": 4.69,
+      "governing": "构件加工"
+    },
+    "pass": true
+  },
+  "heritage": {
+    "juzhe_points": 7,
+    "juzhe_closure_mm": 0.0,
+    "juzhe_closure_pass": true,
+    "eave_lift_corner_mm": 300.0,
+    "eave_lift_mid_mm": 120.0,
+    "cai_mm": 360.0,
+    "proportion": {
+      "checks": [
+        {
+          "item": "面阔 / 进深",
+          "value": 2.2,
+          "target": "2.0 – 2.5",
+          "pass": true
+        },
+        {
+          "item": "间广 / 材",
+          "value": 66.67,
+          "target": ">= 40 材 (巨构尺度)",
+          "pass": true
+        },
+        {
+          "item": "举高 / 通进深",
+          "value": 0.1,
+          "target": "0.08 – 0.22 (宋式举折)",
+          "pass": true
+        },
+        {
+          "item": "侧脚",
+          "value": "1/100",
+          "target": "1/50 – 1/200",
+          "pass": true
+        },
+        {
+          "item": "面阔总材数",
+          "value": 733.3,
+          "target": "整数化模数 (误差 < 0.5 材)",
+          "pass": true
+        }
+      ],
+      "all_pass": true,
+      "cai_mm": 360.0,
+      "fen_mm": 24.0
+    },
+    "pass": true
+  },
+  "transit": {
+    "platform_count": 4,
+    "platform_length_m": 220.0,
+    "psd_count": 4,
+    "core_count": 4,
+    "train_consist_m": 176.0,
+    "pass": true
+  },
+  "pass": true,
+  "summary": {
+    "elements": 765,
+    "solids": 5210,
+    "envelope_m": {
+      "length": 266.4,
+      "width": 125.97,
+      "height": 48.65
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "project": "格构通衢 · 巨构交通综合体",
+  "project_code": "MEGATRANSIT-ZJU-TP-01",
+  "fingerprint": "654103ce3bee9f26",
+  "unit": "mm",
+  "tolerance_class": "m",
+  "stats": {
+    "element_count": 765,
+    "solid_count": 5210,
+    "assemblies": 6,
+    "total_mass_t": 111213.9,
+    "volume_by_material_m3": {
+      "C40": 18935.17,
+      "ROOF": 7730.14,
+      "C30": 7015.6,
+      "S355": 5273.99,
+      "GLASS": 933.5,
+      "GL28h": 519.67,
+      "ALU": 294.23,
+      "ETFE": 176.68,
+      "RAIL": 56.67,
+      "G20Mn5": 12.9
+    },
+    "mass_by_material_t": {
+      "C40": 47337.9,
+      "S355": 41400.9,
+      "C30": 17188.2,
+      "GLASS": 2333.8,
+      "ROOF": 1043.6,
+      "ALU": 794.4,
+      "RAIL": 444.9,
+      "ETFE": 309.2,
+      "GL28h": 259.8,
+      "G20Mn5": 101.2
+    },
+    "elements_by_level": {
+      "L0": 28,
+      "L0-L1": 1,
+      "L0-L3": 1,
+      "L0-L4": 76,
+      "L1": 139,
+      "L2": 143,
+      "L3": 143,
+      "L4": 234
+    },
+    "bbox_mm": {
+      "xmin": -133200.0,
+      "ymin": -62983.412,
+      "zmin": 0.0,
+      "xmax": 133200.0,
+      "ymax": 62983.412,
+      "zmax": 48650.0
+    },
+    "envelope_m": {
+      "length": 266.4,
+      "width": 125.967,
+      "height": 48.65
+    }
+  },
+  "audit_pass": true,
+  "analysis_pass": true,
+  "structure_max_utilisation": 1.0,
+  "transit_max_utilisation": 0.8,
+  "carbon_kg_m2": 601.5,
+  "files": {
+    "analysis/carbon.json": 2413,
+    "analysis/environment.json": 4867,
+    "analysis/pedestrian.json": 648,
+    "analysis/structure.json": 1799,
+    "analysis/transit.json": 2274,
+    "analysis/verify.json": 3927,
+    "drawings/N-01.dxf": 18015,
+    "drawings/N-01.svg": 19336,
+    "drawings/N-02.dxf": 14743,
+    "drawings/N-02.svg": 15994,
+    "drawings/N-03.dxf": 22664,
+    "drawings/N-03.svg": 25323,
+    "drawings/N-04.dxf": 19756,
+    "drawings/N-04.svg": 21920,
+    "drawings/N-05.dxf": 16182,
+    "drawings/N-05.svg": 18381,
+    "drawings/N-06.dxf": 23374,
+    "drawings/N-06.svg": 26457,
+    "drawings/axon.svg": 2315305,
+    "drawings/plan.svg": 1674782,
+    "model/megatransit.mtl": 1114,
+    "model/megatransit.obj": 2134901,
+    "model/megatransit.stl": 3183684,
+    "model/model.ifclite.json": 835868,
+    "model/parameters.json": 2147,
+    "report/index.html": 32254
+  },
+  "elapsed_s": 9.66,
+  "versions": {
+    "megatransit": "1.0.0",
+    "python": "3.11.9"
+  }
+}
