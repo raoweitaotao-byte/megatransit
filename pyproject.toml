@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "megatransit"
-version = "1.3.0"
+version = "1.4.0"
 description = "Parametric megastructure transit interchange kernel with a full TOD district (transport engineering x megastructure theory x Lin Huiyin scholarship)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,9 +30,9 @@ dev = ["pytest>=7.4", "ruff>=0.5"]
 megatransit = "megatransit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/megatransit"
-Documentation = "https://github.com/OWNER/megatransit/tree/main/docs"
-Issues = "https://github.com/OWNER/megatransit/issues"
+Homepage = "https://github.com/raoweitaotao-byte/megatransit"
+Documentation = "https://github.com/raoweitaotao-byte/megatransit/tree/main/docs"
+Issues = "https://github.com/raoweitaotao-byte/megatransit/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

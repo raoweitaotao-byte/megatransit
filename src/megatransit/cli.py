@@ -15,7 +15,7 @@ import pathlib
 import sys
 import time
 
-from . import __version__, sim, verify
+from . import __version__, interstellar, sim, verify
 from .analysis import overall_pass, run_all
 from .detail.node_atlas import build_atlas
 from .export import ifclite, obj, render3d, simsvg
@@ -135,6 +135,16 @@ def cmd_build(args: argparse.Namespace) -> int:
     sizes["report/index.html"] = _write(
         out / "report" / "index.html", html_report.render(model, results))
 
+    # -- 2225 concept -------------------------------------------------------
+    concept = interstellar.evaluate()
+    sizes["concept/interstellar.json"] = _write(
+        out / "concept" / "interstellar.json",
+        json.dumps({"kpis": concept.kpis, "checks": concept.checks,
+                    "flights": concept.flights, "params": concept.params,
+                    "pass": concept.passed}, indent=2, ensure_ascii=False))
+    sizes["concept/index.html"] = _write(
+        out / "concept" / "index.html", interstellar.render_page(result=concept))
+
     # -- manifest -----------------------------------------------------------
     summary["files"] = dict(sorted(sizes.items()))
     summary["elapsed_s"] = round(time.perf_counter() - started, 2)
@@ -187,6 +197,29 @@ def cmd_params(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_interstellar(args: argparse.Namespace) -> int:
+    started = time.perf_counter()
+    out = pathlib.Path(args.out)
+    result = interstellar.evaluate()
+    payload = {"kpis": result.kpis, "checks": result.checks,
+               "flights": result.flights, "params": result.params,
+               "pass": result.passed}
+    sizes = {
+        "interstellar.json": _write(
+            out / "interstellar.json",
+            json.dumps(payload, indent=2, ensure_ascii=False)),
+        "index.html": _write(out / "index.html", interstellar.render_page()),
+    }
+    print(f"MEGATRANSIT concept 2225 · {sum(sizes.values()) / 1e3:.0f} kB "
+          f"({time.perf_counter() - started:.1f}s)")
+    print(f"  boarding p90 {result.kpis['boarding_p90_min']} min · "
+          f"berth {result.kpis['berth_utilisation'] * 100:.0f}% · "
+          f"self-sufficiency {result.kpis['self_sufficiency'] * 100:.0f}%")
+    ok = result.passed or not args.strict
+    print(f"  checks: {'PASS' if result.passed else 'FAIL'}")
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="megatransit",
@@ -213,6 +246,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_params.add_argument("--out", default=None)
     p_params.add_argument("--config", default=None)
     p_params.set_defaults(func=cmd_params)
+
+    p_concept = sub.add_parser(
+        "interstellar", help="evaluate the 2225 interstellar TOD concept")
+    p_concept.add_argument("--out", default="build/concept", help="output directory")
+    p_concept.add_argument("--strict", action="store_true",
+                           help="fail if any concept check fails")
+    p_concept.set_defaults(func=cmd_interstellar)
     return parser
 
 

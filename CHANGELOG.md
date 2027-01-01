@@ -3,6 +3,32 @@
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 参数含义发生不兼容变化时提升主版本号，并在条目中标注 `BREAKING`。
 
+## [1.4.0] — 2027-01-02
+
+把"星际 TOD 巨构"从概念推演做成可计算、可校验的一层：新增
+`megatransit.interstellar`（运力/时间/能源/安全四类校核）与单页概念可视化，
+报告产物中一并输出 `concept/`。修正版本号发布流程中的若干元数据问题。
+
+### Added
+
+- **`interstellar` 模块**：`ConceptParams`（公园 42 ha、架空平台 18 ha、柱网 48 m、
+  10 客泊位 + 4 货泊位、75 min 周转、8 个日窗口、120 人/班）与 `evaluate()`，
+  输出 19 项指标与 7 项校核：登船 p90 12.5 min、泊位利用率 59%、安检 9 条通道、
+  磁浮余量、电力自给 101%（1,586 MW 负荷 / 1,600 MW 装机）、碎片走廊避让、疏散 8 min。
+- **`megatransit interstellar --out DIR`**：生成 `interstellar.json` 与单页
+  `index.html`（剖面、时间预算、泊位甘特、电力平衡、校核表，全内联 SVG，无外部依赖）。
+- **`build` 产物新增 `concept/`**：概念页随主构建一起输出，进入 `manifest.json`。
+- **`docs/07-2225-park-tod-megastructure.md`**：以时间预算替代半径的 TOD 判据、
+  泊位周转、弹射段物理、能源平衡、反空想校验表。
+- 测试新增 6 项（校核全过、时间预算、容量覆盖、能量与结构量级、确定性、页面自包含）。
+
+### Changed
+
+- `MODEL_VERSION`、`pyproject.toml`、`CITATION.cff` 升至 1.4.0；
+  `repository-code` 与 `pyproject` 的项目地址由占位符 `OWNER` 改为实际仓库
+  `github.com/raoweitaotao-byte/megatransit`；`CITATION` 的 `cff-version`
+  回归规范值 1.2.0（此前误改为项目版本）。
+
 ## [1.3.0] — 2026-12-30
 
 从"静态方案"到"可运行的交通系统"：新增动态仿真内核（IDM 跟驰、社会力行人、

@@ -42,6 +42,10 @@
 最大行人密度 ≤ 1.5 人/m²、动物碰撞 0 次），不达标 `verify` 直接判负。
 动画是自包含 SVG，浏览器打开就播，不用装任何东西。
 
+复现：`megatransit interstellar --out build/concept` 生成 19 项指标、7 项校核与一张
+单页概念图（剖面 / 时间预算 / 泊位甘特 / 电力平衡），全部内联 SVG，无外部依赖。
+详见 [docs/07](docs/07-2225-park-tod-megastructure.md)。
+
 ## 快速开始
 
 ```bash
@@ -68,7 +72,7 @@ src/megatransit/
 └── export/       OBJ、STL、DXF、IfcLite、透视/轴测/爆炸/分区渲染、仿真动画
 ```
 
-文档：[概念](docs/01-concept.md) · [体系](docs/02-system.md) · [遗产](docs/03-heritage.md) · [性能与复现](docs/04-performance-and-reproducibility.md) · [动态仿真](docs/06-dynamic-simulation.md)
+文档：[概念](docs/01-concept.md) · [体系](docs/02-system.md) · [遗产](docs/03-heritage.md) · [性能与复现](docs/04-performance-and-reproducibility.md) · [动态仿真](docs/06-dynamic-simulation.md) · [2225 星际 TOD](docs/07-2225-park-tod-megastructure.md)
 
 ## 许可与引用
 

@@ -1,4 +1,4 @@
-cff-version: 1.3.0
+cff-version: 1.2.0
 message: "若在学术工作中使用本模型，请按以下格式引用。"
 title: "MEGATRANSIT: 参数化巨构交通综合体 — 交通运输工程、巨构建筑理论与林徽因建筑学术的三元耦合建模"
 abstract: >-
@@ -10,10 +10,10 @@ abstract: >-
 authors:
   - family-names: "MEGATRANSIT contributors"
     affiliation: "Zhejiang University · Transportation Engineering"
-version: "1.3.0"
-date-released: "2026-12-30"
+version: "1.4.0"
+date-released: "2027-01-02"
 license: "Apache-2.0"
-repository-code: "https://github.com/OWNER/megatransit"
+repository-code: "https://github.com/raoweitaotao-byte/megatransit"
 keywords:
   - parametric design
   - megastructure

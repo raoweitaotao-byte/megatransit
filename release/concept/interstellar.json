@@ -1,0 +1,325 @@
+{
+  "kpis": {
+    "capacity_flights_day": 80,
+    "demand_flights_day": 47,
+    "capacity_pax_day": 9600,
+    "berth_utilisation": 0.588,
+    "checkpoint_lanes_needed": 9,
+    "boarding_p50_min": 10.6,
+    "boarding_p90_min": 12.5,
+    "rail_capacity_pph": 36000,
+    "rail_margin": 5.81,
+    "energy_per_flight_mwh": 810.0,
+    "energy_day_gwh": 38.1,
+    "load_mw": 1586.2,
+    "plant_mw": 1600.0,
+    "self_sufficiency": 1.009,
+    "storage_mwh": 1520.0,
+    "steel_t": 57600,
+    "green_ratio": 0.571,
+    "catapult_exit_ms": 448,
+    "catapult_g": 3.2,
+    "propellant_t_day": 4230
+  },
+  "checks": [
+    {
+      "name": "登船时间 p90",
+      "achieved": 12.5,
+      "target": 15.0,
+      "unit": "min",
+      "pass": true,
+      "reference": "住区最远点 → 登船厅全流程"
+    },
+    {
+      "name": "泊位利用率",
+      "achieved": 0.588,
+      "target": "0.15–0.60",
+      "unit": "",
+      "pass": true,
+      "reference": "低于 15% 不经济，高于 60% 无检修余量"
+    },
+    {
+      "name": "安检通道",
+      "achieved": 12,
+      "target": 9,
+      "unit": "条",
+      "pass": true,
+      "reference": "单通道 139 人/h（分布式预安检后复核）"
+    },
+    {
+      "name": "磁浮接驳能力",
+      "achieved": 36000,
+      "target": 6200,
+      "unit": "人/h",
+      "pass": true,
+      "reference": "三线 90 s 间隔，留 20% 余量"
+    },
+    {
+      "name": "电力自给率",
+      "achieved": 1.009,
+      "target": 0.95,
+      "unit": "",
+      "pass": true,
+      "reference": "推进剂现场制备为连续负荷"
+    },
+    {
+      "name": "碎片走廊避让",
+      "achieved": "是",
+      "target": "是",
+      "unit": "",
+      "pass": true,
+      "reference": "居住区不在 22.5° 发射扇区内"
+    },
+    {
+      "name": "紧急疏散",
+      "achieved": 8.0,
+      "target": 8.0,
+      "unit": "min",
+      "pass": true,
+      "reference": "任一单点故障工况"
+    }
+  ],
+  "flights": [
+    {
+      "berth": "P-01",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-02",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-03",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-04",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-05",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-06",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-07",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-08",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-09",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    },
+    {
+      "berth": "P-10",
+      "phases": [
+        {
+          "name": "加注",
+          "start": 0.0,
+          "end": 42.0
+        },
+        {
+          "name": "装载",
+          "start": 42.0,
+          "end": 60.0
+        },
+        {
+          "name": "检查",
+          "start": 60.0,
+          "end": 75.0
+        }
+      ]
+    }
+  ],
+  "params": {
+    "year": 2225,
+    "park_area_ha": 42.0,
+    "heritage_forest_ha": 11.0,
+    "platform_area_ha": 18.0,
+    "grid_mm": 48000.0,
+    "height_limit_m": 320.0,
+    "main_span_m": 240.0,
+    "steel_kg_m2": 320.0,
+    "berths_pax": 10,
+    "berths_cargo": 4,
+    "turnaround_min": 75.0,
+    "launch_windows": 8,
+    "pax_per_flight": 120,
+    "daily_riders": 78000,
+    "interstellar_pax_day": 5600,
+    "peak_hour_pax": 1150,
+    "peak_hour_total": 6200,
+    "walk_distance_m": 380.0,
+    "walk_speed_mps": 1.25,
+    "vertical_s": 90.0,
+    "checkpoint_service_s": 22.0,
+    "checkpoint_lanes": 12,
+    "security_min": 4.0,
+    "time_target_p90_min": 15.0,
+    "rail_lines": 3,
+    "rail_headway_s": 90.0,
+    "rail_capacity_per_train": 300,
+    "propellant_t_per_flight": 90.0,
+    "synthesis_mwh_per_t": 9.0,
+    "plant_fusion_mw": 1200.0,
+    "plant_pv_mw": 400.0,
+    "peak_launch_mw": 380.0,
+    "storage_h": 4.0,
+    "egress_min": 8.0,
+    "debris_sector_deg": 22.5,
+    "residential_in_sector": false,
+    "catapult_m": 3200.0,
+    "catapult_g": 3.2
+  },
+  "pass": true
+}
